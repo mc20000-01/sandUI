@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>sandUI — More Demos</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/tailwind.config.js"></script>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body data-page="more-demos" class="min-h-screen flex flex-col selection:bg-sand-lavender/30 selection:text-white">
+
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+  <div id="appHeader"></div>
+
+  <div class="flex-1 max-w-[1380px] w-full mx-auto px-4 sm:px-8 py-6 sm:py-8 grid grid-cols-1 md:grid-cols-[240px_1fr] gap-8 lg:gap-12">
+    <aside id="sidebarMenu" class="hidden md:flex flex-col justify-between gap-6"></aside>
+
+    <main class="min-w-0 space-y-14">
+      <section id="sec-more-demos" class="ui-section space-y-8">
+        <div class="space-y-3">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sand-surface border border-sand-border text-xs text-sand-secondary">
+            <span class="w-1.5 h-1.5 rounded-full theme-dot-primary"></span>
+            <span>8 interactive demos &bull; Linked end to end</span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-white">More Demos</h1>
+          <p class="text-sand-secondary text-[15px] max-w-2xl leading-relaxed">
+            A set of focused sandUI demo pages that show common interface patterns in context. Every demo is linked to the next, so you can move through the full sequence without returning to this hub.
+          </p>
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="demo-navigation.html" class="px-5 py-2.5 rounded-xl theme-bg-primary font-semibold text-sm hover:brightness-105 transition">Start with Navigation</a>
+            <a href="examples.html" class="px-4 py-2.5 rounded-xl bg-sand-elevated border border-sand-border text-sand-secondary hover:text-white font-medium text-sm transition">Example gallery &rarr;</a>
+            <a href="components.html" class="px-4 py-2.5 rounded-xl text-sand-secondary hover:text-white font-medium text-sm transition">Components &rarr;</a>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xl font-bold tracking-tight">Demo pages</h2>
+            <span class="text-xs text-sand-muted">8 demos</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <a href="demo-navigation.html" class="sand-card sand-card-interactive p-5 space-y-3 filterable-item">
+              <div class="sand-icon-box petal"><i data-lucide="compass" class="w-4 h-4"></i></div>
+              <div class="space-y-1.5">
+                <div class="text-sm font-semibold text-white flex items-center gap-1.5">Navigation Patterns <span class="text-sand-muted text-xs">&#8599;</span></div>
+                <p class="text-xs text-sand-secondary leading-relaxed">Breadcrumbs, sidebar pills, live tabs and a stepper.</p>
+              </div>
+              <div class="text-[11px] font-mono text-sand-muted pt-1">demo-navigation.html</div>
+            </a>
+
+            <a href="demo-dashboard.html" class="sand-card sand-card-interactive p-5 space-y-3 filterable-item">
+              <div class="sand-icon-box mint"><i data-lucide="layout-dashboard" class="w-4 h-4"></i></div>
+              <div class="space-y-1.5">
+                <div class="text-sm font-semibold text-white flex items-center gap-1.5">Dashboard <span class="text-sand-muted text-xs">&#8599;</span></div>
+                <p class="text-xs text-sand-secondary leading-relaxed">Stats, progress gauges, bar chart and recent activity.</p>
+              </div>
+              <div class="text-[11px] font-mono text-sand-muted pt-1">demo-dashboard.html</div>
+            </a>
+
+            <a href="demo-files.html" class="sand-card sand-card-interactive p-5 space-y-3 filterable-item">
+              <div class="sand-icon-box sky"><i data-lucide="folder-open" class="w-4 h-4"></i></div>
+              <div class="space-y-1.5">
+                <div class="text-sm font-semibold text-white flex items-center gap-1.5">File Manager <span class="text-sand-muted text-xs">&#8599;</span></div>
+                <p class="text-xs text-sand-secondary leading-relaxed">Selectable rows, grid/list toggle and storage meter.</p>
+              </div>
+              <div class="text-[11px] font-mono text-sand-muted pt-1">demo-files.html</div>
+            </a>
+
+            <a href="demo-settings.html" class="sand-card sand-card-interactive p-5 space-y-3 filterable-item">
+              <div class="sand-icon-box butter"><i data-lucide="settings-2" class="w-4 h-4"></i></div>
+              <div class="space-y-1.5">
+                <div class="text-sm font-semibold text-white flex items-center gap-1.5">Settings <span class="text-sand-muted text-xs">&#8599;</span></div>
+                <p class="text-xs text-sand-secondary leading-relaxed">Grouped switches, live range, select and save feedback.</p>
+              </div>
+              <div class="text-[11px] font-mono text-sand-muted pt-1">demo-settings.html</div>
+            </a>
+
+            <a href="demo-profile.html" class="sand-card sand-card-interactive p-5 space-y-3 filterable-item">
+              <div class="sand-icon-box lavender"><i data-lucide="user-round" class="w-4 h-4"></i></div>
+              <div class="space-y-1.5">
+                <div class="text-sm font-semibold text-white flex items-center gap-1.5">Profile <span class="text-sand-muted text-xs">&#8599;</span></div>
+                <p class="text-xs text-sand-secondary leading-relaxed">Avatar header, profile stats, badges and tabbed content.</p>
+              </div>
+              <div class="text-[11px] font-mono text-sand-muted pt-1">demo-profile.html</div>
+            </a>
+
+            <a href="demo-media.html" class="sand-card sand-card-interactive p-5 space-y-3 filterable-item">
+              <div class="sand-icon-box orchid"><i data-lucide="images" class="w-4 h-4"></i></div>
+              <div class="space-y-1.5">
+                <div class="text-sm font-semibold text-white flex items-center gap-1.5">Media Gallery <span class="text-sand-muted text-xs">&#8599;</span></div>
+                <p class="text-xs text-sand-secondary leading-relaxed">Pastel placeholders, favorite toggles and filter chips.</p>
+              </div>
+              <div class="text-[11px] font-mono text-sand-muted pt-1">demo-media.html</div>
+            </a>
+
+            <a href="demo-chat.html" class="sand-card sand-card-interactive p-5 space-y-3 filterable-item">
+              <div class="sand-icon-box purple"><i data-lucide="messages-square" class="w-4 h-4"></i></div>
+              <div class="space-y-1.5">
+                <div class="text-sm font-semibold text-white flex items-center gap-1.5">Chat <span class="text-sand-muted text-xs">&#8599;</span></div>
+                <p class="text-xs text-sand-secondary leading-relaxed">Incoming and outgoing bubbles with a live composer.</p>
+              </div>
+              <div class="text-[11px] font-mono text-sand-muted pt-1">demo-chat.html</div>
+            </a>
+
+            <a href="demo-kanban.html" class="sand-card sand-card-interactive p-5 space-y-3 filterable-item">
+              <div class="sand-icon-box magenta"><i data-lucide="columns-3" class="w-4 h-4"></i></div>
+              <div class="space-y-1.5">
+                <div class="text-sm font-semibold text-white flex items-center gap-1.5">Kanban Board <span class="text-sand-muted text-xs">&#8599;</span></div>
+                <p class="text-xs text-sand-secondary leading-relaxed">Backlog, Doing and Done columns with movable cards.</p>
+              </div>
+              <div class="text-[11px] font-mono text-sand-muted pt-1">demo-kanban.html</div>
+            </a>
+          </div>
+        </div>
+
+        <div class="sand-card p-5 sm:p-6 space-y-4 filterable-item">
+          <div class="space-y-1">
+            <h2 class="text-base font-bold text-white">How the demo flow works</h2>
+            <p class="text-xs text-sand-secondary">Each page includes a previous/next strip that wraps around, so the last demo loops back to the first. You can always jump back here with the All demos link.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div class="p-4 rounded-xl bg-black border border-sand-border space-y-2">
+              <div class="sand-icon-box mint"><i data-lucide="link" class="w-4 h-4"></i></div>
+              <div class="font-semibold text-white">Linked sequence</div>
+              <p class="text-sand-secondary leading-relaxed">Every demo is linked to the next, forming a continuous walkthrough.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-black border border-sand-border space-y-2">
+              <div class="sand-icon-box sky"><i data-lucide="mouse-pointer-click" class="w-4 h-4"></i></div>
+              <div class="font-semibold text-white">Interactive patterns</div>
+              <p class="text-sand-secondary leading-relaxed">Tabs, switches, filters and actions use simple inline handlers.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-black border border-sand-border space-y-2">
+              <div class="sand-icon-box petal"><i data-lucide="palette" class="w-4 h-4"></i></div>
+              <div class="font-semibold text-white">sandUI conventions</div>
+              <p class="text-sand-secondary leading-relaxed">All pages reuse the shared shell, tokens, cards and toast feedback.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="sand-card p-5 space-y-3 filterable-item">
+          <h2 class="text-sm font-semibold text-white">Related pages</h2>
+          <div class="flex flex-wrap gap-2">
+            <a href="examples.html" class="px-3.5 py-1.5 rounded-lg theme-bg-primary text-xs font-semibold hover:brightness-105 transition">Example gallery</a>
+            <a href="components.html" class="px-3.5 py-1.5 rounded-lg bg-sand-elevated border border-sand-border text-xs font-semibold text-sand-secondary hover:text-white transition">Components</a>
+            <a href="ideas.html" class="px-3.5 py-1.5 rounded-lg bg-sand-elevated border border-sand-border text-xs font-semibold text-sand-secondary hover:text-white transition">Ideas</a>
+            <a href="index.html" class="px-3.5 py-1.5 rounded-lg bg-sand-elevated border border-sand-border text-xs font-semibold text-sand-secondary hover:text-white transition">Overview</a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="appFooter"></div>
+
+  <script src="assets/core.js"></script>
+  <script src="assets/shell.js"></script>
+  <script src="assets/pages/demos.js"></script>
+</body>
+</html>

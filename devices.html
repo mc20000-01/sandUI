@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Devices & Nodes — sandUI</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/tailwind.config.js"></script>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body data-page="devices" class="min-h-screen flex flex-col selection:bg-sand-lavender/30 selection:text-white">
+
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+  <div id="appHeader"></div>
+
+  <div class="flex-1 max-w-[1380px] w-full mx-auto px-4 sm:px-8 py-6 sm:py-8 grid grid-cols-1 md:grid-cols-[240px_1fr] gap-8 lg:gap-12">
+    <aside id="sidebarMenu" class="hidden md:flex flex-col justify-between gap-6"></aside>
+
+    <main class="min-w-0 space-y-14">
+      <section id="sec-devices" class="ui-section space-y-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sand-surface border border-sand-border text-xs text-sand-secondary mb-3">
+              <span class="w-1.5 h-1.5 rounded-full theme-dot-primary"></span>
+              <span>Live mesh status</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Devices &amp; Nodes</h2>
+            <p id="deviceSummaryText" class="text-xs sm:text-sm text-sand-secondary mt-1">2 of 6 online · 3 ports forwarded</p>
+          </div>
+          <button onclick="pingAllDevices()" class="px-4 py-2 rounded-xl text-xs font-semibold theme-bg-primary hover:brightness-105 transition flex items-center gap-2 self-start sm:self-auto cursor-pointer">
+            <i data-lucide="radio" class="w-3.5 h-3.5"></i>
+            Ping all nodes
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5" id="devicesGrid"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="sand-card p-6 space-y-3 filterable-item">
+            <div class="flex items-center gap-2.5">
+              <div class="sand-icon-box mint"><i data-lucide="activity" class="w-4 h-4"></i></div>
+              <div>
+                <h3 class="text-sm font-bold text-white">How node state works</h3>
+                <p class="text-xs text-sand-secondary">Click any card above to toggle its state.</p>
+              </div>
+            </div>
+            <div class="space-y-2 text-xs text-sand-secondary">
+              <p>Online nodes adopt the active palette for their active badge, icon container and status dot. Switching the palette in the header updates every card instantly.</p>
+              <p>You can also toggle the first four nodes from the sidebar quick-status list. <strong class="text-white">Ping all nodes</strong> brings the first three online with a simulated 14ms response.</p>
+            </div>
+            <div class="flex flex-wrap gap-3 pt-1">
+              <a href="apps.html" class="text-xs theme-text-primary hover:underline">Browse the app shelf &rarr;</a>
+              <a href="account.html" class="text-xs text-sand-secondary hover:text-white">Account &amp; feed &rarr;</a>
+            </div>
+          </div>
+
+          <div class="sand-card p-6 space-y-3 filterable-item">
+            <div class="flex items-center gap-2.5">
+              <div class="sand-icon-box sky"><i data-lucide="workflow" class="w-4 h-4"></i></div>
+              <div>
+                <h3 class="text-sm font-bold text-white">Mesh topology</h3>
+                <p class="text-xs text-sand-secondary">A quick look at the connected originOS fleet.</p>
+              </div>
+            </div>
+            <div class="space-y-2">
+              <div class="flex items-center justify-between p-3 rounded-xl bg-black border border-sand-border text-xs"><span class="text-white font-medium">originOS-alpha</span><span class="font-mono theme-text-primary">x86_64 · 2 ports</span></div>
+              <div class="flex items-center justify-between p-3 rounded-xl bg-black border border-sand-border text-xs"><span class="text-white font-medium">originOS-beta</span><span class="font-mono theme-text-primary">ARM64 · 1 port</span></div>
+              <div class="flex items-center justify-between p-3 rounded-xl bg-black border border-sand-border text-xs"><span class="text-sand-secondary font-medium">originOS-edge</span><span class="font-mono text-sand-muted">standby</span></div>
+              <div class="flex items-center justify-between p-3 rounded-xl bg-black border border-sand-border text-xs"><span class="text-sand-secondary font-medium">originOS-vault</span><span class="font-mono text-sand-muted">standby</span></div>
+            </div>
+            <a href="examples.html" class="inline-flex items-center gap-1.5 text-xs theme-text-primary hover:underline">See data-display patterns in the examples &rarr;</a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="appFooter"></div>
+
+  <script src="assets/core.js"></script>
+  <script src="assets/shell.js"></script>
+  <script src="assets/pages/devices.js"></script>
+</body>
+</html>

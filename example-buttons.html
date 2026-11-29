@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>sandUI — Buttons &amp; Controls Examples</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/tailwind.config.js"></script>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body data-page="example-buttons" class="min-h-screen flex flex-col selection:bg-sand-lavender/30 selection:text-white">
+
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+  <div id="appHeader"></div>
+
+  <div class="flex-1 max-w-[1380px] w-full mx-auto px-4 sm:px-8 py-6 sm:py-8 grid grid-cols-1 md:grid-cols-[240px_1fr] gap-8 lg:gap-12">
+    <aside id="sidebarMenu" class="hidden md:flex flex-col justify-between gap-6"></aside>
+
+    <main class="min-w-0 space-y-14">
+
+      <section id="sec-example-buttons" class="ui-section space-y-8">
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center gap-2 text-[11px] text-sand-muted">
+            <a href="index.html" class="hover:text-white transition">Overview</a><span>/</span>
+            <a href="examples.html" class="hover:text-white transition">Examples</a><span>/</span>
+            <span class="theme-text-primary">Buttons &amp; Controls</span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-white">Buttons &amp; Controls</h1>
+          <p class="text-sand-secondary text-[15px] max-w-2xl leading-relaxed">
+            A working set of click targets on true-black surfaces: button weights, pill groups, segmented controls, switches and transient states. Click anything to see the feedback.
+          </p>
+        </div>
+
+        <div class="sand-card p-5 sm:p-6 space-y-5 filterable-item">
+          <div class="space-y-1">
+            <h2 class="text-base font-bold text-white">Button variants</h2>
+            <p class="text-xs text-sand-secondary">Four weights for four levels of emphasis, plus an icon-only action.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <button onclick="showToast('Primary action triggered', 'petal')" class="px-4 py-2.5 rounded-xl theme-bg-primary font-semibold text-sm hover:brightness-105 transition cursor-pointer">Primary</button>
+            <button onclick="showToast('Secondary action triggered', 'lavender')" class="px-4 py-2.5 rounded-xl bg-sand-elevated border border-sand-borderHover text-sm font-semibold text-white hover:bg-sand-pill transition cursor-pointer">Secondary</button>
+            <button onclick="showToast('Ghost action triggered', 'sky')" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-sand-secondary hover:text-white hover:bg-sand-surface transition cursor-pointer">Ghost</button>
+            <button onclick="showToast('Icon action: bookmarked', 'butter')" class="sand-icon-box butter hover:brightness-110 transition cursor-pointer" title="Bookmark"><i data-lucide="bookmark" class="w-4 h-4"></i></button>
+            <button onclick="showToast('Icon action: shared', 'mint')" class="sand-icon-box mint hover:brightness-110 transition cursor-pointer" title="Share"><i data-lucide="share-2" class="w-4 h-4"></i></button>
+            <button disabled class="px-4 py-2.5 rounded-xl bg-sand-elevated border border-sand-border text-sm font-semibold text-sand-muted opacity-50 cursor-not-allowed">Disabled</button>
+          </div>
+          <div class="text-[11px] text-sand-muted font-mono pt-1">theme-bg-primary &middot; bg-sand-elevated &middot; ghost &middot; sand-icon-box</div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div data-segment-scope class="sand-card p-5 space-y-4 filterable-item">
+            <div class="space-y-1">
+              <h2 class="text-base font-bold text-white">Pill group</h2>
+              <p class="text-xs text-sand-secondary">Compact mutually exclusive filters. One option is highlighted at a time.</p>
+            </div>
+            <div class="flex flex-wrap gap-2 p-1.5 rounded-xl bg-sand-surface border border-sand-border">
+              <button onclick="selectSegment(this,'pill')" data-segment-group="pill" data-label="All" data-initial-active="true" aria-pressed="true" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold theme-icon-active cursor-pointer transition">All</button>
+              <button onclick="selectSegment(this,'pill')" data-segment-group="pill" data-label="Active" aria-pressed="false" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-sand-secondary hover:text-white cursor-pointer transition">Active</button>
+              <button onclick="selectSegment(this,'pill')" data-segment-group="pill" data-label="Archived" aria-pressed="false" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-sand-secondary hover:text-white cursor-pointer transition">Archived</button>
+            </div>
+            <button onclick="showToast('Pill filter applied', 'lavender')" class="inline-flex items-center gap-2 text-xs font-semibold theme-text-primary hover:brightness-110 cursor-pointer"><i data-lucide="filter" class="w-3.5 h-3.5"></i> Apply filter</button>
+          </div>
+
+          <div data-segment-scope class="sand-card p-5 space-y-4 filterable-item">
+            <div class="space-y-1">
+              <h2 class="text-base font-bold text-white">Segmented control</h2>
+              <p class="text-xs text-sand-secondary">Icon-led layout switcher with a single active segment.</p>
+            </div>
+            <div class="flex gap-2 p-1.5 rounded-xl bg-sand-surface border border-sand-border">
+              <button onclick="selectSegment(this,'view')" data-segment-group="view" data-label="List view" data-initial-active="true" aria-pressed="true" class="flex-1 inline-flex items-center justify-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold theme-icon-active cursor-pointer transition"><i data-lucide="list" class="w-3.5 h-3.5"></i> List</button>
+              <button onclick="selectSegment(this,'view')" data-segment-group="view" data-label="Grid view" aria-pressed="false" class="flex-1 inline-flex items-center justify-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold text-sand-secondary hover:text-white cursor-pointer transition"><i data-lucide="layout-grid" class="w-3.5 h-3.5"></i> Grid</button>
+              <button onclick="selectSegment(this,'view')" data-segment-group="view" data-label="Board view" aria-pressed="false" class="flex-1 inline-flex items-center justify-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold text-sand-secondary hover:text-white cursor-pointer transition"><i data-lucide="columns-3" class="w-3.5 h-3.5"></i> Board</button>
+            </div>
+            <div class="text-[11px] text-sand-muted font-mono pt-1">selectSegment(btn, 'view')</div>
+          </div>
+        </div>
+
+        <div class="sand-card p-5 sm:p-6 space-y-4 filterable-item">
+          <div class="space-y-1">
+            <h2 class="text-base font-bold text-white">Switch toggles</h2>
+            <p class="text-xs text-sand-secondary">Use the exact <code class="font-mono text-white">.sand-switch</code> primitive with an <code class="font-mono text-white">.on</code> state.</p>
+          </div>
+          <div class="divide-y divide-sand-border">
+            <div class="flex items-center justify-between gap-4 py-3">
+              <div class="flex items-center gap-3">
+                <div class="sand-icon-box lavender"><i data-lucide="cloud" class="w-4 h-4"></i></div>
+                <div><div class="text-sm font-semibold text-white">Cloud sync</div><div class="text-[11px] text-sand-secondary">Mirror changes across connected nodes</div></div>
+              </div>
+              <button onclick="toggleSwitch(this)" data-switch-label="Cloud sync" role="switch" aria-checked="true" class="sand-switch on" title="Toggle cloud sync"></button>
+            </div>
+            <div class="flex items-center justify-between gap-4 py-3">
+              <div class="flex items-center gap-3">
+                <div class="sand-icon-box mint"><i data-lucide="bell" class="w-4 h-4"></i></div>
+                <div><div class="text-sm font-semibold text-white">Desktop alerts</div><div class="text-[11px] text-sand-secondary">Show a toast when a job finishes</div></div>
+              </div>
+              <button onclick="toggleSwitch(this)" data-switch-label="Desktop alerts" role="switch" aria-checked="false" class="sand-switch" title="Toggle desktop alerts"></button>
+            </div>
+            <div class="flex items-center justify-between gap-4 py-3">
+              <div class="flex items-center gap-3">
+                <div class="sand-icon-box sky"><i data-lucide="moon" class="w-4 h-4"></i></div>
+                <div><div class="text-sm font-semibold text-white">OLED dark mode</div><div class="text-[11px] text-sand-secondary">Pitch-black canvas, always on in this demo</div></div>
+              </div>
+              <button onclick="toggleSwitch(this)" data-switch-label="OLED dark mode" role="switch" aria-checked="true" class="sand-switch on" title="Toggle OLED dark mode"></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="sand-card p-5 sm:p-6 space-y-4 filterable-item">
+          <div class="space-y-1">
+            <h2 class="text-base font-bold text-white">Loading &amp; disabled states</h2>
+            <p class="text-xs text-sand-secondary">The primary button swaps to a spinner and restores itself after the simulated task.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <button onclick="simulateLoading(this)" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl theme-bg-primary font-semibold text-sm hover:brightness-105 transition cursor-pointer"><i data-lucide="play" class="w-4 h-4"></i> Run task</button>
+            <button onclick="showDemoToast('butter')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sand-elevated border border-sand-borderHover text-sm font-semibold text-white hover:bg-sand-pill transition cursor-pointer"><i data-lucide="sparkles" class="w-4 h-4"></i> Preview toast</button>
+            <button disabled class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sand-elevated border border-sand-border text-sm font-semibold text-sand-muted opacity-50 cursor-not-allowed"><i data-lucide="ban" class="w-4 h-4"></i> Unavailable</button>
+          </div>
+          <div class="text-[11px] text-sand-muted font-mono pt-1">simulateLoading(btn) &rarr; sandRefreshIcons()</div>
+        </div>
+
+        <div class="sand-card p-5 space-y-3 filterable-item">
+          <h2 class="text-sm font-semibold text-white">Keep exploring</h2>
+          <div class="flex flex-wrap gap-2">
+            <a href="examples.html" class="px-3.5 py-1.5 rounded-lg theme-bg-primary text-xs font-semibold hover:brightness-105 transition">All examples</a>
+            <a href="example-cards.html" class="px-3.5 py-1.5 rounded-lg bg-sand-elevated border border-sand-border text-xs font-semibold text-sand-secondary hover:text-white transition">Cards &amp; Containers &rarr;</a>
+            <a href="example-forms.html" class="px-3.5 py-1.5 rounded-lg bg-sand-elevated border border-sand-border text-xs font-semibold text-sand-secondary hover:text-white transition">Forms &amp; Inputs &rarr;</a>
+            <a href="example-data.html" class="px-3.5 py-1.5 rounded-lg bg-sand-elevated border border-sand-border text-xs font-semibold text-sand-secondary hover:text-white transition">Data Display &rarr;</a>
+            <a href="example-feedback.html" class="px-3.5 py-1.5 rounded-lg bg-sand-elevated border border-sand-border text-xs font-semibold text-sand-secondary hover:text-white transition">Feedback States &rarr;</a>
+            <a href="components.html" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-sand-secondary hover:text-white transition">Components &rarr;</a>
+            <a href="index.html" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-sand-secondary hover:text-white transition">Overview &rarr;</a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="exampleNav"></div>
+  <div id="appFooter"></div>
+
+  <script src="assets/core.js"></script>
+  <script src="assets/shell.js"></script>
+  <script src="assets/pages/examples.js"></script>
+</body>
+</html>

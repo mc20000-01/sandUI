@@ -1,0 +1,1634 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>sandUI — OLED Dark GUI Toolkit</title>
+  
+  <!-- Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            sand: {
+              canvas: '#000000',
+              surface: '#0c0c0e',
+              hover: '#141418',
+              elevated: '#18181d',
+              pill: '#1c1c22',
+              border: '#1b1b20',
+              borderHover: '#2e2e38',
+              text: '#ffffff',
+              secondary: '#8e8e98',
+              muted: '#585862',
+              /* Custom Coolors Palette */
+              indigo: '#2e294e',
+              mauve: '#8f7392',
+              petal: '#efbcd5',
+              orchid: '#d7aace',
+              lilac: '#be97c6',
+              lavender: '#a27cc4',
+              purple: '#8661c1',
+              grape: '#695a94',
+              charcoal: '#4b5267',
+              magenta: '#c22887',
+              /* Harmonic Channel-Shifted Extensions */
+              mint: '#bcefd5',
+              sky: '#bcd5ef',
+              butter: '#efdfbc',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* ==========================================================================
+       sandUI CORE CSS VARIABLES & UTILITY CLASSES
+       ========================================================================== */
+    :root {
+      --sand-canvas: #000000;
+      --sand-surface: #0c0c0e;
+      --sand-surface-hover: #141418;
+      --sand-elevated: #18181d;
+      --sand-pill-active: #1c1c22;
+      --sand-border-subtle: #1b1b20;
+      --sand-border-default: #26262e;
+      --sand-border-hover: #383844;
+      --sand-text-primary: #ffffff;
+      --sand-text-secondary: #8e8e98;
+      --sand-text-muted: #585862;
+      
+      /* Custom Coolors Tokens */
+      --sand-indigo: #2e294e;
+      --sand-mauve: #8f7392;
+      --sand-petal: #efbcd5;
+      --sand-orchid: #d7aace;
+      --sand-lilac: #be97c6;
+      --sand-lavender: #a27cc4;
+      --sand-purple: #8661c1;
+      --sand-grape: #695a94;
+      --sand-charcoal: #4b5267;
+      --sand-magenta: #c22887;
+
+      /* Harmonic Extensions (Channel-shifted from #EFBCD5) */
+      --sand-mint: #bcefd5;
+      --sand-sky: #bcd5ef;
+      --sand-butter: #efdfbc;
+
+      /* Dynamic Active Theme Variables (Controlled by Palette Switcher) */
+      --theme-primary: #efbcd5;
+      --theme-secondary: #be97c6;
+      --theme-deep: #2e294e;
+      --theme-vivid: #c22887;
+      --theme-primary-rgb: 239, 188, 213;
+      --theme-secondary-rgb: 190, 151, 198;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--sand-canvas);
+      color: var(--sand-text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Custom Scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #000000;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #222228;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #34343e;
+    }
+
+    /* sandUI Component Primitives */
+    .sand-card {
+      background-color: var(--sand-surface);
+      border: 1px solid var(--sand-border-subtle);
+      border-radius: 16px;
+      transition: all 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .sand-card-interactive:hover {
+      background-color: var(--sand-surface-hover);
+      border-color: var(--sand-border-hover);
+      transform: translateY(-1px);
+    }
+
+    .sand-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--sand-text-secondary);
+      transition: all 0.15s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+    .sand-pill:hover {
+      color: var(--sand-text-primary);
+      background-color: var(--sand-surface);
+    }
+    .sand-pill.active {
+      background-color: var(--sand-pill-active);
+      color: var(--sand-text-primary);
+    }
+
+    /* Pastel Icon Containers */
+    .sand-icon-box {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background-color: var(--sand-elevated);
+      border: 1px solid var(--sand-border-subtle);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--sand-text-secondary);
+      flex-shrink: 0;
+    }
+    .sand-icon-box.petal    { background: rgba(239, 188, 213, 0.14); color: #efbcd5; border-color: transparent; }
+    .sand-icon-box.orchid   { background: rgba(215, 170, 206, 0.14); color: #d7aace; border-color: transparent; }
+    .sand-icon-box.lavender { background: rgba(162, 124, 196, 0.16); color: #a27cc4; border-color: transparent; }
+    .sand-icon-box.purple   { background: rgba(134, 97, 193, 0.16);  color: #8661c1; border-color: transparent; }
+    .sand-icon-box.magenta  { background: rgba(194, 40, 135, 0.16);  color: #c22887; border-color: transparent; }
+    .sand-icon-box.mint     { background: rgba(188, 239, 213, 0.15); color: #bcefd5; border-color: transparent; }
+    .sand-icon-box.sky      { background: rgba(188, 213, 239, 0.15); color: #bcd5ef; border-color: transparent; }
+    .sand-icon-box.butter   { background: rgba(239, 223, 188, 0.15); color: #efdfbc; border-color: transparent; }
+
+    /* App Shelf Folder Cards */
+    .sand-shelf-folder {
+      position: relative;
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 170px;
+      height: 215px;
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      cursor: pointer;
+    }
+    .sand-shelf-folder:hover {
+      transform: translateY(-4px);
+    }
+    /* Spectrum Gradient Hairline (Coolors Palette + Harmonic Extensions) */
+    .sand-spectrum-line {
+      height: 1px;
+      width: 100%;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(188, 213, 239, 0.45) 18%,
+        rgba(188, 239, 213, 0.45) 36%,
+        rgba(239, 223, 188, 0.45) 54%,
+        rgba(239, 188, 213, 0.5) 72%,
+        rgba(194, 40, 135, 0.5) 88%,
+        transparent 100%
+      );
+    }
+
+    /* Orbit Node Ring Animation */
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes counterSpin {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    .orbit-ring {
+      animation: slowSpin 48s linear infinite;
+    }
+    .orbit-ring:hover, .orbit-ring:hover .orbit-item {
+      animation-play-state: paused;
+    }
+    .orbit-item {
+      animation: counterSpin 48s linear infinite;
+    }
+
+    /* Fixed Toggle Switch (Exact geometric centering, zero border clipping) */
+    .sand-switch {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+      width: 42px;
+      height: 24px;
+      padding: 3px;
+      background: #1c1c22;
+      border: 1px solid #2b2b34;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .sand-switch::after {
+      content: '';
+      display: block;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #8e8e98;
+      transform: translateX(0);
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease;
+    }
+    .sand-switch.on {
+      background: rgba(var(--theme-primary-rgb), 0.22);
+      border-color: var(--theme-primary);
+    }
+    .sand-switch.on::after {
+      transform: translateX(18px);
+      background: var(--theme-primary);
+    }
+
+    /* Dynamic Theme Utility Classes */
+    .theme-bg-primary {
+      background-color: var(--theme-primary) !important;
+      color: #14121a !important;
+    }
+    .theme-text-primary {
+      color: var(--theme-primary) !important;
+    }
+    .theme-dot-primary {
+      background-color: var(--theme-primary) !important;
+    }
+    .theme-card-gradient {
+      background: linear-gradient(135deg, var(--theme-primary) 0%, var(--theme-secondary) 55%, var(--theme-deep) 100%) !important;
+      color: #121018 !important;
+    }
+    .theme-icon-active {
+      background: rgba(var(--theme-primary-rgb), 0.15) !important;
+      color: var(--theme-primary) !important;
+      border-color: transparent !important;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-sand-lavender/30 selection:text-white">
+
+  <!-- Toast Notification Container (Replaces alert()) -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 h-16 bg-black/90 backdrop-blur-md border-b border-sand-border px-4 sm:px-8 flex items-center justify-between">
+    <div class="flex items-center gap-6">
+      <!-- Brand Logo -->
+      <a href="#" onclick="switchSection('overview'); return false;" class="flex items-center gap-2.5 font-bold text-[17px] tracking-tight text-white">
+        <div class="w-7 h-7 rounded-lg bg-sand-elevated border border-sand-borderHover flex items-center justify-center text-sand-lavender">
+          <i data-lucide="layers" class="w-4 h-4"></i>
+        </div>
+        <span>sandUI</span>
+        <span class="text-[11px] font-mono font-medium px-2 py-0.5 rounded-full bg-sand-pill text-sand-secondary border border-sand-border">v1.0.0</span>
+      </a>
+
+      <!-- Desktop Top Nav Links -->
+      <nav class="hidden md:flex items-center gap-1">
+        <button onclick="switchSection('overview')" data-nav="overview" class="top-nav-btn px-3 py-1.5 rounded-lg text-sm font-medium text-white bg-sand-pill transition">Overview</button>
+        <button onclick="switchSection('devices')" data-nav="devices" class="top-nav-btn px-3 py-1.5 rounded-lg text-sm font-medium text-sand-secondary hover:text-white transition">Devices & Nodes</button>
+        <button onclick="switchSection('apps')" data-nav="apps" class="top-nav-btn px-3 py-1.5 rounded-lg text-sm font-medium text-sand-secondary hover:text-white transition">App Shelf</button>
+        <button onclick="switchSection('account')" data-nav="account" class="top-nav-btn px-3 py-1.5 rounded-lg text-sm font-medium text-sand-secondary hover:text-white transition">Account & Feed</button>
+        <button onclick="switchSection('primitives')" data-nav="primitives" class="top-nav-btn px-3 py-1.5 rounded-lg text-sm font-medium text-sand-secondary hover:text-white transition">Primitives</button>
+      </nav>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <!-- Live Theme / Palette Switcher Pills -->
+      <div class="flex items-center gap-1.5 bg-sand-surface border border-sand-border rounded-full px-2.5 py-1.5" title="Switch active UI color palette">
+        <span class="text-[11px] text-sand-muted hidden lg:inline mr-1">Theme</span>
+        <button onclick="setThemePalette('petal')" data-theme-btn="petal" class="theme-swatch-btn w-4 h-4 rounded-full bg-[#efbcd5] ring-2 ring-white ring-offset-2 ring-offset-black transition cursor-pointer" title="Petal & Orchid (Red/Pink)"></button>
+        <button onclick="setThemePalette('mint')" data-theme-btn="mint" class="theme-swatch-btn w-4 h-4 rounded-full bg-[#bcefd5] opacity-70 hover:opacity-100 transition cursor-pointer" title="Pastel Mint (Green)"></button>
+        <button onclick="setThemePalette('sky')" data-theme-btn="sky" class="theme-swatch-btn w-4 h-4 rounded-full bg-[#bcd5ef] opacity-70 hover:opacity-100 transition cursor-pointer" title="Powder Sky (Blue)"></button>
+        <button onclick="setThemePalette('butter')" data-theme-btn="butter" class="theme-swatch-btn w-4 h-4 rounded-full bg-[#efdfbc] opacity-70 hover:opacity-100 transition cursor-pointer" title="Warm Butter (Yellow)"></button>
+      </div>
+
+      <!-- Copy CSS Toolkit Button -->
+      <button onclick="copyToolkitSnippet()" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold theme-bg-primary hover:brightness-105 transition cursor-pointer">
+        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+        <span>Copy Tokens</span>
+      </button>
+
+      <!-- Notification Bell -->
+      <button onclick="showToast('All caught up! 0 unread alerts.')" class="p-2 rounded-lg text-sand-secondary hover:text-white hover:bg-sand-surface transition relative cursor-pointer" title="Notifications">
+        <i data-lucide="bell" class="w-4 h-4"></i>
+        <span class="w-1.5 h-1.5 rounded-full theme-dot-primary absolute top-2 right-2"></span>
+      </button>
+
+      <!-- Mobile Menu Toggle -->
+      <button onclick="toggleMobileSidebar()" class="md:hidden p-2 rounded-lg text-sand-secondary hover:text-white hover:bg-sand-surface transition">
+        <i data-lucide="menu" class="w-5 h-5"></i>
+      </button>
+
+      <!-- User Avatar -->
+      <div class="w-8 h-8 rounded-full theme-bg-primary font-bold text-xs flex items-center justify-center select-none cursor-pointer" onclick="switchSection('account')" title="SanDisk (@SanDisk)">
+        SD
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace Container -->
+  <div class="flex-1 max-w-[1380px] w-full mx-auto px-4 sm:px-8 py-6 sm:py-8 grid grid-cols-1 md:grid-cols-[240px_1fr] gap-8 lg:gap-12">
+
+    <!-- Left Sidebar Navigation -->
+    <aside id="sidebarMenu" class="hidden md:flex flex-col justify-between gap-6">
+      <div class="space-y-6">
+        <!-- Quick Filter Search -->
+        <div class="relative">
+          <i data-lucide="search" class="w-3.5 h-3.5 text-sand-muted absolute left-3 top-1/2 -translate-y-1/2"></i>
+          <input 
+            id="globalSearch"
+            type="text" 
+            placeholder="Search sandUI..." 
+            onkeyup="handleGlobalFilter(this.value)"
+            class="w-full bg-sand-surface border border-sand-border rounded-lg py-2 pl-9 pr-3 text-[13px] text-white placeholder-sand-muted focus:outline-none focus:border-sand-borderHover transition"
+          />
+        </div>
+
+        <!-- Primary Views -->
+        <div class="space-y-1">
+          <div class="px-3 pb-1.5 text-[11.5px] font-medium text-sand-muted">Views & Templates</div>
+          <div onclick="switchSection('overview')" data-side="overview" class="sand-pill active">
+            <span class="flex items-center gap-2.5"><i data-lucide="compass" class="w-4 h-4"></i> Hero & Orbit</span>
+            <span class="text-[11px] theme-text-primary">New</span>
+          </div>
+          <div onclick="switchSection('devices')" data-side="devices" class="sand-pill">
+            <span class="flex items-center gap-2.5"><i data-lucide="server" class="w-4 h-4"></i> Devices Grid</span>
+            <span class="text-[11px] text-sand-muted" id="sidebarOnlineBadge">2/6</span>
+          </div>
+          <div onclick="switchSection('apps')" data-side="apps" class="sand-pill">
+            <span class="flex items-center gap-2.5"><i data-lucide="folder-kanban" class="w-4 h-4"></i> App Shelf</span>
+            <span class="text-[11px] text-sand-muted">5</span>
+          </div>
+          <div onclick="switchSection('account')" data-side="account" class="sand-pill">
+            <span class="flex items-center gap-2.5"><i data-lucide="credit-card" class="w-4 h-4"></i> Account & Feed</span>
+          </div>
+          <div onclick="switchSection('primitives')" data-side="primitives" class="sand-pill">
+            <span class="flex items-center gap-2.5"><i data-lucide="sliders-horizontal" class="w-4 h-4"></i> UI Primitives</span>
+          </div>
+          <div onclick="switchSection('components')" data-side="components" class="sand-pill">
+            <span class="flex items-center gap-2.5"><i data-lucide="blocks" class="w-4 h-4"></i> Component Library</span>
+            <span class="text-[11px] theme-text-primary">12+</span>
+          </div>
+        </div>
+
+        <!-- Live Nodes Quick Status -->
+        <div class="space-y-1">
+          <div class="px-3 pb-1.5 text-[11.5px] font-medium text-sand-muted">Connected Nodes</div>
+          <div onclick="toggleDeviceState(0)" class="sand-pill text-xs">
+            <span class="flex items-center gap-2.5"><i data-lucide="monitor" class="w-3.5 h-3.5"></i> originOS-alpha</span>
+            <span id="side-dot-0" class="w-2 h-2 rounded-full bg-sand-mint"></span>
+          </div>
+          <div onclick="toggleDeviceState(1)" class="sand-pill text-xs">
+            <span class="flex items-center gap-2.5"><i data-lucide="monitor" class="w-3.5 h-3.5"></i> originOS-beta</span>
+            <span id="side-dot-1" class="w-2 h-2 rounded-full bg-sand-mint"></span>
+          </div>
+          <div onclick="toggleDeviceState(2)" class="sand-pill text-xs">
+            <span class="flex items-center gap-2.5"><i data-lucide="monitor" class="w-3.5 h-3.5"></i> originOS-edge</span>
+            <span id="side-dot-2" class="w-2 h-2 rounded-full bg-sand-muted"></span>
+          </div>
+          <div onclick="toggleDeviceState(3)" class="sand-pill text-xs">
+            <span class="flex items-center gap-2.5"><i data-lucide="monitor" class="w-3.5 h-3.5"></i> originOS-vault</span>
+            <span id="side-dot-3" class="w-2 h-2 rounded-full bg-sand-muted"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Profile Footer Card -->
+      <div class="sand-card p-3 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-full theme-bg-primary font-bold text-xs flex items-center justify-center">SD</div>
+          <div>
+            <div class="text-xs font-semibold text-white leading-tight">SanDisk</div>
+            <div class="text-[11px] text-sand-secondary">Settings and plan</div>
+          </div>
+        </div>
+        <button onclick="switchSection('account')" class="p-1.5 rounded-lg text-sand-secondary hover:text-white hover:bg-sand-elevated transition cursor-pointer">
+          <i data-lucide="settings" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="min-w-0 space-y-14">
+
+      <!-- =====================================================================
+           SECTION 1: HERO & ORBITAL ECOSYSTEM
+           ===================================================================== -->
+      <section id="sec-overview" class="ui-section space-y-10">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center py-4">
+          <!-- Left Hero Copy -->
+          <div class="space-y-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sand-surface border border-sand-border text-xs text-sand-secondary">
+              <span class="w-1.5 h-1.5 rounded-full theme-dot-primary"></span>
+              <span>Pitch-black OLED &bull; Switchable Harmonic Palettes</span>
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl lg:text-[54px] font-bold tracking-[-0.035em] leading-[1.06] text-white">
+              One toolkit,<br />every interface.
+            </h1>
+
+            <p class="text-sand-secondary text-[15px] max-w-md leading-relaxed">
+              <strong class="text-white font-semibold">sandUI</strong> pairs true <code class="font-mono text-xs bg-sand-surface px-1.5 py-0.5 rounded border border-sand-border theme-text-primary">#000000</code> OLED surfaces with switchable Red/Orchid, Mint Green, Powder Blue, and Warm Butter palettes.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <button onclick="switchSection('devices')" class="px-5 py-2.5 rounded-xl theme-bg-primary font-semibold text-sm hover:brightness-105 transition cursor-pointer">
+                Explore components
+              </button>
+              <button onclick="switchSection('primitives')" class="px-4 py-2.5 rounded-xl text-sand-secondary hover:text-white font-medium text-sm transition cursor-pointer">
+                Switch color themes &rarr;
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Orbital App Wheel -->
+          <div class="relative flex items-center justify-center h-[310px] sm:h-[340px] select-none">
+            <!-- Center Atom Emblem -->
+            <div class="w-20 h-20 rounded-2xl bg-sand-surface border border-sand-border flex items-center justify-center theme-text-primary z-10">
+              <i data-lucide="atom" class="w-10 h-10 stroke-[1.5]"></i>
+            </div>
+
+            <!-- Rotating Ring of Pastel App Icons -->
+            <div id="orbitContainer" class="orbit-ring absolute w-[260px] h-[260px] sm:w-[290px] sm:h-[290px] rounded-full border border-dashed border-sand-border">
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick App Launch Grid -->
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xl font-bold tracking-tight">Featured Modules</h2>
+            <button onclick="switchSection('apps')" class="text-xs text-sand-secondary hover:text-white transition cursor-pointer">All modules &rarr;</button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            <div onclick="switchSection('devices')" class="sand-card sand-card-interactive p-4 flex items-center gap-3.5 cursor-pointer">
+              <div class="sand-icon-box mint"><i data-lucide="notebook-pen" class="w-4 h-4"></i></div>
+              <div class="min-w-0">
+                <div class="text-sm font-semibold text-white flex items-center gap-1">sandNotes <span class="text-sand-muted text-xs">&#8599;</span></div>
+                <div class="text-xs text-sand-secondary truncate">Cloud notes with tags and instant search</div>
+              </div>
+            </div>
+
+            <div onclick="switchSection('apps')" class="sand-card sand-card-interactive p-4 flex items-center gap-3.5 cursor-pointer">
+              <div class="sand-icon-box butter"><i data-lucide="image" class="w-4 h-4"></i></div>
+              <div class="min-w-0">
+                <div class="text-sm font-semibold text-white flex items-center gap-1">sandPhotos <span class="text-sand-muted text-xs">&#8599;</span></div>
+                <div class="text-xs text-sand-secondary truncate">High-contrast gallery and media storage</div>
+              </div>
+            </div>
+
+            <div onclick="switchSection('account')" class="sand-card sand-card-interactive p-4 flex items-center gap-3.5 cursor-pointer">
+              <div class="sand-icon-box sky"><i data-lucide="mail" class="w-4 h-4"></i></div>
+              <div class="min-w-0">
+                <div class="text-sm font-semibold text-white flex items-center gap-1">sandMail <span class="text-sand-muted text-xs">&#8599;</span></div>
+                <div class="text-xs text-sand-secondary truncate">Encrypted messaging between nodes</div>
+              </div>
+            </div>
+
+            <div onclick="switchSection('devices')" class="sand-card sand-card-interactive p-4 flex items-center gap-3.5 cursor-pointer">
+              <div class="sand-icon-box petal"><i data-lucide="zap" class="w-4 h-4"></i></div>
+              <div class="min-w-0">
+                <div class="text-sm font-semibold text-white flex items-center gap-1">sandBeam <span class="text-sand-muted text-xs">&#8599;</span></div>
+                <div class="text-xs text-sand-secondary truncate">Peer-to-peer file transfer across devices</div>
+              </div>
+            </div>
+          </div>
+          <!-- Your 10 Coolors Swatches + 3 Harmonic Channel-Shifted Extensions -->
+          <div class="sand-card p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <div class="text-sm font-semibold">Your Palette + Harmonic Shifts</div>
+              <span class="text-[11px] text-sand-muted">Click any swatch to copy</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs">
+              <div onclick="copyHex('#2E294E')" class="p-2 rounded-xl bg-black border border-sand-border hover:border-sand-borderHover cursor-pointer">
+                <div class="w-full h-6 rounded-md bg-[#2e294e] mb-1.5"></div>
+                <div class="font-medium text-[11px] truncate">Space Indigo</div>
+                <div class="font-mono text-[10px] text-sand-secondary">#2E294E</div>
+              </div>
+              <div onclick="copyHex('#8F7392')" class="p-2 rounded-xl bg-black border border-sand-border hover:border-sand-borderHover cursor-pointer">
+                <div class="w-full h-6 rounded-md bg-[#8f7392] mb-1.5"></div>
+                <div class="font-medium text-[11px] truncate">Dusty Mauve</div>
+                <div class="font-mono text-[10px] text-sand-secondary">#8F7392</div>
+              </div>
+              <div onclick="copyHex('#EFBCD5')" class="p-2 rounded-xl bg-black border border-sand-border hover:border-sand-borderHover cursor-pointer">
+                <div class="w-full h-6 rounded-md bg-[#efbcd5] mb-1.5"></div>
+                <div class="font-medium text-[11px] truncate">Pastel Petal</div>
+                <div class="font-mono text-[10px] text-sand-secondary">#EFBCD5</div>
+              </div>
+              <div onclick="copyHex('#D7AACE')" class="p-2 rounded-xl bg-black border border-sand-border hover:border-sand-borderHover cursor-pointer">
+                <div class="w-full h-6 rounded-md bg-[#d7aace] mb-1.5"></div>
+                <div class="font-medium text-[11px] truncate">Pink Orchid</div>
+                <div class="font-mono text-[10px] text-sand-secondary">#D7AACE</div>
+              </div>
+              <div onclick="copyHex('#BE97C6')" class="p-2 rounded-xl bg-black border border-sand-border hover:border-sand-borderHover cursor-pointer">
+                <div class="w-full h-6 rounded-md bg-[#be97c6] mb-1.5"></div>
+                <div class="font-medium text-[11px] truncate">Lilac</div>
+                <div class="font-mono text-[10px] text-sand-secondary">#BE97C6</div>
+              </div>
+              <div onclick="copyHex('#A27CC4')" class="p-2 rounded-xl bg-black border border-sand-border hover:border-sand-borderHover cursor-pointer">
+                <div class="w-full h-6 rounded-md bg-[#a27cc4] mb-1.5"></div>
+                <div class="font-medium text-[11px] truncate">Bright Lav.</div>
+                <div class="font-mono text-[10px] text-sand-secondary">#A27CC4</div>
+              </div>
+              <div onclick="copyHex('#8661C1')" class="p-2 rounded-xl bg-black border border-sand-border hover:border-sand-borderHover cursor-pointer">
+                <div class="w-full h-6 rounded-md bg-[#8661c1] mb-1.5"></div>
+                <div class="font-medium text-[11px] truncate">Lav. Purple</div>
+                <div class="font-mono text-[10px] text-sand-secondary">#8661C1</div>
+              </div>
+              <div onclick="copyHex('#695A94')" class="p-2 rounded-xl bg-black border border-sand-border hover:border-sand-borderHover cursor-pointer">
+                <div class="w-full h-6 rounded-md bg-[#695a94] mb-1.5"></div>
+                <div class="font-medium text-[11px] truncate">Dusty Grape</div>
+                <div class="font-mono text-[10px] text-sand-secondary">#695A94</div>
+              </div>
+              <div onclick="copyHex('#4B5267')" class="p-2 rounded-xl bg-black border border-sand-border hover:border-sand-borderHover cursor-pointer">
+                <div class="w-full h-6 rounded-md bg-[#4b5267] mb-1.5"></div>
+                <div class="font-medium text-[11px] truncate">Charcoal Blue</div>
+                <div class="font-mono text-[10px] text-sand-secondary">#4B5267</div>
+              </div>
+              <div onclick="copyHex('#C22887')" class="p-2 rounded-xl bg-black border border-sand-border hover:border-sand-borderHover cursor-pointer">
+                <div class="w-full h-6 rounded-md bg-[#c22887] mb-1.5"></div>
+                <div class="font-medium text-[11px] truncate">Violet Red</div>
+                <div class="font-mono text-[10px] text-sand-secondary">#C22887</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Palette Derivation Documentation & Interactive Hex Transformer -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Documentation: How Colors Are Derived From the Base Palette -->
+          <div class="sand-card p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-base font-bold text-white">How to Derive Colors From the Base Palette</h3>
+                <p class="text-xs text-sand-secondary">Rules for chipping new hues that match sandUI's OLED pastel balance</p>
+              </div>
+              <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-sand-pill text-sand-secondary border border-sand-border">Color Spec</span>
+            </div>
+
+            <div class="space-y-3 text-xs leading-relaxed text-sand-secondary">
+              <div class="p-3.5 rounded-xl bg-black border border-sand-border space-y-1">
+                <div class="font-semibold text-white flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-[#efbcd5]"></span>
+                  1. RGB Channel Swapping (Chipping from #EFBCD5)
+                </div>
+                <p>
+                  <code class="font-mono text-white">#EFBCD5</code> has channels <code class="font-mono text-white">R=EF</code>, <code class="font-mono text-white">G=BC</code>, <code class="font-mono text-white">B=D5</code>. Swapping or rotating those exact byte magnitudes preserves the soft luminance on <code class="font-mono text-white">#000000</code>:
+                </p>
+                <p class="font-mono text-[11px] text-white pt-1">
+                  #EFBCD5 &rarr; Mint #BCEFD5 (R/G swap) &bull; Sky #BCD5EF (rotate) &bull; Butter #EFDFBC (warm shift)
+                </p>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-black border border-sand-border space-y-1">
+                <div class="font-semibold text-white flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-[#be97c6]"></span>
+                  2. HSL Luminance & Saturation Banding
+                </div>
+                <p>
+                  To prevent neon eye-strain on pitch black, primary accents sit around <strong class="text-white">75%–88% lightness</strong> with moderate saturation (<strong class="text-white">35%–68%</strong>), while deep folder/card anchors drop lightness to <strong class="text-white">18%–32%</strong>.
+                </p>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-black border border-sand-border space-y-1">
+                <div class="font-semibold text-white flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-[#2e294e]"></span>
+                  3. Building a 4-Token Theme Set (Primary, Secondary, Deep, Vivid)
+                </div>
+                <p>
+                  Every palette needs a <span class="text-white">Primary</span> pastel for buttons/switches, a <span class="text-white">Secondary</span> muted tone for gradients, a <span class="text-white">Deep</span> shade (#2E294E style) for card depth, and a <span class="text-white">Vivid</span> accent (#C22887 style) for highlights.
+                </p>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-black border border-sand-border space-y-1">
+                <div class="font-semibold text-white flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-[#bcd5ef]"></span>
+                  4. Lucide Icons & Matching Rounding
+                </div>
+                <p>
+                  Always use <strong class="text-white">Lucide icons</strong> with consistent <code class="font-mono text-white">stroke-width</code> (<code class="font-mono text-white">1.75</code>–<code class="font-mono text-white">2</code>), <code class="font-mono text-white">stroke-linecap="round"</code>, and <code class="font-mono text-white">stroke-linejoin="round"</code>, and pair icon containers and UI controls with matching rounded corners (<code class="font-mono text-white">rounded-lg</code> / <code class="font-mono text-white">rounded-xl</code>) so icons sit naturally inside their frames.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Hex-to-sandUI Palette Generator -->
+          <div class="sand-card p-6 space-y-5">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-base font-bold text-white">Hex-to-sandUI Palette Plug-In</h3>
+                <p class="text-xs text-sand-secondary">Plug in any hex code to tune it into a balanced sandUI theme set</p>
+              </div>
+              <button onclick="applyGeneratedTheme()" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold theme-bg-primary hover:brightness-105 transition cursor-pointer">
+                Apply to Live UI
+              </button>
+            </div>
+
+            <!-- Input Row -->
+            <div class="flex flex-col sm:flex-row gap-3">
+              <div class="flex items-center gap-2.5 bg-black border border-sand-border rounded-xl px-3 py-2 flex-1">
+                <input id="customHexColorPicker" type="color" value="#38bdf8" oninput="syncFromColorPicker(this.value)" class="w-7 h-7 rounded-md bg-transparent border-0 cursor-pointer" />
+                <span class="font-mono text-xs text-sand-muted">#</span>
+                <input id="customHexInput" type="text" value="38BDF8" maxlength="7" oninput="syncFromHexInput(this.value)" placeholder="Enter hex e.g. 22C55E or FF6B6B" class="w-full bg-transparent font-mono text-sm text-white uppercase focus:outline-none" />
+              </div>
+              <button onclick="generateSandPalette()" class="px-4 py-2 rounded-xl bg-sand-elevated hover:bg-sand-pill border border-sand-border text-xs font-semibold text-white transition cursor-pointer">
+                Transform Hex
+              </button>
+            </div>
+
+            <!-- Quick Base-Palette Seed Chips -->
+            <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+              <span class="text-sand-muted mr-1">Seed with:</span>
+              <button onclick="presetHexSeed('#2E294E')" class="px-2.5 py-1 rounded-lg bg-black border border-sand-border hover:border-sand-borderHover font-mono text-white cursor-pointer">#2E294E</button>
+              <button onclick="presetHexSeed('#C22887')" class="px-2.5 py-1 rounded-lg bg-black border border-sand-border hover:border-sand-borderHover font-mono text-white cursor-pointer">#C22887</button>
+              <button onclick="presetHexSeed('#4B5267')" class="px-2.5 py-1 rounded-lg bg-black border border-sand-border hover:border-sand-borderHover font-mono text-white cursor-pointer">#4B5267</button>
+              <button onclick="presetHexSeed('#8661C1')" class="px-2.5 py-1 rounded-lg bg-black border border-sand-border hover:border-sand-borderHover font-mono text-white cursor-pointer">#8661C1</button>
+            </div>
+
+            <!-- Generated 4-Swatch Output -->
+            <div id="generatedSwatchesGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+              <div onclick="copyHex(generatedTheme.primary)" class="p-2.5 rounded-xl bg-black border border-sand-border hover:border-sand-borderHover cursor-pointer">
+                <div id="genSwatchPrimary" class="w-full h-9 rounded-lg mb-2"></div>
+                <div class="font-semibold text-[11px] text-white">Primary Pastel</div>
+                <div id="genHexPrimary" class="font-mono text-[10px] text-sand-secondary">#BCE7FA</div>
+              </div>
+              <div onclick="copyHex(generatedTheme.secondary)" class="p-2.5 rounded-xl bg-black border border-sand-border hover:border-sand-borderHover cursor-pointer">
+                <div id="genSwatchSecondary" class="w-full h-9 rounded-lg mb-2"></div>
+                <div class="font-semibold text-[11px] text-white">Secondary Soft</div>
+                <div id="genHexSecondary" class="font-mono text-[10px] text-sand-secondary">#9BBFD4</div>
+              </div>
+              <div onclick="copyHex(generatedTheme.deep)" class="p-2.5 rounded-xl bg-black border border-sand-border hover:border-sand-borderHover cursor-pointer">
+                <div id="genSwatchDeep" class="w-full h-9 rounded-lg mb-2"></div>
+                <div class="font-semibold text-[11px] text-white">Deep Anchor</div>
+                <div id="genHexDeep" class="font-mono text-[10px] text-sand-secondary">#253742</div>
+              </div>
+              <div onclick="copyHex(generatedTheme.vivid)" class="p-2.5 rounded-xl bg-black border border-sand-border hover:border-sand-borderHover cursor-pointer">
+                <div id="genSwatchVivid" class="w-full h-9 rounded-lg mb-2"></div>
+                <div class="font-semibold text-[11px] text-white">Vivid Accent</div>
+                <div id="genHexVivid" class="font-mono text-[10px] text-sand-secondary">#1EA3E3</div>
+              </div>
+            </div>
+
+            <!-- CSS Output Snippet -->
+            <div class="bg-black border border-sand-border rounded-xl p-3 flex items-center justify-between gap-3">
+              <code id="generatedCssOutput" class="font-mono text-[11px] text-sand-secondary overflow-x-auto whitespace-nowrap">
+                --theme-primary: #bce7fa; --theme-secondary: #9bbfd4; --theme-deep: #253742; --theme-vivid: #1ea3e3;
+              </code>
+              <button onclick="copyGeneratedCss()" class="p-1.5 rounded-lg text-sand-secondary hover:text-white hover:bg-sand-elevated transition flex-shrink-0 cursor-pointer" title="Copy generated CSS">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SECTION 6: EXPANDED COMPONENT LIBRARY & AUTHORING GUIDE
+           ===================================================================== -->
+      <section id="sec-components" class="ui-section space-y-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Component Library</h2>
+            <p class="text-xs sm:text-sm text-sand-secondary mt-1">
+              Ready-to-use OLED dark components using Lucide icons, rounded frames, and dynamic theme tokens.
+            </p>
+          </div>
+          <button onclick="copyComponentBlueprint()" class="px-4 py-2 rounded-xl text-xs font-semibold theme-bg-primary hover:brightness-105 transition flex items-center gap-2 self-start sm:self-auto cursor-pointer">
+            <i data-lucide="copy-plus" class="w-3.5 h-3.5"></i>
+            <span>Copy Component Boilerplate</span>
+          </button>
+        </div>
+
+        <!-- Grid of Diverse Interactive Components -->
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+
+          <!-- 1. Segmented Tabs & Live Panel -->
+          <div class="sand-card p-5 space-y-4 filterable-item">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-white flex items-center gap-2">
+                <i data-lucide="panel-top" class="w-4 h-4 theme-text-primary"></i>
+                Segmented Tabs
+              </span>
+              <span class="text-[11px] font-mono text-sand-muted">tabs</span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-1 p-1 rounded-xl bg-black border border-sand-border text-xs">
+              <button onclick="switchDemoTab('overview', this)" class="demo-tab-btn py-1.5 px-2 rounded-lg font-medium bg-sand-pill text-white transition cursor-pointer">Metrics</button>
+              <button onclick="switchDemoTab('logs', this)" class="demo-tab-btn py-1.5 px-2 rounded-lg font-medium text-sand-secondary hover:text-white transition cursor-pointer">Logs</button>
+              <button onclick="switchDemoTab('env', this)" class="demo-tab-btn py-1.5 px-2 rounded-lg font-medium text-sand-secondary hover:text-white transition cursor-pointer">Env</button>
+            </div>
+
+            <div id="demoTabPanel" class="p-3.5 rounded-xl bg-black border border-sand-border text-xs text-sand-secondary font-mono space-y-1">
+              <div class="text-white font-sans font-medium">Cluster Latency: 11.4ms</div>
+              <div>p99 jitter: 1.2ms &bull; packet loss: 0.00%</div>
+            </div>
+          </div>
+
+          <!-- 2. Progress Bars & Quota Meters -->
+          <div class="sand-card p-5 space-y-4 filterable-item">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-white flex items-center gap-2">
+                <i data-lucide="gauge" class="w-4 h-4 theme-text-primary"></i>
+                Progress & Quotas
+              </span>
+              <span class="text-[11px] font-mono text-sand-muted">progress</span>
+            </div>
+
+            <div class="space-y-3 text-xs">
+              <div class="space-y-1.5">
+                <div class="flex justify-between">
+                  <span class="text-sand-secondary">NVMe Pool Usage</span>
+                  <span class="font-mono text-white">72%</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-black border border-sand-border overflow-hidden">
+                  <div class="h-full rounded-full theme-bg-primary" style="width: 72%;"></div>
+                </div>
+              </div>
+
+              <div class="space-y-1.5">
+                <div class="flex justify-between">
+                  <span class="text-sand-secondary">Monthly Bandwidth</span>
+                  <span class="font-mono text-white">44%</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-black border border-sand-border overflow-hidden">
+                  <div class="h-full rounded-full bg-sand-mint" style="width: 44%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Badges, Chips & Status Tags -->
+          <div class="sand-card p-5 space-y-4 filterable-item">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-white flex items-center gap-2">
+                <i data-lucide="tags" class="w-4 h-4 theme-text-primary"></i>
+                Badges & Chips
+              </span>
+              <span class="text-[11px] font-mono text-sand-muted">badges</span>
+            </div>
+
+            <div class="flex flex-wrap gap-2 text-xs">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sand-pill border border-sand-border text-white font-medium">
+                <span class="w-1.5 h-1.5 rounded-full theme-dot-primary"></span>
+                Active Theme
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#bcefd5]/15 text-[#bcefd5] font-medium">
+                <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+                Verified
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#efdfbc]/15 text-[#efdfbc] font-medium">
+                <i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i>
+                Beta
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#bcd5ef]/15 text-[#bcd5ef] font-medium">
+                <i data-lucide="cpu" class="w-3.5 h-3.5"></i>
+                x86_64
+              </span>
+            </div>
+          </div>
+
+          <!-- 4. Range Slider & Stepper -->
+          <div class="sand-card p-5 space-y-4 filterable-item">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-white flex items-center gap-2">
+                <i data-lucide="sliders" class="w-4 h-4 theme-text-primary"></i>
+                Slider & Stepper
+              </span>
+              <span class="text-[11px] font-mono text-sand-muted">controls</span>
+            </div>
+
+            <div class="space-y-3">
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-sand-secondary">Worker Threads</span>
+                <span id="threadSliderVal" class="font-mono font-semibold text-white">8 cores</span>
+              </div>
+              <input
+                type="range"
+                min="1"
+                max="32"
+                value="8"
+                oninput="document.getElementById('threadSliderVal').innerText = this.value + ' cores'"
+                class="w-full accent-[#efbcd5] cursor-pointer outline-none focus:outline-none focus-visible:outline-none ring-0 focus:ring-0 border-0"
+              />
+              <div class="flex items-center justify-between pt-1">
+                <span class="text-xs text-sand-secondary">Replica Count</span>
+                <div class="flex items-center gap-2">
+                  <button onclick="stepReplica(-1)" class="w-7 h-7 rounded-lg bg-black border border-sand-border hover:border-sand-borderHover flex items-center justify-center text-white cursor-pointer">
+                    <i data-lucide="minus" class="w-3.5 h-3.5"></i>
+                  </button>
+                  <span id="replicaCountVal" class="font-mono text-xs font-semibold w-5 text-center">3</span>
+                  <button onclick="stepReplica(1)" class="w-7 h-7 rounded-lg bg-black border border-sand-border hover:border-sand-borderHover flex items-center justify-center text-white cursor-pointer">
+                    <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. Inline Callout & Alert Banner -->
+          <div class="sand-card p-5 space-y-4 filterable-item">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-white flex items-center gap-2">
+                <i data-lucide="info" class="w-4 h-4 theme-text-primary"></i>
+                Callout Box
+              </span>
+              <span class="text-[11px] font-mono text-sand-muted">callout</span>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-black border border-sand-border flex items-start gap-3">
+              <div class="sand-icon-box theme-icon-active w-8 h-8 rounded-lg">
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+              </div>
+              <div class="space-y-1">
+                <div class="text-xs font-semibold text-white">Consistent Icon Geometry</div>
+                <p class="text-[11.5px] text-sand-secondary leading-relaxed">
+                  Pair <code class="font-mono text-white">rounded-lg</code> / <code class="font-mono text-white">rounded-xl</code> containers with <code class="font-mono text-white">1.75px–2px</code> Lucide strokes.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 6. Accordion / Expandable Row -->
+          <div class="sand-card p-5 space-y-4 filterable-item">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-white flex items-center gap-2">
+                <i data-lucide="chevrons-up-down" class="w-4 h-4 theme-text-primary"></i>
+                Accordion Drawer
+              </span>
+              <span class="text-[11px] font-mono text-sand-muted">accordion</span>
+            </div>
+
+            <div class="rounded-xl bg-black border border-sand-border overflow-hidden">
+              <button onclick="toggleAccordion()" class="w-full px-3.5 py-2.5 flex items-center justify-between text-xs font-medium text-white hover:bg-sand-surface transition cursor-pointer">
+                <span class="flex items-center gap-2">
+                  <i data-lucide="terminal" class="w-3.5 h-3.5 theme-text-primary"></i>
+                  <span>Daemon Config Flags</span>
+                </span>
+                <i id="accordionChevron" data-lucide="chevron-down" class="w-4 h-4 text-sand-secondary transition-transform"></i>
+              </button>
+              <div id="accordionBody" class="px-3.5 pb-3 pt-1 text-[11px] font-mono text-sand-secondary border-t border-sand-border">
+                --oled-pure --lucide-stroke=1.75 --radius-md=12px
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Guide: How to Add More Components to sandUI -->
+        <div class="sand-card p-6 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                <i data-lucide="book-open" class="w-5 h-5 theme-text-primary"></i>
+                <span>Guide: How to Add More Components to sandUI</span>
+              </h3>
+              <p class="text-xs text-sand-secondary mt-0.5">
+                Follow these steps whenever you create a new widget, card, or control so it blends seamlessly with sandUI.
+              </p>
+            </div>
+            <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-sand-pill text-sand-secondary border border-sand-border self-start">Component Authoring Guide</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+            <div class="p-4 rounded-xl bg-black border border-sand-border space-y-2">
+              <div class="font-mono text-[11px] theme-text-primary font-semibold">STEP 01 &bull; SURFACE</div>
+              <div class="font-semibold text-white">Start With OLED Card Tokens</div>
+              <p class="text-sand-secondary leading-relaxed">
+                Use <code class="font-mono text-white">bg-sand-surface</code> (<code class="font-mono text-white">#0c0c0e</code>) over <code class="font-mono text-white">#000000</code> and <code class="font-mono text-white">border-sand-border</code> (<code class="font-mono text-white">#1b1b20</code>). Add <code class="font-mono text-white">sand-card-interactive</code> if clickable.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-black border border-sand-border space-y-2">
+              <div class="font-mono text-[11px] theme-text-primary font-semibold">STEP 02 &bull; THEME VARS</div>
+              <div class="font-semibold text-white">Bind Dynamic Theme Classes</div>
+              <p class="text-sand-secondary leading-relaxed">
+                Use <code class="font-mono text-white">theme-bg-primary</code> for main buttons/fills, <code class="font-mono text-white">theme-text-primary</code> for active labels, and <code class="font-mono text-white">theme-dot-primary</code> for live indicators so palette switching works automatically.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-black border border-sand-border space-y-2">
+              <div class="font-mono text-[11px] theme-text-primary font-semibold">STEP 03 &bull; ICONS & RADIUS</div>
+              <div class="font-semibold text-white">Match Lucide & Corner Curves</div>
+              <p class="text-sand-secondary leading-relaxed">
+                Use <code class="font-mono text-white">&lt;i data-lucide="..."&gt;&lt;/i&gt;</code> with <code class="font-mono text-white">w-4 h-4</code> (or <code class="font-mono text-white">w-3.5 h-3.5</code>) and keep nested radii concentric (<code class="font-mono text-white">rounded-2xl</code> card &rarr; <code class="font-mono text-white">rounded-xl</code> box &rarr; <code class="font-mono text-white">rounded-lg</code> button).
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-black border border-sand-border space-y-2">
+              <div class="font-mono text-[11px] theme-text-primary font-semibold">STEP 04 &bull; WIRE & REFRESH</div>
+              <div class="font-semibold text-white">Add Search & Re-run Lucide</div>
+              <p class="text-sand-secondary leading-relaxed">
+                Add <code class="font-mono text-white">filterable-item</code> so sidebar search finds your component, use <code class="font-mono text-white">showToast()</code> instead of <code class="font-mono text-white">alert()</code>, and call <code class="font-mono text-white">lucide.createIcons()</code> after dynamic DOM inserts.
+              </p>
+            </div>
+          </div>
+
+          <!-- Copyable Component Blueprint -->
+          <div class="bg-black border border-sand-border rounded-xl p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-mono text-sand-muted">Reusable Component Blueprint</span>
+              <button onclick="copyComponentBlueprint()" class="text-xs text-sand-secondary hover:text-white flex items-center gap-1.5 cursor-pointer">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                <span>Copy</span>
+              </button>
+            </div>
+            <pre id="componentBlueprintCode" class="font-mono text-[11px] text-sand-secondary overflow-x-auto leading-relaxed">&lt;div class="sand-card sand-card-interactive p-5 space-y-3 filterable-item"&gt;
+  &lt;div class="flex items-center justify-between"&gt;
+    &lt;div class="flex items-center gap-2.5"&gt;
+      &lt;div class="sand-icon-box theme-icon-active rounded-xl"&gt;
+        &lt;i data-lucide="cpu" class="w-4 h-4"&gt;&lt;/i&gt;
+      &lt;/div&gt;
+      &lt;span class="text-sm font-semibold text-white"&gt;New Component&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;span class="w-2 h-2 rounded-full theme-dot-primary"&gt;&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;p class="text-xs text-sand-secondary"&gt;Concise description matching sandUI spacing.&lt;/p&gt;
+  &lt;button onclick="showToast('Action triggered!')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold theme-bg-primary cursor-pointer"&gt;
+    Run Action
+  &lt;/button&gt;
+&lt;/div&gt;</pre>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Spectrum Gradient Hairline -->
+  <div class="sand-spectrum-line mt-12"></div>
+
+  <!-- Footer -->
+  <footer class="max-w-[1380px] w-full mx-auto px-4 sm:px-8 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 text-xs text-sand-secondary">
+    <div class="space-y-2">
+      <div class="flex items-center gap-2 font-bold text-white text-sm">
+        <i data-lucide="layers" class="w-4 h-4 theme-text-primary"></i>
+        <span>sandUI</span>
+      </div>
+      <p class="text-sand-muted">&copy; 2026 sandUI. Built for true black OLED displays.</p>
+    </div>
+
+    <div class="flex flex-wrap gap-6">
+      <a href="#sec-overview" onclick="switchSection('overview'); return false;" class="hover:text-white transition">Overview</a>
+      <a href="#sec-devices" onclick="switchSection('devices'); return false;" class="hover:text-white transition">Devices</a>
+      <a href="#sec-apps" onclick="switchSection('apps'); return false;" class="hover:text-white transition">App Shelf</a>
+      <a href="#sec-primitives" onclick="switchSection('primitives'); return false;" class="hover:text-white transition">Palettes</a>
+    </div>
+  </footer>
+
+  <!-- Interactive Showcase Logic -->
+  <script>
+    // 1. Data Models & Switchable Palettes
+    const themePalettes = {
+      petal: {
+        name: 'Petal & Orchid (Red/Pink)',
+        primary: '#efbcd5',
+        secondary: '#be97c6',
+        deep: '#2e294e',
+        vivid: '#c22887',
+        primaryRgb: '239, 188, 213',
+        secondaryRgb: '190, 151, 198',
+        toastKey: 'petal'
+      },
+      mint: {
+        name: 'Pastel Mint (Green)',
+        primary: '#bcefd5',
+        secondary: '#97c6b0',
+        deep: '#294e3f',
+        vivid: '#28c27d',
+        primaryRgb: '188, 239, 213',
+        secondaryRgb: '151, 198, 176',
+        toastKey: 'mint'
+      },
+      sky: {
+        name: 'Powder Sky (Blue)',
+        primary: '#bcd5ef',
+        secondary: '#97b0c6',
+        deep: '#293a4e',
+        vivid: '#287dc2',
+        primaryRgb: '188, 213, 239',
+        secondaryRgb: '151, 176, 198',
+        toastKey: 'sky'
+      },
+      butter: {
+        name: 'Warm Butter (Yellow)',
+        primary: '#efdfbc',
+        secondary: '#c6b797',
+        deep: '#4e4329',
+        vivid: '#c29728',
+        primaryRgb: '239, 223, 188',
+        secondaryRgb: '198, 183, 151',
+        toastKey: 'butter'
+      }
+    };
+
+    let activePaletteKey = 'petal';
+
+    function setThemePalette(key) {
+      const p = themePalettes[key];
+      if (!p) return;
+      activePaletteKey = key;
+
+      const root = document.documentElement;
+      root.style.setProperty('--theme-primary', p.primary);
+      root.style.setProperty('--theme-secondary', p.secondary);
+      root.style.setProperty('--theme-deep', p.deep);
+      root.style.setProperty('--theme-vivid', p.vivid);
+      root.style.setProperty('--theme-primary-rgb', p.primaryRgb);
+      root.style.setProperty('--theme-secondary-rgb', p.secondaryRgb);
+
+      // Update header swatch rings
+      document.querySelectorAll('.theme-swatch-btn').forEach(btn => {
+        if (btn.getAttribute('data-theme-btn') === key) {
+          btn.classList.add('ring-2', 'ring-white', 'ring-offset-2', 'ring-offset-black');
+          btn.classList.remove('opacity-70');
+        } else {
+          btn.classList.remove('ring-2', 'ring-white', 'ring-offset-2', 'ring-offset-black');
+          btn.classList.add('opacity-70');
+        }
+      });
+
+      // Update preset cards in Primitives section
+      document.querySelectorAll('.theme-preset-card').forEach(card => {
+        if (card.getAttribute('data-theme-card') === key) {
+          card.style.borderColor = p.primary;
+        } else {
+          card.style.borderColor = '';
+        }
+      });
+
+      renderDevices();
+      showToast(`Switched theme to ${p.name}`, p.toastKey);
+    }
+
+    const devicesData = [
+      { id: 0, name: 'originOS', os: 'originOS 700 · Linux x86_64', online: true, lastSeen: 'Online · Now', ports: 2 },
+      { id: 1, name: 'originOS', os: 'originOS 700 · Linux ARM64', online: true, lastSeen: 'Online · Now', ports: 1 },
+      { id: 2, name: 'originOS', os: 'originOS 700 · Linux', online: false, lastSeen: 'Offline · 3 days ago', ports: 0 },
+      { id: 3, name: 'originOS', os: 'originOS 700 · Linux x86_64', online: false, lastSeen: 'Offline · Oct 12, 2026', ports: 0 },
+      { id: 4, name: 'originOS', os: 'originOS 700 · Linux', online: false, lastSeen: 'Offline · Sep 18, 2026', ports: 0 },
+      { id: 5, name: 'originOS', os: 'originOS 700 · Linux x86_64', online: false, lastSeen: 'Offline · Sep 17, 2026', ports: 0 },
+    ];
+
+    const appsData = [
+      { id: 'notes', name: 'sandNotes', desc: 'Cloud notes with tags and search', category: 'everyday', icon: 'notebook-pen', outerBg: '#2e294e', innerBg: '#efbcd5' },
+      { id: 'photos', name: 'sandPhotos', desc: 'Photo storage and lossless sharing', category: 'everyday', icon: 'image', outerBg: '#4b4536', innerBg: '#efdfbc' },
+      { id: 'drive', name: 'sandDrive', desc: 'Encrypted cloud filesystem', category: 'tools', icon: 'hard-drive', outerBg: '#2b473b', innerBg: '#bcefd5' },
+      { id: 'mail', name: 'sandMail', desc: 'Instant mail between sandUI accounts', category: 'tools', icon: 'mail', outerBg: '#324254', innerBg: '#bcd5ef' },
+      { id: 'beam', name: 'sandBeam', desc: 'Direct peer-to-peer file beaming', category: 'dev', icon: 'zap', outerBg: '#4b3b52', innerBg: '#be97c6' },
+    ];
+
+    let currentAppLayout = 'shelf';
+    let currentAppCategory = 'all';
+
+    // 2. Render Orbit Icons (Using Custom Coolors Palette + Harmonic Mint/Sky/Butter)
+    function renderOrbit() {
+      const container = document.getElementById('orbitContainer');
+      const orbitIcons = [
+        { icon: 'message-circle', color: '#efbcd5', bg: 'rgba(239,188,213,0.16)' },
+        { icon: 'share-2', color: '#bcefd5', bg: 'rgba(188,239,213,0.16)' },
+        { icon: 'play-square', color: '#bcd5ef', bg: 'rgba(188,213,239,0.16)' },
+        { icon: 'network', color: '#efdfbc', bg: 'rgba(239,223,188,0.16)' },
+        { icon: 'layout-grid', color: '#a27cc4', bg: 'rgba(162,124,196,0.16)' },
+        { icon: 'box', color: '#c22887', bg: 'rgba(194,40,135,0.18)' },
+        { icon: 'git-branch', color: '#8f7392', bg: 'rgba(143,115,146,0.18)' },
+        { icon: 'gamepad-2', color: '#bcefd5', bg: 'rgba(188,239,213,0.16)' },
+        { icon: 'palette', color: '#efdfbc', bg: 'rgba(239,223,188,0.16)' },
+        { icon: 'notebook-pen', color: '#be97c6', bg: 'rgba(190,151,198,0.16)' },
+        { icon: 'hard-drive', color: '#bcd5ef', bg: 'rgba(188,213,239,0.16)' },
+        { icon: 'shield', color: '#d7aace', bg: 'rgba(215,170,206,0.16)' },
+      ];
+
+      const radius = 135;
+      orbitIcons.forEach((item, idx) => {
+        const angle = (idx / orbitIcons.length) * 2 * Math.PI;
+        const x = Math.cos(angle) * radius;
+        const y = Math.sin(angle) * radius;
+
+        const el = document.createElement('div');
+        el.className = 'orbit-item absolute w-10 h-10 rounded-xl border border-sand-border flex items-center justify-center';
+        el.style.backgroundColor = '#0c0c0e';
+        el.style.left = `calc(50% + ${x}px - 20px)`;
+        el.style.top = `calc(50% + ${y}px - 20px)`;
+        el.innerHTML = `<div class="w-7 h-7 rounded-lg flex items-center justify-center" style="background:${item.bg}; color:${item.color};"><i data-lucide="${item.icon}" class="w-4 h-4"></i></div>`;
+        container.appendChild(el);
+      });
+    }
+
+    // 3. Render Devices Grid (Adapts to active theme palette)
+    function renderDevices() {
+      const grid = document.getElementById('devicesGrid');
+      grid.innerHTML = '';
+
+      let onlineCount = 0;
+      let totalPorts = 0;
+
+      devicesData.forEach((dev) => {
+        if (dev.online) {
+          onlineCount++;
+          totalPorts += dev.ports;
+        }
+
+        const sideDot = document.getElementById(`side-dot-${dev.id}`);
+        if (sideDot) {
+          sideDot.className = dev.online
+            ? 'w-2 h-2 rounded-full theme-dot-primary'
+            : 'w-2 h-2 rounded-full bg-sand-muted';
+        }
+
+        const card = document.createElement('div');
+        card.onclick = () => toggleDeviceState(dev.id);
+        card.className = 'sand-card sand-card-interactive p-5 cursor-pointer filterable-item';
+        card.innerHTML = `
+          <div class="flex items-center justify-between mb-4">
+            <div class="sand-icon-box ${dev.online ? 'theme-icon-active' : ''}">
+              <i data-lucide="monitor" class="w-4 h-4"></i>
+            </div>
+            <span class="text-[11px] font-mono ${dev.online ? 'theme-text-primary' : 'text-sand-muted'}">${dev.online ? 'ACTIVE' : 'IDLE'}</span>
+          </div>
+          <div class="font-bold text-base text-white mb-0.5">${dev.name}</div>
+          <div class="text-xs text-sand-secondary mb-5">${dev.os}</div>
+          <div class="flex items-center justify-between text-xs">
+            <span class="flex items-center gap-2 ${dev.online ? 'text-white font-medium' : 'text-sand-muted'}">
+              <span class="w-2 h-2 rounded-full ${dev.online ? 'theme-dot-primary' : 'bg-sand-muted'}"></span>
+              ${dev.lastSeen}
+            </span>
+            <span class="${dev.ports > 0 ? 'text-sand-secondary' : 'text-sand-muted'}">${dev.ports} ports</span>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      document.getElementById('deviceSummaryText').innerText = `${onlineCount} of ${devicesData.length} online · ${totalPorts} ports forwarded`;
+      document.getElementById('sidebarOnlineBadge').innerText = `${onlineCount}/${devicesData.length}`;
+      lucide.createIcons();
+    }
+
+    function toggleDeviceState(id) {
+      const dev = devicesData.find(d => d.id === id);
+      if (!dev) return;
+      dev.online = !dev.online;
+      dev.lastSeen = dev.online ? 'Online · Just now' : 'Offline · Just now';
+      dev.ports = dev.online ? 1 : 0;
+
+      renderDevices();
+      showToast(`Node #${id + 1} is now ${dev.online ? 'Online' : 'Offline'}`, dev.online ? activePaletteKey : 'magenta');
+    }
+
+    function pingAllDevices() {
+      devicesData.forEach((d, idx) => {
+        if (idx < 3) {
+          d.online = true;
+          d.lastSeen = 'Online · Ping 14ms';
+          d.ports = idx === 0 ? 2 : 1;
+        }
+      });
+      renderDevices();
+      showToast('Pinged all nodes — 3 active responses');
+    }
+
+    // 4. Render App Shelf / List
+    function renderAppShelf() {
+      const container = document.getElementById('appShelfContainer');
+      container.innerHTML = '';
+
+      const filtered = currentAppCategory === 'all'
+        ? appsData
+        : appsData.filter(a => a.category === currentAppCategory);
+
+      if (currentAppLayout === 'shelf') {
+        container.className = 'grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4';
+        filtered.forEach(app => {
+          const el = document.createElement('div');
+          el.onclick = () => selectShelfApp(app);
+          el.className = 'sand-shelf-folder filterable-item';
+          el.style.backgroundColor = app.outerBg;
+          el.innerHTML = `
+            <div class="flex justify-center gap-1.5 pt-0.5 opacity-40">
+              <span class="w-3 h-1 rounded-full bg-black"></span>
+              <span class="w-3 h-1 rounded-full bg-black"></span>
+              <span class="w-3 h-1 rounded-full bg-black"></span>
+            </div>
+            <div class="w-full h-[132px] rounded-xl flex items-center justify-center text-black" style="background-color: ${app.innerBg};">
+              <i data-lucide="${app.icon}" class="w-9 h-9 stroke-[1.75]"></i>
+            </div>
+            <div class="font-bold text-[13.5px] text-white tracking-tight px-0.5">${app.name}</div>
+          `;
+          container.appendChild(el);
+        });
+      } else {
+        container.className = 'grid grid-cols-1 sm:grid-cols-2 gap-3.5';
+        filtered.forEach(app => {
+          const el = document.createElement('div');
+          el.onclick = () => selectShelfApp(app);
+          el.className = 'sand-card sand-card-interactive p-4 flex items-center justify-between cursor-pointer filterable-item';
+          el.innerHTML = `
+            <div class="flex items-center gap-3.5">
+              <div class="w-10 h-10 rounded-xl flex items-center justify-center text-black" style="background-color: ${app.innerBg};">
+                <i data-lucide="${app.icon}" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <div class="font-semibold text-sm text-white">${app.name}</div>
+                <div class="text-xs text-sand-secondary">${app.desc}</div>
+              </div>
+            </div>
+            <i data-lucide="arrow-up-right" class="w-4 h-4 text-sand-muted"></i>
+          `;
+          container.appendChild(el);
+        });
+      }
+
+      lucide.createIcons();
+    }
+
+    function selectShelfApp(app) {
+      document.getElementById('selectedAppName').innerText = app.name;
+      document.getElementById('selectedAppDesc').innerText = app.desc;
+    }
+
+    function setAppLayout(mode) {
+      currentAppLayout = mode;
+      const btnShelf = document.getElementById('btnViewShelf');
+      const btnList = document.getElementById('btnViewList');
+
+      if (mode === 'shelf') {
+        btnShelf.className = 'px-3 py-1 rounded-md text-xs font-medium bg-sand-pill text-white flex items-center gap-1.5 transition cursor-pointer';
+        btnList.className = 'px-3 py-1 rounded-md text-xs font-medium text-sand-secondary hover:text-white flex items-center gap-1.5 transition cursor-pointer';
+      } else {
+        btnList.className = 'px-3 py-1 rounded-md text-xs font-medium bg-sand-pill text-white flex items-center gap-1.5 transition cursor-pointer';
+        btnShelf.className = 'px-3 py-1 rounded-md text-xs font-medium text-sand-secondary hover:text-white flex items-center gap-1.5 transition cursor-pointer';
+      }
+      renderAppShelf();
+    }
+
+    function filterShelfCategory(cat, btn) {
+      currentAppCategory = cat;
+      document.querySelectorAll('.shelf-cat-btn').forEach(b => {
+        b.className = 'shelf-cat-btn px-3 py-1.5 rounded-lg text-xs font-medium text-sand-secondary hover:text-white bg-sand-surface transition cursor-pointer';
+      });
+      btn.className = 'shelf-cat-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-sand-pill text-white transition cursor-pointer';
+      renderAppShelf();
+    }
+
+    // 5. Navigation & Filtering
+    function switchSection(sectionId) {
+      // Update active pills in sidebar & top nav
+      document.querySelectorAll('.sand-pill[data-side]').forEach(el => {
+        el.classList.toggle('active', el.getAttribute('data-side') === sectionId);
+      });
+      document.querySelectorAll('.top-nav-btn').forEach(btn => {
+        if (btn.getAttribute('data-nav') === sectionId) {
+          btn.className = 'top-nav-btn px-3 py-1.5 rounded-lg text-sm font-medium text-white bg-sand-pill transition';
+        } else {
+          btn.className = 'top-nav-btn px-3 py-1.5 rounded-lg text-sm font-medium text-sand-secondary hover:text-white transition';
+        }
+      });
+
+      const target = document.getElementById(`sec-${sectionId}`);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function toggleMobileSidebar() {
+      const sidebar = document.getElementById('sidebarMenu');
+      sidebar.classList.toggle('hidden');
+      sidebar.classList.toggle('flex');
+    }
+
+    function handleGlobalFilter(query) {
+      const q = query.toLowerCase().trim();
+      document.querySelectorAll('.filterable-item').forEach(item => {
+        item.style.display = item.innerText.toLowerCase().includes(q) ? '' : 'none';
+      });
+    }
+
+    // 6. Account & Feed Actions
+    function claimDailyCredits() {
+      const counter = document.getElementById('creditCounter');
+      counter.innerText = parseInt(counter.innerText, 10) + 25;
+      const banner = document.getElementById('dailyCreditsBanner');
+      banner.style.opacity = '0.45';
+      banner.style.pointerEvents = 'none';
+      showToast('+25 daily credits added to your account!', 'petal');
+    }
+
+    function removeFeedItem(btn) {
+      const row = btn.closest('.feed-item');
+      row.remove();
+      const remaining = document.querySelectorAll('.feed-item').length;
+      document.getElementById('notifCounter').innerText = remaining;
+    }
+
+    function clearAllNotifications() {
+      document.getElementById('activityFeed').innerHTML = '<div class="py-6 text-center text-xs text-sand-muted">No recent activity</div>';
+      document.getElementById('notifCounter').innerText = '0';
+      showToast('Activity feed cleared', 'lavender');
+    }
+
+    // 7. Clipboard Helpers (Using execCommand fallback per iframe compatibility)
+    function safeCopy(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+      } catch (err) {
+        console.error('Copy failed', err);
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function copyCliCommand() {
+      const cmd = document.getElementById('cliCommandText').innerText;
+      safeCopy(cmd);
+      const icon = document.getElementById('cliCopyIcon');
+      icon.setAttribute('data-lucide', 'check');
+      lucide.createIcons();
+      showToast('Copied CLI command to clipboard', 'petal');
+      setTimeout(() => {
+        icon.setAttribute('data-lucide', 'copy');
+        lucide.createIcons();
+      }, 1500);
+    }
+
+    function copyGitCommands() {
+      const script = document.getElementById('gitPushScript').innerText;
+      safeCopy(script);
+      showToast('Copied Git commands for mc20000-01/sandUI', 'petal');
+    }
+
+    function copyHex(hex) {
+      safeCopy(hex);
+      showToast(`Copied color token ${hex}`, 'lavender');
+    }
+
+    // Hex-to-sandUI Harmonic Palette Generator
+    let generatedTheme = {
+      name: 'Custom Hex',
+      primary: '#bce7fa',
+      secondary: '#9bbfd4',
+      deep: '#253742',
+      vivid: '#1ea3e3',
+      primaryRgb: '188, 231, 250',
+      secondaryRgb: '155, 191, 212',
+      toastKey: 'sky'
+    };
+
+    function normalizeHex(raw) {
+      let clean = (raw || '').trim().replace(/^#/, '');
+      if (/^[0-9a-fA-F]{3}$/.test(clean)) {
+        clean = clean.split('').map(c => c + c).join('');
+      }
+      if (/^[0-9a-fA-F]{6}$/.test(clean)) {
+        return '#' + clean.toUpperCase();
+      }
+      return null;
+    }
+
+    function hexToRgb(hex) {
+      const n = parseInt(hex.slice(1), 16);
+      return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
+    }
+
+    function rgbToHex(r, g, b) {
+      const clamp = v => Math.max(0, Math.min(255, Math.round(v)));
+      return '#' + [clamp(r), clamp(g), clamp(b)].map(x => x.toString(16).padStart(2, '0')).join('').toUpperCase();
+    }
+
+    function rgbToHsl(r, g, b) {
+      r /= 255; g /= 255; b /= 255;
+      const max = Math.max(r, g, b), min = Math.min(r, g, b);
+      let h = 0, s = 0, l = (max + min) / 2;
+      if (max !== min) {
+        const d = max - min;
+        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+        switch (max) {
+          case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+          case g: h = (b - r) / d + 2; break;
+          case b: h = (r - g) / d + 4; break;
+        }
+        h /= 6;
+      }
+      return { h: h * 360, s: s * 100, l: l * 100 };
+    }
+
+    function hslToRgb(h, s, l) {
+      h = ((h % 360) + 360) % 360;
+      s = Math.max(0, Math.min(100, s)) / 100;
+      l = Math.max(0, Math.min(100, l)) / 100;
+      const c = (1 - Math.abs(2 * l - 1)) * s;
+      const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+      const m = l - c / 2;
+      let r1 = 0, g1 = 0, b1 = 0;
+      if (h < 60) { r1 = c; g1 = x; }
+      else if (h < 120) { r1 = x; g1 = c; }
+      else if (h < 180) { g1 = c; b1 = x; }
+      else if (h < 240) { g1 = x; b1 = c; }
+      else if (h < 300) { r1 = x; b1 = c; }
+      else { r1 = c; b1 = x; }
+      return {
+        r: (r1 + m) * 255,
+        g: (g1 + m) * 255,
+        b: (b1 + m) * 255
+      };
+    }
+
+    function generateSandPalette(hexOverride) {
+      const inputEl = document.getElementById('customHexInput');
+      const pickerEl = document.getElementById('customHexColorPicker');
+      const normalized = normalizeHex(hexOverride || inputEl.value);
+      if (!normalized) {
+        showToast('Enter a valid 3 or 6 digit hex code', 'magenta');
+        return;
+      }
+
+      inputEl.value = normalized.slice(1);
+      pickerEl.value = normalized.toLowerCase();
+
+      const { r, g, b } = hexToRgb(normalized);
+      const { h } = rgbToHsl(r, g, b);
+
+      // Chip & tune into sandUI's balanced OLED pastel + deep anchor band
+      const primaryRgb = hslToRgb(h, 56, 82);
+      const secondaryRgb = hslToRgb((h + 18) % 360, 38, 68);
+      const deepRgb = hslToRgb(h, 36, 24);
+      const vividRgb = hslToRgb(h, 68, 54);
+
+      const primaryHex = rgbToHex(primaryRgb.r, primaryRgb.g, primaryRgb.b);
+      const secondaryHex = rgbToHex(secondaryRgb.r, secondaryRgb.g, secondaryRgb.b);
+      const deepHex = rgbToHex(deepRgb.r, deepRgb.g, deepRgb.b);
+      const vividHex = rgbToHex(vividRgb.r, vividRgb.g, vividRgb.b);
+
+      generatedTheme = {
+        name: `Custom (${normalized})`,
+        primary: primaryHex.toLowerCase(),
+        secondary: secondaryHex.toLowerCase(),
+        deep: deepHex.toLowerCase(),
+        vivid: vividHex.toLowerCase(),
+        primaryRgb: `${Math.round(primaryRgb.r)}, ${Math.round(primaryRgb.g)}, ${Math.round(primaryRgb.b)}`,
+        secondaryRgb: `${Math.round(secondaryRgb.r)}, ${Math.round(secondaryRgb.g)}, ${Math.round(secondaryRgb.b)}`,
+        toastKey: 'lavender'
+      };
+
+      document.getElementById('genSwatchPrimary').style.backgroundColor = primaryHex;
+      document.getElementById('genSwatchSecondary').style.backgroundColor = secondaryHex;
+      document.getElementById('genSwatchDeep').style.backgroundColor = deepHex;
+      document.getElementById('genSwatchVivid').style.backgroundColor = vividHex;
+
+      document.getElementById('genHexPrimary').innerText = primaryHex;
+      document.getElementById('genHexSecondary').innerText = secondaryHex;
+      document.getElementById('genHexDeep').innerText = deepHex;
+      document.getElementById('genHexVivid').innerText = vividHex;
+
+      document.getElementById('generatedCssOutput').innerText =
+        `--theme-primary: ${generatedTheme.primary}; --theme-secondary: ${generatedTheme.secondary}; --theme-deep: ${generatedTheme.deep}; --theme-vivid: ${generatedTheme.vivid};`;
+    }
+
+    function syncFromColorPicker(val) {
+      document.getElementById('customHexInput').value = val.replace(/^#/, '').toUpperCase();
+      generateSandPalette(val);
+    }
+
+    function syncFromHexInput(val) {
+      const normalized = normalizeHex(val);
+      if (normalized) {
+        document.getElementById('customHexColorPicker').value = normalized.toLowerCase();
+        generateSandPalette(normalized);
+      }
+    }
+
+    function presetHexSeed(hex) {
+      document.getElementById('customHexInput').value = hex.slice(1);
+      document.getElementById('customHexColorPicker').value = hex.toLowerCase();
+      generateSandPalette(hex);
+    }
+
+    function applyGeneratedTheme() {
+      themePalettes.custom = { ...generatedTheme };
+      setThemePalette('custom');
+    }
+
+    function copyGeneratedCss() {
+      const cssText = document.getElementById('generatedCssOutput').innerText;
+      safeCopy(cssText);
+      showToast('Copied generated theme CSS variables', 'mint');
+    }
+
+    // Component Library Interactive Helpers
+    function switchDemoTab(tabKey, btn) {
+      document.querySelectorAll('.demo-tab-btn').forEach(b => {
+        b.className = 'demo-tab-btn py-1.5 px-2 rounded-lg font-medium text-sand-secondary hover:text-white transition cursor-pointer';
+      });
+      btn.className = 'demo-tab-btn py-1.5 px-2 rounded-lg font-medium bg-sand-pill text-white transition cursor-pointer';
+
+      const panel = document.getElementById('demoTabPanel');
+      if (tabKey === 'overview') {
+        panel.innerHTML = '<div class="text-white font-sans font-medium">Cluster Latency: 11.4ms</div><div>p99 jitter: 1.2ms &bull; packet loss: 0.00%</div>';
+      } else if (tabKey === 'logs') {
+        panel.innerHTML = '<div class="text-white font-sans font-medium">[14:40:02] Mesh sync complete</div><div>6 nodes verified &bull; 0 warnings</div>';
+      } else {
+        panel.innerHTML = '<div class="text-white font-sans font-medium">Runtime Profile</div><div>SAND_UI_RADIUS=12px &bull; LUCIDE_STROKE=1.75</div>';
+      }
+    }
+
+    let replicaCount = 3;
+    function stepReplica(delta) {
+      replicaCount = Math.max(1, Math.min(16, replicaCount + delta));
+      document.getElementById('replicaCountVal').innerText = replicaCount;
+    }
+
+    let accordionOpen = true;
+    function toggleAccordion() {
+      accordionOpen = !accordionOpen;
+      const body = document.getElementById('accordionBody');
+      const chev = document.getElementById('accordionChevron');
+      body.classList.toggle('hidden', !accordionOpen);
+      chev.style.transform = accordionOpen ? 'rotate(0deg)' : 'rotate(-90deg)';
+    }
+
+    function copyComponentBlueprint() {
+      const code = document.getElementById('componentBlueprintCode').innerText;
+      safeCopy(code);
+      showToast('Copied sandUI component blueprint', 'petal');
+    }
+
+    function copyToolkitSnippet() {
+      const tokens = `:root {\n  --sand-canvas: #000000;\n  --sand-surface: #0c0c0e;\n  --sand-indigo: #2e294e;\n  --sand-mauve: #8f7392;\n  --sand-petal: #efbcd5;\n  --sand-orchid: #d7aace;\n  --sand-lilac: #be97c6;\n  --sand-lavender: #a27cc4;\n  --sand-purple: #8661c1;\n  --sand-grape: #695a94;\n  --sand-charcoal: #4b5267;\n  --sand-magenta: #c22887;\n  --sand-mint: #bcefd5;\n  --sand-sky: #bcd5ef;\n  --sand-butter: #efdfbc;\n}`;
+      safeCopy(tokens);
+      showToast('Copied sandUI CSS variables (including Mint, Sky & Butter)!', 'mint');
+    }
+
+    // 8. Non-blocking Toast Banner
+    function showToast(message, accent = null) {
+      const container = document.getElementById('toastContainer');
+      const colors = {
+        petal: '#efbcd5',
+        lavender: '#a27cc4',
+        purple: '#8661c1',
+        magenta: '#c22887',
+        indigo: '#2e294e',
+        mint: '#bcefd5',
+        sky: '#bcd5ef',
+        butter: '#efdfbc'
+      };
+      const key = accent || activePaletteKey;
+      const dotColor = colors[key] || themePalettes[activePaletteKey].primary;
+
+      const toast = document.createElement('div');
+      toast.className = 'pointer-events-auto bg-[#0c0c0e] border border-[#26262e] text-white px-4 py-2.5 rounded-xl text-xs font-medium flex items-center gap-2.5 transition-all duration-200 translate-y-2 opacity-0';
+      toast.innerHTML = `<span class="w-2 h-2 rounded-full flex-shrink-0" style="background:${dotColor};"></span><span>${message}</span>`;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 220);
+      }, 2600);
+    }
+
+    // Initialize Showcase on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderOrbit();
+      renderDevices();
+      renderAppShelf();
+      generateSandPalette('#38BDF8');
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

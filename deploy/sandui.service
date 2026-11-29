@@ -1,0 +1,18 @@
+[Unit]
+Description=sandUI demo server (localhost:4548)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/server/sandUI
+Environment=PORT=4548
+ExecStart=/usr/bin/node /home/server/sandUI/server.js
+Restart=always
+RestartSec=2
+User=server
+Group=server
+StandardOutput=append:/home/server/sandUI/server.log
+StandardError=append:/home/server/sandUI/server.log
+
+[Install]
+WantedBy=multi-user.target

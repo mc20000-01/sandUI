@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Component Library — sandUI</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/tailwind.config.js"></script>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body data-page="components" class="min-h-screen flex flex-col selection:bg-sand-lavender/30 selection:text-white">
+
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+  <div id="appHeader"></div>
+
+  <div class="flex-1 max-w-[1380px] w-full mx-auto px-4 sm:px-8 py-6 sm:py-8 grid grid-cols-1 md:grid-cols-[240px_1fr] gap-8 lg:gap-12">
+    <aside id="sidebarMenu" class="hidden md:flex flex-col justify-between gap-6"></aside>
+
+    <main class="min-w-0 space-y-14">
+      <section id="sec-components" class="ui-section space-y-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Component Library</h2>
+            <p class="text-xs sm:text-sm text-sand-secondary mt-1">Ready-to-use OLED dark components using Lucide icons, rounded frames, and dynamic theme tokens.</p>
+          </div>
+          <button onclick="copyComponentBlueprint()" class="px-4 py-2 rounded-xl text-xs font-semibold theme-bg-primary hover:brightness-105 transition flex items-center gap-2 self-start sm:self-auto cursor-pointer">
+            <i data-lucide="copy-plus" class="w-3.5 h-3.5"></i>
+            <span>Copy Component Boilerplate</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+
+          <!-- 1. Segmented Tabs -->
+          <div class="sand-card p-5 space-y-4 filterable-item">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-white flex items-center gap-2"><i data-lucide="panel-top" class="w-4 h-4 theme-text-primary"></i>Segmented Tabs</span>
+              <span class="text-[11px] font-mono text-sand-muted">tabs</span>
+            </div>
+            <div class="grid grid-cols-3 gap-1 p-1 rounded-xl bg-black border border-sand-border text-xs">
+              <button onclick="switchDemoTab('overview', this)" class="demo-tab-btn py-1.5 px-2 rounded-lg font-medium bg-sand-pill text-white transition cursor-pointer">Metrics</button>
+              <button onclick="switchDemoTab('logs', this)" class="demo-tab-btn py-1.5 px-2 rounded-lg font-medium text-sand-secondary hover:text-white transition cursor-pointer">Logs</button>
+              <button onclick="switchDemoTab('env', this)" class="demo-tab-btn py-1.5 px-2 rounded-lg font-medium text-sand-secondary hover:text-white transition cursor-pointer">Env</button>
+            </div>
+            <div id="demoTabPanel" class="p-3.5 rounded-xl bg-black border border-sand-border text-xs text-sand-secondary font-mono space-y-1">
+              <div class="text-white font-sans font-medium">Cluster Latency: 11.4ms</div>
+              <div>p99 jitter: 1.2ms &bull; packet loss: 0.00%</div>
+            </div>
+          </div>
+
+          <!-- 2. Progress Bars -->
+          <div class="sand-card p-5 space-y-4 filterable-item">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-white flex items-center gap-2"><i data-lucide="gauge" class="w-4 h-4 theme-text-primary"></i>Progress &amp; Quotas</span>
+              <span class="text-[11px] font-mono text-sand-muted">progress</span>
+            </div>
+            <div class="space-y-3 text-xs">
+              <div class="space-y-1.5">
+                <div class="flex justify-between"><span class="text-sand-secondary">NVMe Pool Usage</span><span class="font-mono text-white">72%</span></div>
+                <div class="w-full h-2 rounded-full bg-black border border-sand-border overflow-hidden"><div class="h-full rounded-full theme-bg-primary" style="width: 72%;"></div></div>
+              </div>
+              <div class="space-y-1.5">
+                <div class="flex justify-between"><span class="text-sand-secondary">Monthly Bandwidth</span><span class="font-mono text-white">44%</span></div>
+                <div class="w-full h-2 rounded-full bg-black border border-sand-border overflow-hidden"><div class="h-full rounded-full bg-sand-mint" style="width: 44%;"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Badges & Chips -->
+          <div class="sand-card p-5 space-y-4 filterable-item">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-white flex items-center gap-2"><i data-lucide="tags" class="w-4 h-4 theme-text-primary"></i>Badges &amp; Chips</span>
+              <span class="text-[11px] font-mono text-sand-muted">badges</span>
+            </div>
+            <div class="flex flex-wrap gap-2 text-xs">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sand-pill border border-sand-border text-white font-medium"><span class="w-1.5 h-1.5 rounded-full theme-dot-primary"></span>Active Theme</span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#bcefd5]/15 text-[#bcefd5] font-medium"><i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>Verified</span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#efdfbc]/15 text-[#efdfbc] font-medium"><i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i>Beta</span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#bcd5ef]/15 text-[#bcd5ef] font-medium"><i data-lucide="cpu" class="w-3.5 h-3.5"></i>x86_64</span>
+            </div>
+          </div>
+
+          <!-- 4. Range Slider & Stepper -->
+          <div class="sand-card p-5 space-y-4 filterable-item">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-white flex items-center gap-2"><i data-lucide="sliders" class="w-4 h-4 theme-text-primary"></i>Slider &amp; Stepper</span>
+              <span class="text-[11px] font-mono text-sand-muted">controls</span>
+            </div>
+            <div class="space-y-3">
+              <div class="flex items-center justify-between text-xs"><span class="text-sand-secondary">Worker Threads</span><span id="threadSliderVal" class="font-mono font-semibold text-white">8 cores</span></div>
+              <input type="range" min="1" max="32" value="8" oninput="document.getElementById('threadSliderVal').innerText = this.value + ' cores'" class="w-full accent-[#efbcd5] cursor-pointer outline-none focus:outline-none focus-visible:outline-none ring-0 focus:ring-0 border-0" />
+              <div class="flex items-center justify-between pt-1">
+                <span class="text-xs text-sand-secondary">Replica Count</span>
+                <div class="flex items-center gap-2">
+                  <button onclick="stepReplica(-1)" class="w-7 h-7 rounded-lg bg-black border border-sand-border hover:border-sand-borderHover flex items-center justify-center text-white cursor-pointer"><i data-lucide="minus" class="w-3.5 h-3.5"></i></button>
+                  <span id="replicaCountVal" class="font-mono text-xs font-semibold w-5 text-center">3</span>
+                  <button onclick="stepReplica(1)" class="w-7 h-7 rounded-lg bg-black border border-sand-border hover:border-sand-borderHover flex items-center justify-center text-white cursor-pointer"><i data-lucide="plus" class="w-3.5 h-3.5"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. Callout -->
+          <div class="sand-card p-5 space-y-4 filterable-item">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-white flex items-center gap-2"><i data-lucide="info" class="w-4 h-4 theme-text-primary"></i>Callout Box</span>
+              <span class="text-[11px] font-mono text-sand-muted">callout</span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-black border border-sand-border flex items-start gap-3">
+              <div class="sand-icon-box theme-icon-active w-8 h-8 rounded-lg"><i data-lucide="sparkles" class="w-4 h-4"></i></div>
+              <div class="space-y-1">
+                <div class="text-xs font-semibold text-white">Consistent Icon Geometry</div>
+                <p class="text-[11.5px] text-sand-secondary leading-relaxed">Pair <code class="font-mono text-white">rounded-lg</code> / <code class="font-mono text-white">rounded-xl</code> containers with <code class="font-mono text-white">1.75px&ndash;2px</code> Lucide strokes.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 6. Accordion -->
+          <div class="sand-card p-5 space-y-4 filterable-item">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-white flex items-center gap-2"><i data-lucide="chevrons-up-down" class="w-4 h-4 theme-text-primary"></i>Accordion Drawer</span>
+              <span class="text-[11px] font-mono text-sand-muted">accordion</span>
+            </div>
+            <div class="rounded-xl bg-black border border-sand-border overflow-hidden">
+              <button onclick="toggleAccordion()" class="w-full px-3.5 py-2.5 flex items-center justify-between text-xs font-medium text-white hover:bg-sand-surface transition cursor-pointer">
+                <span class="flex items-center gap-2"><i data-lucide="terminal" class="w-3.5 h-3.5 theme-text-primary"></i><span>Daemon Config Flags</span></span>
+                <i id="accordionChevron" data-lucide="chevron-down" class="w-4 h-4 text-sand-secondary transition-transform"></i>
+              </button>
+              <div id="accordionBody" class="px-3.5 pb-3 pt-1 text-[11px] font-mono text-sand-secondary border-t border-sand-border">--oled-pure --lucide-stroke=1.75 --radius-md=12px</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DEEPER EXAMPLES CROSS-LINK -->
+        <div class="sand-card p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="text-lg font-bold text-white flex items-center gap-2"><i data-lucide="shapes" class="w-5 h-5 theme-text-primary"></i><span>Go deeper: linked example pages</span></h3>
+              <p class="text-xs text-sand-secondary mt-0.5">Each page focuses on one family of patterns, with working controls you can copy.</p>
+            </div>
+            <a href="examples.html" class="text-xs theme-text-primary hover:underline self-start sm:self-auto">Open gallery &rarr;</a>
+          </div>
+          <div class="grid grid-cols-2 lg:grid-cols-5 gap-2.5">
+            <a href="example-buttons.html" class="p-3.5 rounded-xl bg-black border border-sand-border hover:border-sand-borderHover space-y-2"><i data-lucide="mouse-pointer-click" class="w-4 h-4 theme-text-primary"></i><div class="text-xs font-semibold text-white">Buttons</div><div class="text-[11px] text-sand-secondary">Controls</div></a>
+            <a href="example-cards.html" class="p-3.5 rounded-xl bg-black border border-sand-border hover:border-sand-borderHover space-y-2"><i data-lucide="layout-panel-top" class="w-4 h-4 theme-text-primary"></i><div class="text-xs font-semibold text-white">Cards</div><div class="text-[11px] text-sand-secondary">Containers</div></a>
+            <a href="example-forms.html" class="p-3.5 rounded-xl bg-black border border-sand-border hover:border-sand-borderHover space-y-2"><i data-lucide="text-cursor-input" class="w-4 h-4 theme-text-primary"></i><div class="text-xs font-semibold text-white">Forms</div><div class="text-[11px] text-sand-secondary">Inputs</div></a>
+            <a href="example-data.html" class="p-3.5 rounded-xl bg-black border border-sand-border hover:border-sand-borderHover space-y-2"><i data-lucide="table-2" class="w-4 h-4 theme-text-primary"></i><div class="text-xs font-semibold text-white">Data</div><div class="text-[11px] text-sand-secondary">Tables &amp; gauges</div></a>
+            <a href="example-feedback.html" class="p-3.5 rounded-xl bg-black border border-sand-border hover:border-sand-borderHover space-y-2"><i data-lucide="bell-ring" class="w-4 h-4 theme-text-primary"></i><div class="text-xs font-semibold text-white">Feedback</div><div class="text-[11px] text-sand-secondary">Toasts &amp; states</div></a>
+          </div>
+        </div>
+
+        <!-- AUTHORING GUIDE -->
+        <div class="sand-card p-6 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="text-lg font-bold text-white flex items-center gap-2"><i data-lucide="book-open" class="w-5 h-5 theme-text-primary"></i><span>Guide: How to Add More Components to sandUI</span></h3>
+              <p class="text-xs text-sand-secondary mt-0.5">Follow these steps whenever you create a new widget, card, or control so it blends seamlessly with sandUI.</p>
+            </div>
+            <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-sand-pill text-sand-secondary border border-sand-border self-start">Component Authoring Guide</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+            <div class="p-4 rounded-xl bg-black border border-sand-border space-y-2">
+              <div class="font-mono text-[11px] theme-text-primary font-semibold">STEP 01 &bull; SURFACE</div>
+              <div class="font-semibold text-white">Start With OLED Card Tokens</div>
+              <p class="text-sand-secondary leading-relaxed">Use <code class="font-mono text-white">bg-sand-surface</code> (<code class="font-mono text-white">#0c0c0e</code>) over <code class="font-mono text-white">#000000</code> and <code class="font-mono text-white">border-sand-border</code> (<code class="font-mono text-white">#1b1b20</code>). Add <code class="font-mono text-white">sand-card-interactive</code> if clickable.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-black border border-sand-border space-y-2">
+              <div class="font-mono text-[11px] theme-text-primary font-semibold">STEP 02 &bull; THEME VARS</div>
+              <div class="font-semibold text-white">Bind Dynamic Theme Classes</div>
+              <p class="text-sand-secondary leading-relaxed">Use <code class="font-mono text-white">theme-bg-primary</code> for main buttons/fills, <code class="font-mono text-white">theme-text-primary</code> for active labels, and <code class="font-mono text-white">theme-dot-primary</code> for live indicators so palette switching works automatically.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-black border border-sand-border space-y-2">
+              <div class="font-mono text-[11px] theme-text-primary font-semibold">STEP 03 &bull; ICONS &amp; RADIUS</div>
+              <div class="font-semibold text-white">Match Lucide &amp; Corner Curves</div>
+              <p class="text-sand-secondary leading-relaxed">Use <code class="font-mono text-white">&lt;i data-lucide="..."&gt;&lt;/i&gt;</code> with <code class="font-mono text-white">w-4 h-4</code> (or <code class="font-mono text-white">w-3.5 h-3.5</code>) and keep nested radii concentric (<code class="font-mono text-white">rounded-2xl</code> card &rarr; <code class="font-mono text-white">rounded-xl</code> box &rarr; <code class="font-mono text-white">rounded-lg</code> button).</p>
+            </div>
+            <div class="p-4 rounded-xl bg-black border border-sand-border space-y-2">
+              <div class="font-mono text-[11px] theme-text-primary font-semibold">STEP 04 &bull; WIRE &amp; REFRESH</div>
+              <div class="font-semibold text-white">Add Search &amp; Re-run Lucide</div>
+              <p class="text-sand-secondary leading-relaxed">Add <code class="font-mono text-white">filterable-item</code> so sidebar search finds your component, use <code class="font-mono text-white">showToast()</code> instead of <code class="font-mono text-white">alert()</code>, and call <code class="font-mono text-white">sandRefreshIcons()</code> after dynamic DOM inserts.</p>
+            </div>
+          </div>
+
+          <div class="bg-black border border-sand-border rounded-xl p-4 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-mono text-sand-muted">Reusable Component Blueprint</span>
+              <button onclick="copyComponentBlueprint()" class="text-xs text-sand-secondary hover:text-white flex items-center gap-1.5 cursor-pointer"><i data-lucide="copy" class="w-3.5 h-3.5"></i><span>Copy</span></button>
+            </div>
+            <pre id="componentBlueprintCode" class="font-mono text-[11px] text-sand-secondary overflow-x-auto leading-relaxed">&lt;div class="sand-card sand-card-interactive p-5 space-y-3 filterable-item"&gt;
+  &lt;div class="flex items-center justify-between"&gt;
+    &lt;div class="flex items-center gap-2.5"&gt;
+      &lt;div class="sand-icon-box theme-icon-active rounded-xl"&gt;
+        &lt;i data-lucide="cpu" class="w-4 h-4"&gt;&lt;/i&gt;
+      &lt;/div&gt;
+      &lt;span class="text-sm font-semibold text-white"&gt;New Component&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;span class="w-2 h-2 rounded-full theme-dot-primary"&gt;&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;p class="text-xs text-sand-secondary"&gt;Concise description matching sandUI spacing.&lt;/p&gt;
+  &lt;button onclick="showToast('Action triggered!')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold theme-bg-primary cursor-pointer"&gt;
+    Run Action
+  &lt;/button&gt;
+&lt;/div&gt;</pre>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="appFooter"></div>
+
+  <script src="assets/core.js"></script>
+  <script src="assets/shell.js"></script>
+  <script src="assets/pages/components.js"></script>
+</body>
+</html>

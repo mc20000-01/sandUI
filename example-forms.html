@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>sandUI — Forms &amp; Inputs Examples</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/tailwind.config.js"></script>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body data-page="example-forms" class="min-h-screen flex flex-col selection:bg-sand-lavender/30 selection:text-white">
+
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+  <div id="appHeader"></div>
+
+  <div class="flex-1 max-w-[1380px] w-full mx-auto px-4 sm:px-8 py-6 sm:py-8 grid grid-cols-1 md:grid-cols-[240px_1fr] gap-8 lg:gap-12">
+    <aside id="sidebarMenu" class="hidden md:flex flex-col justify-between gap-6"></aside>
+
+    <main class="min-w-0 space-y-14">
+
+      <section id="sec-example-forms" class="ui-section space-y-8">
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center gap-2 text-[11px] text-sand-muted">
+            <a href="index.html" class="hover:text-white transition">Overview</a><span>/</span>
+            <a href="examples.html" class="hover:text-white transition">Examples</a><span>/</span>
+            <span class="theme-text-primary">Forms &amp; Inputs</span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-white">Forms &amp; Inputs</h1>
+          <p class="text-sand-secondary text-[15px] max-w-2xl leading-relaxed">
+            Every field type on a pitch-black canvas: text, search, select, textarea, checkboxes, radio choices, a live range and switches. Submitting or resetting never leaves the demo.
+          </p>
+        </div>
+
+        <form id="demoForm" onsubmit="submitDemoForm(); return false;" class="sand-card p-5 sm:p-6 space-y-7 filterable-item">
+          <div class="flex items-center justify-between border-b border-sand-border pb-4">
+            <div class="space-y-1">
+              <h2 class="text-base font-bold text-white">Workspace preferences</h2>
+              <p class="text-xs text-sand-secondary">A complete form using the sandUI primitives.</p>
+            </div>
+            <div class="sand-icon-box lavender"><i data-lucide="sliders-horizontal" class="w-4 h-4"></i></div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <label class="block space-y-2">
+              <span class="text-xs font-semibold text-white">Display name <span class="theme-text-primary">*</span></span>
+              <input name="name" type="text" required value="SanDisk" placeholder="Your name" class="w-full bg-black border border-sand-border rounded-xl py-2.5 px-3 text-sm text-white placeholder-sand-muted focus:outline-none focus:border-sand-borderHover transition" />
+              <span class="text-[10px] text-sand-muted">Visible to everyone on your node.</span>
+            </label>
+
+            <label class="block space-y-2">
+              <span class="text-xs font-semibold text-white">Search a setting</span>
+              <div class="relative">
+                <i data-lucide="search" class="w-4 h-4 text-sand-muted absolute left-3 top-1/2 -translate-y-1/2"></i>
+                <input name="search" type="search" placeholder="Type to filter..." class="w-full bg-black border border-sand-border rounded-xl py-2.5 pl-9 pr-3 text-sm text-white placeholder-sand-muted focus:outline-none focus:border-sand-borderHover transition" />
+              </div>
+              <span class="text-[10px] text-sand-muted">Search icon sits inside the field.</span>
+            </label>
+
+            <label class="block space-y-2">
+              <span class="text-xs font-semibold text-white">Default workspace</span>
+              <select name="workspace" class="w-full bg-black border border-sand-border rounded-xl py-2.5 px-3 text-sm text-white focus:outline-none focus:border-sand-borderHover transition cursor-pointer">
+                <option>Personal</option>
+                <option>Origin Labs</option>
+                <option>OLED Research</option>
+              </select>
+            </label>
+
+            <label class="block space-y-2">
+              <span class="text-xs font-semibold text-white">Access level</span>
+              <select name="access" class="w-full bg-black border border-sand-border rounded-xl py-2.5 px-3 text-sm text-white focus:outline-none focus:border-sand-borderHover transition cursor-pointer">
+                <option>Editor</option>
+                <option>Viewer</option>
+                <option>Owner</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="block space-y-2">
+            <span class="text-xs font-semibold text-white">Short bio</span>
+            <textarea name="bio" rows="3" placeholder="Tell us what you are building..." class="w-full bg-black border border-sand-border rounded-xl py-2.5 px-3 text-sm text-white placeholder-sand-muted focus:outline-none focus:border-sand-borderHover transition resize-y">Building calm tools for true-black displays.</textarea>
+            <span class="text-[10px] text-sand-muted">Textareas share the same border and radius as inputs.</span>
+          </label>
+
+          <div data-segment-scope class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div class="space-y-3">
+              <span class="text-xs font-semibold text-white">Notifications</span>
+              <label class="flex items-start gap-2.5 cursor-pointer">
+                <input name="notify" type="checkbox" checked class="mt-0.5 w-4 h-4 rounded accent-sand-lavender bg-sand-surface border-sand-border cursor-pointer" />
+                <span class="text-xs text-sand-secondary leading-relaxed">Email me when a build finishes or fails.</span>
+              </label>
+              <label class="flex items-start gap-2.5 cursor-pointer">
+                <input name="digest" type="checkbox" class="mt-0.5 w-4 h-4 rounded accent-sand-mint bg-sand-surface border-sand-border cursor-pointer" />
+                <span class="text-xs text-sand-secondary leading-relaxed">Include a weekly digest of node activity.</span>
+              </label>
+              <label class="flex items-start gap-2.5 cursor-pointer opacity-50">
+                <input type="checkbox" disabled class="mt-0.5 w-4 h-4 rounded accent-sand-purple bg-sand-surface border-sand-border cursor-not-allowed" />
+                <span class="text-xs text-sand-muted leading-relaxed">Enterprise audit log (not available on this plan).</span>
+              </label>
+            </div>
+
+            <div class="space-y-3">
+              <span class="text-xs font-semibold text-white">Interface density</span>
+              <label class="flex items-center gap-2.5 cursor-pointer">
+                <input name="density" type="radio" value="comfortable" checked class="w-4 h-4 accent-sand-lavender bg-sand-surface border-sand-border cursor-pointer" />
+                <span class="text-xs text-sand-secondary">Comfortable &mdash; roomy padding</span>
+              </label>
+              <label class="flex items-center gap-2.5 cursor-pointer">
+                <input name="density" type="radio" value="compact" class="w-4 h-4 accent-sand-lavender bg-sand-surface border-sand-border cursor-pointer" />
+                <span class="text-xs text-sand-secondary">Compact &mdash; fit more rows</span>
+              </label>
+              <div class="flex flex-wrap gap-2 pt-1">
+                <button type="button" onclick="selectSegment(this,'density')" data-segment-group="density" data-label="Comfortable" data-initial-active="true" aria-pressed="true" class="px-3 py-1.5 rounded-lg text-[11px] font-semibold theme-icon-active cursor-pointer transition">Comfortable</button>
+                <button type="button" onclick="selectSegment(this,'density')" data-segment-group="density" data-label="Compact" aria-pressed="false" class="px-3 py-1.5 rounded-lg text-[11px] font-semibold text-sand-secondary hover:text-white cursor-pointer transition">Compact</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-white">Volume</span>
+              <span id="rangeValue" class="font-mono text-xs theme-text-primary">64%</span>
+            </div>
+            <input name="volume" type="range" min="0" max="100" value="64" data-suffix="%" data-range-track="rangeTrack" oninput="updateRange(this,'rangeValue')" class="w-full accent-sand-lavender cursor-pointer" />
+            <div class="h-1.5 rounded-full bg-sand-pill overflow-hidden"><div id="rangeTrack" class="h-full theme-bg-primary rounded-full" style="width:64%"></div></div>
+            <span class="text-[10px] text-sand-muted">Drag to update the label and the bar together.</span>
+          </div>
+
+          <div class="divide-y divide-sand-border rounded-xl border border-sand-border">
+            <div class="flex items-center justify-between gap-4 px-4 py-3">
+              <div><div class="text-xs font-semibold text-white">Auto-save drafts</div><div class="text-[11px] text-sand-secondary">Keep a local copy of every edit</div></div>
+              <button type="button" onclick="toggleSwitch(this)" data-switch-label="Auto-save drafts" role="switch" aria-checked="true" data-initial-on="true" class="sand-switch on" title="Toggle auto-save"></button>
+            </div>
+            <div class="flex items-center justify-between gap-4 px-4 py-3">
+              <div><div class="text-xs font-semibold text-white">Reduce motion</div><div class="text-[11px] text-sand-secondary">Disable hover lifts and spinning rings</div></div>
+              <button type="button" onclick="toggleSwitch(this)" data-switch-label="Reduce motion" role="switch" aria-checked="false" data-initial-on="false" class="sand-switch" title="Toggle reduced motion"></button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-sand-border">
+            <button type="submit" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl theme-bg-primary font-semibold text-sm hover:brightness-105 transition cursor-pointer"><i data-lucide="save" class="w-4 h-4"></i> Save changes</button>
+            <button type="button" onclick="resetDemoForm()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sand-elevated border border-sand-borderHover text-sm font-semibold text-white hover:bg-sand-pill transition cursor-pointer"><i data-lucide="rotate-ccw" class="w-4 h-4"></i> Reset</button>
+            <button type="button" onclick="showDemoToast('sky')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-sand-secondary hover:text-white hover:bg-sand-surface transition cursor-pointer"><i data-lucide="bell" class="w-4 h-4"></i> Preview toast</button>
+            <span class="text-[11px] text-sand-muted font-mono ml-auto">submitDemoForm() &middot; resetDemoForm()</span>
+          </div>
+        </form>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="sand-card p-5 space-y-3 filterable-item">
+            <div class="space-y-1">
+              <h2 class="text-base font-bold text-white">Field states</h2>
+              <p class="text-xs text-sand-secondary">Focus, disabled and error styling stay consistent across every input.</p>
+            </div>
+            <div class="space-y-2">
+              <input type="text" value="Focused field" readonly class="w-full bg-black border border-sand-borderHover rounded-xl py-2 px-3 text-xs text-white focus:outline-none" />
+              <input type="text" value="Disabled field" disabled class="w-full bg-sand-surface border border-sand-border rounded-xl py-2 px-3 text-xs text-sand-muted opacity-50 cursor-not-allowed" />
+              <div class="flex items-center gap-2 rounded-xl bg-black border border-[#c22887]/60 px-3 py-2"><i data-lucide="circle-alert" class="w-3.5 h-3.5 text-[#c22887]"></i><span class="text-xs text-[#efbcd5]">This field needs attention</span></div>
+            </div>
+          </div>
+
+          <div class="sand-card p-5 space-y-3 filterable-item">
+            <div class="space-y-1">
+              <h2 class="text-base font-bold text-white">Palette-aware accents</h2>
+              <p class="text-xs text-sand-secondary">Native controls pick up the active theme through Tailwind tokens.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="setThemePalette('petal')" class="px-3 py-1.5 rounded-lg bg-sand-elevated border border-sand-border text-xs font-semibold text-[#efbcd5] hover:border-sand-borderHover cursor-pointer transition">Petal</button>
+              <button onclick="setThemePalette('mint')" class="px-3 py-1.5 rounded-lg bg-sand-elevated border border-sand-border text-xs font-semibold text-[#bcefd5] hover:border-sand-borderHover cursor-pointer transition">Mint</button>
+              <button onclick="setThemePalette('sky')" class="px-3 py-1.5 rounded-lg bg-sand-elevated border border-sand-border text-xs font-semibold text-[#bcd5ef] hover:border-sand-borderHover cursor-pointer transition">Sky</button>
+              <button onclick="setThemePalette('butter')" class="px-3 py-1.5 rounded-lg bg-sand-elevated border border-sand-border text-xs font-semibold text-[#efdfbc] hover:border-sand-borderHover cursor-pointer transition">Butter</button>
+            </div>
+            <button onclick="copyHex('#A27CC4')" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-black border border-sand-border hover:border-sand-borderHover text-xs font-mono text-sand-secondary hover:text-white cursor-pointer transition"><i data-lucide="copy" class="w-3.5 h-3.5"></i> #A27CC4</button>
+          </div>
+        </div>
+
+        <div class="sand-card p-5 space-y-3 filterable-item">
+          <h2 class="text-sm font-semibold text-white">Keep exploring</h2>
+          <div class="flex flex-wrap gap-2">
+            <a href="examples.html" class="px-3.5 py-1.5 rounded-lg theme-bg-primary text-xs font-semibold hover:brightness-105 transition">All examples</a>
+            <a href="example-buttons.html" class="px-3.5 py-1.5 rounded-lg bg-sand-elevated border border-sand-border text-xs font-semibold text-sand-secondary hover:text-white transition">Buttons &amp; Controls &rarr;</a>
+            <a href="example-cards.html" class="px-3.5 py-1.5 rounded-lg bg-sand-elevated border border-sand-border text-xs font-semibold text-sand-secondary hover:text-white transition">Cards &amp; Containers &rarr;</a>
+            <a href="example-data.html" class="px-3.5 py-1.5 rounded-lg bg-sand-elevated border border-sand-border text-xs font-semibold text-sand-secondary hover:text-white transition">Data Display &rarr;</a>
+            <a href="example-feedback.html" class="px-3.5 py-1.5 rounded-lg bg-sand-elevated border border-sand-border text-xs font-semibold text-sand-secondary hover:text-white transition">Feedback States &rarr;</a>
+            <a href="components.html" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-sand-secondary hover:text-white transition">Components &rarr;</a>
+            <a href="index.html" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-sand-secondary hover:text-white transition">Overview &rarr;</a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="exampleNav"></div>
+  <div id="appFooter"></div>
+
+  <script src="assets/core.js"></script>
+  <script src="assets/shell.js"></script>
+  <script src="assets/pages/examples.js"></script>
+</body>
+</html>

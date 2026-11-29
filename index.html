@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>sandUI — OLED Dark GUI Toolkit</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/tailwind.config.js"></script>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body data-page="overview" class="min-h-screen flex flex-col selection:bg-sand-lavender/30 selection:text-white">
+
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+  <div id="appHeader"></div>
+
+  <div class="flex-1 max-w-[1380px] w-full mx-auto px-4 sm:px-8 py-6 sm:py-8 grid grid-cols-1 md:grid-cols-[240px_1fr] gap-8 lg:gap-12">
+    <aside id="sidebarMenu" class="hidden md:flex flex-col justify-between gap-6"></aside>
+
+    <main class="min-w-0 space-y-14">
+
+      <!-- HERO & ORBITAL ECOSYSTEM -->
+      <section id="sec-overview" class="ui-section space-y-10">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center py-4">
+          <div class="space-y-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sand-surface border border-sand-border text-xs text-sand-secondary">
+              <span class="w-1.5 h-1.5 rounded-full theme-dot-primary"></span>
+              <span>Pitch-black OLED &bull; Switchable Harmonic Palettes</span>
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl lg:text-[54px] font-bold tracking-[-0.035em] leading-[1.06] text-white">
+              One toolkit,<br />every interface.
+            </h1>
+
+            <p class="text-sand-secondary text-[15px] max-w-md leading-relaxed">
+              <strong class="text-white font-semibold">sandUI</strong> pairs true <code class="font-mono text-xs bg-sand-surface px-1.5 py-0.5 rounded border border-sand-border theme-text-primary">#000000</code> OLED surfaces with switchable Red/Orchid, Mint Green, Powder Blue, and Warm Butter palettes.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a href="devices.html" class="px-5 py-2.5 rounded-xl theme-bg-primary font-semibold text-sm hover:brightness-105 transition">Explore components</a>
+              <a href="primitives.html" class="px-4 py-2.5 rounded-xl text-sand-secondary hover:text-white font-medium text-sm transition">Switch color themes &rarr;</a>
+            </div>
+          </div>
+
+          <div class="relative flex items-center justify-center h-[310px] sm:h-[340px] select-none">
+            <div class="w-20 h-20 rounded-2xl bg-sand-surface border border-sand-border flex items-center justify-center theme-text-primary z-10">
+              <i data-lucide="atom" class="w-10 h-10 stroke-[1.5]"></i>
+            </div>
+            <div id="orbitContainer" class="orbit-ring absolute w-[260px] h-[260px] sm:w-[290px] sm:h-[290px] rounded-full border border-dashed border-sand-border"></div>
+          </div>
+        </div>
+
+        <!-- FEATURED MODULES -->
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xl font-bold tracking-tight">Featured Modules</h2>
+            <a href="apps.html" class="text-xs text-sand-secondary hover:text-white transition">All modules &rarr;</a>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-x-4 gap-y-7 py-3">
+            <a href="devices.html" class="sand-app-tile flex flex-col items-center gap-2.5">
+              <div class="sand-app-icon w-20 h-20 flex items-center justify-center text-black" style="background:linear-gradient(145deg,#efbcd5 0%,#2e294e 130%);animation-delay:0s;box-shadow:inset 0 1px 0 rgba(255,255,255,0.35),0 10px 24px -14px rgba(0,0,0,0.9);">
+                <span class="absolute inset-x-3 top-2 h-1 rounded-full bg-black/20"></span>
+                <span class="sand-app-glyph w-12 h-12 rounded-2xl flex items-center justify-center bg-black/10"><i data-lucide="notebook-pen" class="w-7 h-7 stroke-[1.75]"></i></span>
+              </div>
+              <span class="sand-app-label text-center"><span class="block text-[13px] font-semibold text-white">sandNotes</span><span class="block text-[11px] text-sand-secondary">Notes and tags</span></span>
+            </a>
+
+            <a href="apps.html" class="sand-app-tile flex flex-col items-center gap-2.5">
+              <div class="sand-app-icon w-20 h-20 flex items-center justify-center text-black" style="background:linear-gradient(145deg,#efdfbc 0%,#4b4536 130%);animation-delay:0.35s;box-shadow:inset 0 1px 0 rgba(255,255,255,0.35),0 10px 24px -14px rgba(0,0,0,0.9);">
+                <span class="absolute inset-x-3 top-2 h-1 rounded-full bg-black/20"></span>
+                <span class="sand-app-glyph w-12 h-12 rounded-2xl flex items-center justify-center bg-black/10"><i data-lucide="image" class="w-7 h-7 stroke-[1.75]"></i></span>
+              </div>
+              <span class="sand-app-label text-center"><span class="block text-[13px] font-semibold text-white">sandPhotos</span><span class="block text-[11px] text-sand-secondary">Media storage</span></span>
+            </a>
+
+            <a href="account.html" class="sand-app-tile flex flex-col items-center gap-2.5">
+              <div class="sand-app-icon w-20 h-20 flex items-center justify-center text-black" style="background:linear-gradient(145deg,#bcd5ef 0%,#293a4e 130%);animation-delay:0.7s;box-shadow:inset 0 1px 0 rgba(255,255,255,0.35),0 10px 24px -14px rgba(0,0,0,0.9);">
+                <span class="absolute inset-x-3 top-2 h-1 rounded-full bg-black/20"></span>
+                <span class="sand-app-glyph w-12 h-12 rounded-2xl flex items-center justify-center bg-black/10"><i data-lucide="mail" class="w-7 h-7 stroke-[1.75]"></i></span>
+              </div>
+              <span class="sand-app-label text-center"><span class="block text-[13px] font-semibold text-white">sandMail</span><span class="block text-[11px] text-sand-secondary">Encrypted mail</span></span>
+            </a>
+
+            <a href="devices.html" class="sand-app-tile flex flex-col items-center gap-2.5">
+              <div class="sand-app-icon w-20 h-20 flex items-center justify-center text-black" style="background:linear-gradient(145deg,#bcefd5 0%,#294e3f 130%);animation-delay:1.05s;box-shadow:inset 0 1px 0 rgba(255,255,255,0.35),0 10px 24px -14px rgba(0,0,0,0.9);">
+                <span class="absolute inset-x-3 top-2 h-1 rounded-full bg-black/20"></span>
+                <span class="sand-app-glyph w-12 h-12 rounded-2xl flex items-center justify-center bg-black/10"><i data-lucide="zap" class="w-7 h-7 stroke-[1.75]"></i></span>
+              </div>
+              <span class="sand-app-label text-center"><span class="block text-[13px] font-semibold text-white">sandBeam</span><span class="block text-[11px] text-sand-secondary">Peer transfers</span></span>
+            </a>
+          </div>
+        </div>
+
+        <!-- COLOR TOKENS -->
+        <div class="sand-card p-5 space-y-4 filterable-item">
+          <div class="flex items-center justify-between">
+            <div class="text-sm font-semibold">Your Palette + Harmonic Shifts</div>
+            <span class="text-[11px] text-sand-muted">Click any swatch to copy</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs">
+            <div onclick="copyHex('#2E294E')" class="p-2 rounded-xl bg-black border border-sand-border hover:border-sand-borderHover cursor-pointer"><div class="w-full h-6 rounded-md bg-[#2e294e] mb-1.5"></div><div class="font-medium text-[11px] truncate">Space Indigo</div><div class="font-mono text-[10px] text-sand-secondary">#2E294E</div></div>
+            <div onclick="copyHex('#8F7392')" class="p-2 rounded-xl bg-black border border-sand-border hover:border-sand-borderHover cursor-pointer"><div class="w-full h-6 rounded-md bg-[#8f7392] mb-1.5"></div><div class="font-medium text-[11px] truncate">Dusty Mauve</div><div class="font-mono text-[10px] text-sand-secondary">#8F7392</div></div>
+            <div onclick="copyHex('#EFBCD5')" class="p-2 rounded-xl bg-black border border-sand-border hover:border-sand-borderHover cursor-pointer"><div class="w-full h-6 rounded-md bg-[#efbcd5] mb-1.5"></div><div class="font-medium text-[11px] truncate">Pastel Petal</div><div class="font-mono text-[10px] text-sand-secondary">#EFBCD5</div></div>
+            <div onclick="copyHex('#D7AACE')" class="p-2 rounded-xl bg-black border border-sand-border hover:border-sand-borderHover cursor-pointer"><div class="w-full h-6 rounded-md bg-[#d7aace] mb-1.5"></div><div class="font-medium text-[11px] truncate">Pink Orchid</div><div class="font-mono text-[10px] text-sand-secondary">#D7AACE</div></div>
+            <div onclick="copyHex('#BE97C6')" class="p-2 rounded-xl bg-black border border-sand-border hover:border-sand-borderHover cursor-pointer"><div class="w-full h-6 rounded-md bg-[#be97c6] mb-1.5"></div><div class="font-medium text-[11px] truncate">Lilac</div><div class="font-mono text-[10px] text-sand-secondary">#BE97C6</div></div>
+            <div onclick="copyHex('#A27CC4')" class="p-2 rounded-xl bg-black border border-sand-border hover:border-sand-borderHover cursor-pointer"><div class="w-full h-6 rounded-md bg-[#a27cc4] mb-1.5"></div><div class="font-medium text-[11px] truncate">Bright Lav.</div><div class="font-mono text-[10px] text-sand-secondary">#A27CC4</div></div>
+            <div onclick="copyHex('#8661C1')" class="p-2 rounded-xl bg-black border border-sand-border hover:border-sand-borderHover cursor-pointer"><div class="w-full h-6 rounded-md bg-[#8661c1] mb-1.5"></div><div class="font-medium text-[11px] truncate">Lav. Purple</div><div class="font-mono text-[10px] text-sand-secondary">#8661C1</div></div>
+            <div onclick="copyHex('#695A94')" class="p-2 rounded-xl bg-black border border-sand-border hover:border-sand-borderHover cursor-pointer"><div class="w-full h-6 rounded-md bg-[#695a94] mb-1.5"></div><div class="font-medium text-[11px] truncate">Dusty Grape</div><div class="font-mono text-[10px] text-sand-secondary">#695A94</div></div>
+            <div onclick="copyHex('#4B5267')" class="p-2 rounded-xl bg-black border border-sand-border hover:border-sand-borderHover cursor-pointer"><div class="w-full h-6 rounded-md bg-[#4b5267] mb-1.5"></div><div class="font-medium text-[11px] truncate">Charcoal Blue</div><div class="font-mono text-[10px] text-sand-secondary">#4B5267</div></div>
+            <div onclick="copyHex('#C22887')" class="p-2 rounded-xl bg-black border border-sand-border hover:border-sand-borderHover cursor-pointer"><div class="w-full h-6 rounded-md bg-[#c22887] mb-1.5"></div><div class="font-medium text-[11px] truncate">Violet Red</div><div class="font-mono text-[10px] text-sand-secondary">#C22887</div></div>
+            <div onclick="copyHex('#BCEFD5')" class="p-2 rounded-xl bg-black border border-sand-border hover:border-sand-borderHover cursor-pointer"><div class="w-full h-6 rounded-md bg-[#bcefd5] mb-1.5"></div><div class="font-medium text-[11px] truncate">Mint Shift</div><div class="font-mono text-[10px] text-sand-secondary">#BCEFD5</div></div>
+            <div onclick="copyHex('#BCD5EF')" class="p-2 rounded-xl bg-black border border-sand-border hover:border-sand-borderHover cursor-pointer"><div class="w-full h-6 rounded-md bg-[#bcd5ef] mb-1.5"></div><div class="font-medium text-[11px] truncate">Sky Shift</div><div class="font-mono text-[10px] text-sand-secondary">#BCD5EF</div></div>
+            <div onclick="copyHex('#EFDFBC')" class="p-2 rounded-xl bg-black border border-sand-border hover:border-sand-borderHover cursor-pointer"><div class="w-full h-6 rounded-md bg-[#efdfbc] mb-1.5"></div><div class="font-medium text-[11px] truncate">Butter Shift</div><div class="font-mono text-[10px] text-sand-secondary">#EFDFBC</div></div>
+          </div>
+        </div>
+
+        <!-- PALETTE DERIVATION + HEX PLUG-IN -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="sand-card p-6 space-y-4 filterable-item">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-base font-bold text-white">How to Derive Colors From the Base Palette</h3>
+                <p class="text-xs text-sand-secondary">Rules for chipping new hues that match sandUI's OLED pastel balance</p>
+              </div>
+              <a href="primitives.html" class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-sand-pill text-sand-secondary border border-sand-border hover:text-white">Full spec &rarr;</a>
+            </div>
+
+            <div class="space-y-3 text-xs leading-relaxed text-sand-secondary">
+              <div class="p-3.5 rounded-xl bg-black border border-sand-border space-y-1">
+                <div class="font-semibold text-white flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#efbcd5]"></span>1. RGB Channel Swapping (Chipping from #EFBCD5)</div>
+                <p><code class="font-mono text-white">#EFBCD5</code> has channels <code class="font-mono text-white">R=EF</code>, <code class="font-mono text-white">G=BC</code>, <code class="font-mono text-white">B=D5</code>. Swapping or rotating those exact byte magnitudes preserves the soft luminance on <code class="font-mono text-white">#000000</code>:</p>
+                <p class="font-mono text-[11px] text-white pt-1">#EFBCD5 &rarr; Mint #BCEFD5 (R/G swap) &bull; Sky #BCD5EF (rotate) &bull; Butter #EFDFBC (warm shift)</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-black border border-sand-border space-y-1">
+                <div class="font-semibold text-white flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#be97c6]"></span>2. HSL Luminance & Saturation Banding</div>
+                <p>To prevent neon eye-strain on pitch black, primary accents sit around <strong class="text-white">75%&ndash;88% lightness</strong> with moderate saturation (<strong class="text-white">35%&ndash;68%</strong>), while deep folder/card anchors drop lightness to <strong class="text-white">18%&ndash;32%</strong>.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-black border border-sand-border space-y-1">
+                <div class="font-semibold text-white flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#2e294e]"></span>3. Building a 4-Token Theme Set (Primary, Secondary, Deep, Vivid)</div>
+                <p>Every palette needs a <span class="text-white">Primary</span> pastel for buttons/switches, a <span class="text-white">Secondary</span> muted tone for gradients, a <span class="text-white">Deep</span> shade (#2E294E style) for card depth, and a <span class="text-white">Vivid</span> accent (#C22887 style) for highlights.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-black border border-sand-border space-y-1">
+                <div class="font-semibold text-white flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#bcd5ef]"></span>4. Lucide Icons & Matching Rounding</div>
+                <p>Always use <strong class="text-white">Lucide icons</strong> with consistent <code class="font-mono text-white">stroke-width</code> (<code class="font-mono text-white">1.75</code>&ndash;<code class="font-mono text-white">2</code>), <code class="font-mono text-white">stroke-linecap="round"</code>, and <code class="font-mono text-white">stroke-linejoin="round"</code>, and pair icon containers and UI controls with matching rounded corners.</p>
+              </div>
+            </div>
+          </div>
+
+          <div id="hex-lab" class="sand-card p-6 space-y-5 filterable-item">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-base font-bold text-white">Hex-to-sandUI Palette Plug-In</h3>
+                <p class="text-xs text-sand-secondary">Plug in any hex code to tune it into a balanced sandUI theme set</p>
+              </div>
+              <button onclick="applyGeneratedTheme()" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold theme-bg-primary hover:brightness-105 transition cursor-pointer">Apply to Live UI</button>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3">
+              <div class="flex items-center gap-2.5 bg-black border border-sand-border rounded-xl px-3 py-2 flex-1">
+                <input id="customHexColorPicker" type="color" value="#38bdf8" oninput="syncFromColorPicker(this.value)" class="w-7 h-7 rounded-md bg-transparent border-0 cursor-pointer" />
+                <span class="font-mono text-xs text-sand-muted">#</span>
+                <input id="customHexInput" type="text" value="38BDF8" maxlength="7" oninput="syncFromHexInput(this.value)" placeholder="Enter hex e.g. 22C55E" class="w-full bg-transparent font-mono text-sm text-white uppercase focus:outline-none" />
+              </div>
+              <button onclick="generateSandPalette()" class="px-4 py-2 rounded-xl bg-sand-elevated hover:bg-sand-pill border border-sand-border text-xs font-semibold text-white transition cursor-pointer">Transform Hex</button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+              <span class="text-sand-muted mr-1">Seed with:</span>
+              <button onclick="presetHexSeed('#2E294E')" class="px-2.5 py-1 rounded-lg bg-black border border-sand-border hover:border-sand-borderHover font-mono text-white cursor-pointer">#2E294E</button>
+              <button onclick="presetHexSeed('#C22887')" class="px-2.5 py-1 rounded-lg bg-black border border-sand-border hover:border-sand-borderHover font-mono text-white cursor-pointer">#C22887</button>
+              <button onclick="presetHexSeed('#4B5267')" class="px-2.5 py-1 rounded-lg bg-black border border-sand-border hover:border-sand-borderHover font-mono text-white cursor-pointer">#4B5267</button>
+              <button onclick="presetHexSeed('#8661C1')" class="px-2.5 py-1 rounded-lg bg-black border border-sand-border hover:border-sand-borderHover font-mono text-white cursor-pointer">#8661C1</button>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+              <div onclick="copyHex(generatedTheme.primary)" class="p-2.5 rounded-xl bg-black border border-sand-border hover:border-sand-borderHover cursor-pointer"><div id="genSwatchPrimary" class="w-full h-9 rounded-lg mb-2"></div><div class="font-semibold text-[11px] text-white">Primary Pastel</div><div id="genHexPrimary" class="font-mono text-[10px] text-sand-secondary">#BCE7FA</div></div>
+              <div onclick="copyHex(generatedTheme.secondary)" class="p-2.5 rounded-xl bg-black border border-sand-border hover:border-sand-borderHover cursor-pointer"><div id="genSwatchSecondary" class="w-full h-9 rounded-lg mb-2"></div><div class="font-semibold text-[11px] text-white">Secondary Soft</div><div id="genHexSecondary" class="font-mono text-[10px] text-sand-secondary">#9BBFD4</div></div>
+              <div onclick="copyHex(generatedTheme.deep)" class="p-2.5 rounded-xl bg-black border border-sand-border hover:border-sand-borderHover cursor-pointer"><div id="genSwatchDeep" class="w-full h-9 rounded-lg mb-2"></div><div class="font-semibold text-[11px] text-white">Deep Anchor</div><div id="genHexDeep" class="font-mono text-[10px] text-sand-secondary">#253742</div></div>
+              <div onclick="copyHex(generatedTheme.vivid)" class="p-2.5 rounded-xl bg-black border border-sand-border hover:border-sand-borderHover cursor-pointer"><div id="genSwatchVivid" class="w-full h-9 rounded-lg mb-2"></div><div class="font-semibold text-[11px] text-white">Vivid Accent</div><div id="genHexVivid" class="font-mono text-[10px] text-sand-secondary">#1EA3E3</div></div>
+            </div>
+
+            <div class="bg-black border border-sand-border rounded-xl p-3 flex items-center justify-between gap-3">
+              <code id="generatedCssOutput" class="font-mono text-[11px] text-sand-secondary overflow-x-auto whitespace-nowrap">--theme-primary: #bce7fa; --theme-secondary: #9bbfd4; --theme-deep: #253742; --theme-vivid: #1ea3e3;</code>
+              <button onclick="copyGeneratedCss()" class="p-1.5 rounded-lg text-sand-secondary hover:text-white hover:bg-sand-elevated transition flex-shrink-0 cursor-pointer" title="Copy generated CSS"><i data-lucide="copy" class="w-3.5 h-3.5"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CROSS-LINKS -->
+        <div class="space-y-4">
+          <h2 class="text-xl font-bold tracking-tight">Continue exploring</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+            <a href="devices.html" class="sand-card sand-card-interactive p-5 space-y-2"><div class="sand-icon-box mint"><i data-lucide="server" class="w-4 h-4"></i></div><div class="text-sm font-semibold text-white">Devices & Nodes</div><p class="text-xs text-sand-secondary">Toggle live node state and forward ports.</p></a>
+            <a href="components.html" class="sand-card sand-card-interactive p-5 space-y-2"><div class="sand-icon-box petal"><i data-lucide="blocks" class="w-4 h-4"></i></div><div class="text-sm font-semibold text-white">Component Library</div><p class="text-xs text-sand-secondary">Tabs, gauges, chips and authoring rules.</p></a>
+            <a href="primitives.html" class="sand-card sand-card-interactive p-5 space-y-2"><div class="sand-icon-box lavender"><i data-lucide="sliders-horizontal" class="w-4 h-4"></i></div><div class="text-sm font-semibold text-white">UI Primitives</div><p class="text-xs text-sand-secondary">Tokens, radii and ready-made swatches.</p></a>
+            <a href="examples.html" class="sand-card sand-card-interactive p-5 space-y-2"><div class="sand-icon-box sky"><i data-lucide="shapes" class="w-4 h-4"></i></div><div class="text-sm font-semibold text-white">Example Gallery</div><p class="text-xs text-sand-secondary">Five linked pages of working patterns.</p></a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="appFooter"></div>
+
+  <script src="assets/core.js"></script>
+  <script src="assets/shell.js"></script>
+  <script src="assets/pages/overview.js"></script>
+</body>
+</html>

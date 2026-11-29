@@ -1,0 +1,306 @@
+/* ==========================================================================
+   sandUI CORE CSS VARIABLES & UTILITY CLASSES
+   Shared by every page in this showcase.
+   ========================================================================== */
+:root {
+  --sand-canvas: #000000;
+  --sand-surface: #0c0c0e;
+  --sand-surface-hover: #141418;
+  --sand-elevated: #18181d;
+  --sand-pill-active: #1c1c22;
+  --sand-border-subtle: #1b1b20;
+  --sand-border-default: #26262e;
+  --sand-border-hover: #383844;
+  --sand-text-primary: #ffffff;
+  --sand-text-secondary: #8e8e98;
+  --sand-text-muted: #585862;
+
+  /* Custom Coolors Tokens */
+  --sand-indigo: #2e294e;
+  --sand-mauve: #8f7392;
+  --sand-petal: #efbcd5;
+  --sand-orchid: #d7aace;
+  --sand-lilac: #be97c6;
+  --sand-lavender: #a27cc4;
+  --sand-purple: #8661c1;
+  --sand-grape: #695a94;
+  --sand-charcoal: #4b5267;
+  --sand-magenta: #c22887;
+
+  /* Harmonic Extensions (Channel-shifted from #EFBCD5) */
+  --sand-mint: #bcefd5;
+  --sand-sky: #bcd5ef;
+  --sand-butter: #efdfbc;
+
+  /* Dynamic Active Theme Variables (Controlled by Palette Switcher) */
+  --theme-primary: #efbcd5;
+  --theme-secondary: #be97c6;
+  --theme-deep: #2e294e;
+  --theme-vivid: #c22887;
+  --theme-primary-rgb: 239, 188, 213;
+  --theme-secondary-rgb: 190, 151, 198;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--sand-canvas);
+  color: var(--sand-text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Sticky header offset for in-page anchors */
+section[id], div[id^='node-'] {
+  scroll-margin-top: 88px;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+::-webkit-scrollbar-thumb {
+  background: #222228;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #34343e;
+}
+
+/* sandUI Component Primitives */
+.sand-card {
+  background-color: var(--sand-surface);
+  border: 1px solid var(--sand-border-subtle);
+  border-radius: 16px;
+  transition: all 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.sand-card-interactive:hover {
+  background-color: var(--sand-surface-hover);
+  border-color: var(--sand-border-hover);
+  transform: translateY(-1px);
+}
+
+.sand-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--sand-text-secondary);
+  transition: all 0.15s ease;
+  cursor: pointer;
+  user-select: none;
+}
+.sand-pill:hover {
+  color: var(--sand-text-primary);
+  background-color: var(--sand-surface);
+}
+.sand-pill.active {
+  background-color: var(--sand-pill-active);
+  color: var(--sand-text-primary);
+}
+
+/* Pastel Icon Containers */
+.sand-icon-box {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background-color: var(--sand-elevated);
+  border: 1px solid var(--sand-border-subtle);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--sand-text-secondary);
+  flex-shrink: 0;
+}
+.sand-icon-box.petal    { background: rgba(239, 188, 213, 0.14); color: #efbcd5; border-color: transparent; }
+.sand-icon-box.orchid   { background: rgba(215, 170, 206, 0.14); color: #d7aace; border-color: transparent; }
+.sand-icon-box.lavender { background: rgba(162, 124, 196, 0.16); color: #a27cc4; border-color: transparent; }
+.sand-icon-box.purple   { background: rgba(134, 97, 193, 0.16);  color: #8661c1; border-color: transparent; }
+.sand-icon-box.magenta  { background: rgba(194, 40, 135, 0.16);  color: #c22887; border-color: transparent; }
+.sand-icon-box.mint     { background: rgba(188, 239, 213, 0.15); color: #bcefd5; border-color: transparent; }
+.sand-icon-box.sky      { background: rgba(188, 213, 239, 0.15); color: #bcd5ef; border-color: transparent; }
+.sand-icon-box.butter   { background: rgba(239, 223, 188, 0.15); color: #efdfbc; border-color: transparent; }
+
+/* App Shelf Folder Cards */
+.sand-shelf-folder {
+  position: relative;
+  border-radius: 16px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 170px;
+  height: 215px;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+.sand-shelf-folder:hover {
+  transform: translateY(-4px);
+}
+
+/* Spectrum Gradient Hairline (Coolors Palette + Harmonic Extensions) */
+.sand-spectrum-line {
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(188, 213, 239, 0.45) 18%,
+    rgba(188, 239, 213, 0.45) 36%,
+    rgba(239, 223, 188, 0.45) 54%,
+    rgba(239, 188, 213, 0.5) 72%,
+    rgba(194, 40, 135, 0.5) 88%,
+    transparent 100%
+  );
+}
+
+/* Orbit Node Ring Animation */
+@keyframes slowSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes counterSpin {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+.orbit-ring {
+  animation: slowSpin 48s linear infinite;
+}
+.orbit-ring:hover, .orbit-ring:hover .orbit-item {
+  animation-play-state: paused;
+}
+.orbit-item {
+  animation: counterSpin 48s linear infinite;
+}
+
+/* Fixed Toggle Switch (Exact geometric centering, zero border clipping) */
+.sand-switch {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 24px;
+  padding: 3px;
+  background: #1c1c22;
+  border: 1px solid #2b2b34;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.sand-switch::after {
+  content: '';
+  display: block;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #8e8e98;
+  transform: translateX(0);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease;
+}
+.sand-switch.on {
+  background: rgba(var(--theme-primary-rgb), 0.22);
+  border-color: var(--theme-primary);
+}
+.sand-switch.on::after {
+  transform: translateX(18px);
+  background: var(--theme-primary);
+}
+
+/* Dynamic Theme Utility Classes */
+.theme-bg-primary {
+  background-color: var(--theme-primary) !important;
+  color: #14121a !important;
+}
+.theme-text-primary {
+  color: var(--theme-primary) !important;
+}
+.theme-dot-primary {
+  background-color: var(--theme-primary) !important;
+}
+.theme-card-gradient {
+  background: linear-gradient(135deg, var(--theme-primary) 0%, var(--theme-secondary) 55%, var(--theme-deep) 100%) !important;
+  color: #121018 !important;
+}
+.theme-icon-active {
+  background: rgba(var(--theme-primary-rgb), 0.15) !important;
+  color: var(--theme-primary) !important;
+  border-color: transparent !important;
+}
+
+/* Playful app icons (no card surfaces) */
+.sand-app-tile {
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.sand-app-tile:hover {
+  transform: translateY(-3px);
+}
+.sand-app-icon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 26px;
+  animation: appFloat 4.8s ease-in-out infinite;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, filter 0.25s ease;
+  will-change: transform;
+  cursor: pointer;
+  user-select: none;
+}
+.sand-app-icon:hover {
+  animation-play-state: paused;
+  transform: scale(1.12) rotate(-6deg);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 18px 34px -12px rgba(var(--theme-primary-rgb), 0.5);
+  filter: saturate(1.15);
+}
+.sand-app-icon:active {
+  transform: scale(0.94) rotate(3deg);
+}
+.sand-app-icon .sand-app-glyph {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.sand-app-icon:hover .sand-app-glyph {
+  transform: rotate(8deg) scale(1.06);
+}
+.sand-app-icon.pop {
+  animation: appPop 0.48s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.sand-app-label {
+  transition: transform 0.2s ease;
+}
+.sand-app-tile:hover .sand-app-label {
+  transform: translateY(-2px);
+}
+
+@keyframes appFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-7px) rotate(2deg); }
+}
+@keyframes appPop {
+  0% { transform: scale(1) rotate(0deg); }
+  35% { transform: scale(1.22) rotate(-8deg); }
+  65% { transform: scale(0.94) rotate(5deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sand-app-icon, .sand-app-icon.pop { animation: none; }
+  .sand-app-icon:hover, .sand-app-icon:active { transform: none; }
+}
+
+/* Theme preset cards */
+.theme-preset-card {
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.theme-preset-card:hover {
+  transform: translateY(-2px);
+}
