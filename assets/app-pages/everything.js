@@ -71,6 +71,8 @@ export function EverythingPage() {
   const [category, setCategory] = useState('All');
   const [view, setView] = useState('grid');
   const [spinnerPattern, setSpinnerPattern] = useState('orbit');
+  const [segment, setSegment] = useState('Day');
+  const [quantity, setQuantity] = useState(2);
 
   const galleryMap = html`
     <${Card} class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -129,8 +131,8 @@ export function EverythingPage() {
     {
       id: 'stat-tile', name: 'Stat tile', category: 'Data', icon: 'chart-no-axes-column-increasing', studio: 'card', props: 'label, value, icon, accent',
       note: 'Label and value in a compact metric tile.',
-      code: '<${StatTile} label="Elements" value="43" icon="layout-grid" />',
-      render: () => html`<${StatTile} label="Elements" value="43" icon="layout-grid" accent="petal" />`
+      code: '<${StatTile} label="Elements" value="100" icon="layout-grid" />',
+      render: () => html`<${StatTile} label="Elements" value=${elements.length} icon="layout-grid" accent="petal" />`
     },
     {
       id: 'status-badge', name: 'Status badge', category: 'Data', icon: 'badge-check', studio: 'badge', props: 'status, tone',
@@ -384,6 +386,348 @@ export function EverythingPage() {
       note: 'Compact record for dense lists and feeds.',
       code: '<div class="sand-file-tile">Mint Kit</div>',
       render: () => html`<div class="flex items-center gap-3 p-3 rounded-xl bg-black border border-sand-border w-full max-w-sm"><span class="sand-avatar sand-avatar-sm sand-icon-box mint">MK</span><div class="flex-1"><div class="text-xs font-semibold text-white">Mint Kit</div><div class="text-[10.5px] text-sand-muted">Component review</div></div><span class="text-[10px] font-mono text-sand-muted">Now</span></div>`
+    },
+    {
+      id: 'topbar', name: 'Top bar', category: 'Navigation', icon: 'panel-top', studio: 'card', props: 'brand, links, actions',
+      note: 'Compact application bar with brand, links and an action slot.',
+      code: '<header class="sand-app-bar">...</header>',
+      render: () => html`<div class="w-full max-w-sm flex items-center justify-between gap-3 px-3 py-2 rounded-xl bg-sand-elevated border border-sand-border"><span class="flex items-center gap-2 text-[13px] font-semibold text-white"><span class="w-6 h-6 rounded-lg theme-bg-primary flex items-center justify-center"><${Icon} name="layers" class="w-3.5 h-3.5" /></span>sandUI</span><span class="flex items-center gap-3 text-[12px] text-sand-secondary"><span class="theme-text-primary">Home</span><span>Docs</span></span></div>`
+    },
+    {
+      id: 'sidebar-item', name: 'Sidebar item', category: 'Navigation', icon: 'panel-left', studio: 'card', props: 'icon, label, active',
+      note: 'Navigation row with an icon and an optional active state.',
+      code: '<a class="sand-pill active" href="/">Overview</a>',
+      render: () => html`<div class="w-full max-w-[220px] space-y-1"><div class="sand-pill active w-full"><${Icon} name="compass" class="w-4 h-4" /><span>Overview</span></div><div class="sand-pill w-full"><${Icon} name="server" class="w-4 h-4" /><span>Devices</span></div></div>`
+    },
+    {
+      id: 'skip-link', name: 'Skip link', category: 'Navigation', icon: 'arrow-down', studio: 'button', props: 'href, label',
+      note: 'Keyboard-first jump straight to the main content.',
+      code: '<a class="sand-skip-link" href="#main">Skip to content</a>',
+      render: () => html`<a href="#el-topbar" class="inline-flex items-center gap-2 px-3 py-2 rounded-lg theme-bg-primary text-[12px] font-semibold" onClick=${event => event.preventDefault()}>Skip to content<${Icon} name="arrow-down" class="w-3.5 h-3.5" /></a>`
+    },
+    {
+      id: 'overflow-menu', name: 'Overflow menu', category: 'Navigation', icon: 'ellipsis', studio: 'card', props: 'items, open',
+      note: 'Anchored action menu for a compact toolbar.',
+      code: '<button aria-haspopup="menu">Actions</button><div role="menu">...</div>',
+      render: () => html`<div class="relative w-full max-w-[190px]"><button type="button" class="sand-btn w-full justify-between" aria-haspopup="menu" aria-expanded="true">Actions<${Icon} name="chevron-down" class="w-3.5 h-3.5" /></button><div class="sand-popover-panel w-full" role="menu">${[['pencil', 'Edit'], ['copy', 'Duplicate'], ['archive', 'Archive']].map(([icon, label]) => html`<button key=${label} type="button" role="menuitem" class="sand-option-row"><${Icon} name=${icon} class="w-3.5 h-3.5" />${label}</button>`)}</div></div>`
+    },
+    {
+      id: 'segmented-control', name: 'Segmented control', category: 'Navigation', icon: 'columns-3', studio: 'button', props: 'items, value, onChange',
+      note: 'Mutually exclusive views inside one rounded track.',
+      code: '<div role="group">${items.map(item => <PillButton active={...}>...</PillButton>)}</div>',
+      render: () => html`<div class="inline-flex gap-1 p-1 rounded-xl bg-sand-elevated border border-sand-border" role="group" aria-label="Time range">${['Day', 'Week', 'Month'].map(item => html`<${PillButton} key=${item} active=${segment === item} onClick=${() => setSegment(item)}>${item}<//>`)}</div>`
+    },
+    {
+      id: 'password-field', name: 'Password field', category: 'Forms', icon: 'lock', studio: 'input', props: 'value, reveal',
+      note: 'Masked input with a reveal control.',
+      code: '<input type="password" class="sand-input" />',
+      render: () => html`<div class="w-full max-w-xs space-y-1.5"><label class="sand-field-label" for="gal-password">Password</label><div class="relative"><input id="gal-password" type="password" value="sandui-demo" class="sand-input pr-10" aria-label="Password" /><button type="button" class="absolute right-2 top-2.5 text-sand-secondary" aria-label="Show password"><${Icon} name="eye" class="w-4 h-4" /></button></div></div>`
+    },
+    {
+      id: 'number-field', name: 'Number field', category: 'Forms', icon: 'hash', studio: 'input', props: 'min, max, step, value',
+      note: 'Numeric input with native step bounds.',
+      code: '<input type="number" min="1" max="32" class="sand-input" />',
+      render: () => html`<label class="block w-full max-w-xs space-y-1.5"><span class="sand-field-label">Worker threads</span><input type="number" min="1" max="32" value="8" class="sand-input" aria-label="Worker threads" /></label>`
+    },
+    {
+      id: 'email-field', name: 'Email field', category: 'Forms', icon: 'mail', studio: 'input', props: 'value, required',
+      note: 'Single-line address field with browser validation.',
+      code: '<input type="email" class="sand-input" />',
+      render: () => html`<label class="block w-full max-w-xs space-y-1.5"><span class="sand-field-label">Operator email</span><input type="email" value="operator@sandui.dev" class="sand-input" aria-label="Operator email" /></label>`
+    },
+    {
+      id: 'date-field', name: 'Date field', category: 'Forms', icon: 'calendar-days', studio: 'input', props: 'value, min, max',
+      note: 'Native date selection with a consistent surface.',
+      code: '<input type="date" class="sand-input" />',
+      render: () => html`<label class="block w-full max-w-xs space-y-1.5"><span class="sand-field-label">Review date</span><input type="date" value="2026-11-30" class="sand-input" aria-label="Review date" /></label>`
+    },
+    {
+      id: 'color-picker', name: 'Color picker', category: 'Forms', icon: 'pipette', studio: 'color', props: 'value, onChange',
+      note: 'Native color input paired with its hex value.',
+      code: '<input type="color" value="#bcefd5" />',
+      render: () => html`<div class="flex items-center gap-3"><input type="color" value="#bcefd5" class="w-12 h-10 rounded-lg bg-transparent border border-sand-border cursor-pointer" aria-label="Accent color" /><code class="text-[12px] font-mono text-sand-secondary">#bcefd5</code></div>`
+    },
+    {
+      id: 'file-upload', name: 'File upload', category: 'Forms', icon: 'upload', studio: 'card', props: 'accept, maxSize, multiple',
+      note: 'Dashed drop zone with a click and drag target.',
+      code: '<div class="sand-upload-zone">Drop a file</div>',
+      render: () => html`<div class="sand-upload-zone w-full max-w-xs"><${Icon} name="upload" class="w-5 h-5 mx-auto theme-text-primary" /><div class="text-[12px] font-semibold text-white mt-2">Drop a file</div><p class="text-[11px] text-sand-secondary">PNG, SVG or JSON up to 2 MB.</p></div>`
+    },
+    {
+      id: 'combobox', name: 'Combobox', category: 'Forms', icon: 'chevrons-up-down', studio: 'combobox', props: 'value, options, open',
+      note: 'Editable field with an anchored option list.',
+      code: '<div class="sand-combobox"><input class="sand-input" /><div class="sand-popover-panel">...</div></div>',
+      render: () => html`<div class="relative w-full max-w-xs"><input value="Powder Sky" readOnly=${true} class="sand-input" aria-label="Palette" /><div class="sand-popover-panel w-full">${['Petal', 'Mint', 'Sky'].map(item => html`<button key=${item} type="button" class="sand-option-row"><${Icon} name="check" class="w-3.5 h-3.5" />${item}</button>`)}</div></div>`
+    },
+    {
+      id: 'radio-group', name: 'Radio group', category: 'Forms', icon: 'circle-dot', studio: 'switch', props: 'name, options, value',
+      note: 'Single choice from a small visible set.',
+      code: '<input type="radio" name="mode" checked={value === option} />',
+      render: () => html`<div class="space-y-2 text-[12px] text-sand-secondary">${['Light', 'Dark', 'System'].map((item, index) => html`<label key=${item} class="flex items-center gap-2 cursor-pointer"><input type="radio" name="gallery-mode" class="sand-check" checked=${index === 1} onChange=${() => {}} />${item}</label>`)}</div>`
+    },
+    {
+      id: 'tag-input', name: 'Tag input', category: 'Forms', icon: 'tags', studio: 'input', props: 'tags, placeholder',
+      note: 'Chips and free text in one field.',
+      code: '<div class="sand-input"><span class="sand-chip">Petal</span><input /></div>',
+      render: () => html`<div class="sand-input flex flex-wrap items-center gap-1.5 w-full max-w-xs"><span class="sand-chip sand-chip-accent">Petal<button type="button" class="sand-chip-remove" aria-label="Remove Petal tag">x</button></span><span class="sand-chip">Mint</span><input class="bg-transparent border-0 outline-none flex-1 min-w-[64px] text-[12px] text-white" placeholder="Add tag" aria-label="Add tag" /></div>`
+    },
+    {
+      id: 'data-table', name: 'Data table', category: 'Data', icon: 'table-2', studio: 'datatable', props: 'columns, rows, sortable',
+      note: 'Compact grid with status cells.',
+      code: '<div class="sand-table-wrap"><table class="sand-table">...</table></div>',
+      render: () => html`<div class="sand-table-wrap w-full max-w-sm"><table class="sand-table min-w-0"><thead><tr><th>Node</th><th>Status</th></tr></thead><tbody><tr><td class="font-mono text-white">originOS-01</td><td><${StatusBadge} status="implemented" /></td></tr><tr><td class="font-mono text-white">originOS-02</td><td><${StatusBadge} status="demo" /></td></tr></tbody></table></div>`
+    },
+    {
+      id: 'sort-header', name: 'Sortable header', category: 'Data', icon: 'arrow-up-down', studio: 'datatable', props: 'label, direction',
+      note: 'Column header that exposes the sort direction.',
+      code: '<button class="sand-table-sort" aria-sort="ascending">Latency</button>',
+      render: () => html`<table class="w-full max-w-[240px] text-[12px]"><thead><tr><th class="text-left text-sand-secondary font-medium"><button type="button" class="inline-flex items-center gap-1">Latency<${Icon} name="arrow-up" class="w-3 h-3 theme-text-primary" /></button></th></tr></thead><tbody><tr class="border-t border-sand-border"><td class="py-2 font-mono text-white">11.4ms</td></tr><tr class="border-t border-sand-border"><td class="py-2 font-mono text-white">18.2ms</td></tr></tbody></table>`
+    },
+    {
+      id: 'description-list', name: 'Description list', category: 'Data', icon: 'list', studio: 'card', props: 'terms, details',
+      note: 'Label and value pairs for settings summaries.',
+      code: '<dl><dt>Plan</dt><dd>Studio</dd></dl>',
+      render: () => html`<dl class="w-full max-w-xs space-y-2 text-[12px]">${[['Plan', 'Studio'], ['Region', 'Local'], ['Seats', '4']].map(([term, detail]) => html`<div key=${term} class="flex justify-between gap-4 border-b border-sand-border pb-2"><dt class="text-sand-secondary">${term}</dt><dd class="text-white">${detail}</dd></div>`)}</dl>`
+    },
+    {
+      id: 'badge-count', name: 'Count badge', category: 'Data', icon: 'bell', studio: 'badge', props: 'count, max',
+      note: 'Small numeric badge attached to an icon action.',
+      code: '<span class="sand-badge-count">3</span>',
+      render: () => html`<button type="button" class="relative sand-btn w-11 h-11" aria-label="Notifications, 3 unread" onClick=${() => toast('3 unread notifications', 'sky')}><${Icon} name="bell" class="w-4 h-4" /><span class="absolute -right-1 -top-1 min-w-[17px] h-[17px] px-1 rounded-full theme-bg-primary text-[10px] font-bold flex items-center justify-center">3</span></button>`
+    },
+    {
+      id: 'gauge', name: 'Gauge', category: 'Data', icon: 'gauge', studio: 'progress', props: 'value, label',
+      note: 'Circular percentage that follows the palette.',
+      code: '<div class="sand-ring" style="--value:64"><span>64%</span></div>',
+      render: () => html`<div class="sand-ring" style=${'--value:64'}><span>64%</span></div>`
+    },
+    {
+      id: 'sparkline', name: 'Sparkline', category: 'Data', icon: 'activity', studio: 'progress', props: 'values, height',
+      note: 'Tiny trend strip for dense metrics.',
+      code: '<div class="sand-sparkline">...</div>',
+      render: () => html`<div class="flex items-end gap-1 h-16 w-full max-w-[220px] theme-text-primary" role="img" aria-label="Latency sparkline">${[30, 52, 44, 70, 58, 86, 64].map((height, index) => html`<span key=${index} class="flex-1 rounded-t bg-current" style=${'height:' + height + '%'}></span>`)}</div>`
+    },
+    {
+      id: 'bar-chart', name: 'Bar chart', category: 'Data', icon: 'bar-chart-3', studio: 'progress', props: 'series, labels',
+      note: 'Pure CSS bars without a chart dependency.',
+      code: '<div class="sand-bar-chart">...</div>',
+      render: () => html`<div class="flex items-end gap-2 h-20 w-full max-w-[220px] theme-text-primary" role="img" aria-label="Weekly throughput bar chart">${[38, 64, 50, 82, 58, 90].map((height, index) => html`<span key=${index} class="flex-1 rounded-t bg-current opacity-80" style=${'height:' + height + '%'}></span>`)}</div>`
+    },
+    {
+      id: 'heatmap', name: 'Heatmap', category: 'Data', icon: 'grid-3x3', studio: 'progress', props: 'cells, intensity',
+      note: 'Density grid for activity over time.',
+      code: '<div class="sand-heatmap">...</div>',
+      render: () => html`<div class="grid grid-cols-7 gap-1 w-full max-w-[168px] theme-text-primary" role="img" aria-label="Activity heatmap">${Array.from({ length: 28 }).map((_, index) => html`<span key=${index} class=${'h-4 rounded-sm bg-current ' + ['opacity-20', 'opacity-40', 'opacity-70'][index % 3]}></span>`)}</div>`
+    },
+    {
+      id: 'tree-view', name: 'Tree view', category: 'Data', icon: 'list-tree', studio: 'datatable', props: 'nodes, expanded',
+      note: 'Nested file or category hierarchy.',
+      code: '<div class="sand-tree-node">src</div>',
+      render: () => html`<div class="w-full max-w-[230px] space-y-0.5 text-[12px]"><div class="sand-tree-node"><${Icon} name="chevron-down" class="w-3 h-3" />src</div><div class="sand-tree-node pl-5"><${Icon} name="folder" class="w-3.5 h-3.5 theme-text-primary" />app-pages</div><div class="sand-tree-node pl-9"><${Icon} name="file-code" class="w-3.5 h-3.5" />shared.js</div></div>`
+    },
+    {
+      id: 'json-view', name: 'JSON viewer', category: 'Data', icon: 'braces', studio: 'card', props: 'value, collapsed',
+      note: 'Monospace JSON with token colors.',
+      code: '<pre class="sand-code-block">{}</pre>',
+      render: () => html`<pre class="sand-code-block w-full max-w-[240px] text-[11px] font-mono leading-relaxed"><span class="text-sand-muted">{</span>\n  <span class="theme-text-primary">"primary"</span>: <span class="text-[#bcefd5]">"#efbcd5"</span>,\n  <span class="theme-text-primary">"radius"</span>: <span class="text-[#bcd5ef]">12</span>\n<span class="text-sand-muted">}</span></pre>`
+    },
+    {
+      id: 'code-diff', name: 'Code diff', category: 'Data', icon: 'git-compare', studio: 'card', props: 'added, removed',
+      note: 'Added and removed lines with semantic colors.',
+      code: '<div class="sand-code-diff">+ line</div>',
+      render: () => html`<div class="w-full max-w-[240px] rounded-lg border border-sand-border bg-black p-2 font-mono text-[11px] leading-relaxed"><div class="text-[#bcefd5]">+ border-color: #33333d;</div><div class="text-[#efbcd5]">- border-color: #1b1b20;</div></div>`
+    },
+    {
+      id: 'banner', name: 'Inline banner', category: 'Feedback', icon: 'megaphone', studio: 'alert', props: 'tone, title, body',
+      note: 'Full-width notice inside a page section.',
+      code: '<div class="sand-alert sand-alert-info">...</div>',
+      render: () => html`<div class="sand-alert sand-alert-info w-full max-w-sm"><${Icon} name="megaphone" class="w-4 h-4 theme-text-primary flex-shrink-0" /><div><strong class="text-[12px] text-white">Palette week</strong><p class="text-[11px] text-sand-secondary">Four palettes are available in the switcher.</p></div></div>`
+    },
+    {
+      id: 'inline-error', name: 'Inline error', category: 'Feedback', icon: 'circle-x', studio: 'input', props: 'message, field',
+      note: 'Field-level validation message.',
+      code: '<p class="sand-field-error">Email is required.</p>',
+      render: () => html`<div class="flex items-center gap-2 text-[12px] text-[#efbcd5]"><${Icon} name="circle-x" class="w-4 h-4" />Email is required.</div>`
+    },
+    {
+      id: 'loading-overlay', name: 'Loading overlay', category: 'Feedback', icon: 'loader', studio: 'progress', props: 'label, size',
+      note: 'Centered progress over an inactive surface.',
+      code: '<div class="sand-loading-overlay"><Spinner /></div>',
+      render: () => html`<div class="relative w-full max-w-[220px] h-24 rounded-xl bg-sand-elevated border border-sand-border flex flex-col items-center justify-center gap-2"><${Spinner} pattern="ring" size="sm" label="Loading index" /><span class="text-[11px] text-sand-secondary">Loading index...</span></div>`
+    },
+    {
+      id: 'success-state', name: 'Success state', category: 'Feedback', icon: 'circle-check', studio: 'card', props: 'title, body',
+      note: 'Confirmed result with a positive icon.',
+      code: '<div role="status"><Icon name="circle-check" />Saved</div>',
+      render: () => html`<div class="flex flex-col items-center gap-2 text-center"><div class="sand-icon-box mint w-11 h-11 rounded-full flex items-center justify-center"><${Icon} name="circle-check" class="w-5 h-5" /></div><div class="text-[12px] font-semibold text-white">Settings saved</div><p class="text-[11px] text-sand-secondary">The mesh picked up the change.</p></div>`
+    },
+    {
+      id: 'offline-banner', name: 'Offline banner', category: 'Feedback', icon: 'wifi-off', studio: 'alert', props: 'retry, message',
+      note: 'Persistent connection warning with a retry action.',
+      code: '<div class="sand-alert sand-alert-warning">Offline</div>',
+      render: () => html`<div class="sand-alert sand-alert-warning w-full max-w-sm items-center"><${Icon} name="wifi-off" class="w-4 h-4 flex-shrink-0" /><span class="text-[11px] text-sand-secondary flex-1">You are offline. Changes are queued.</span><button type="button" class="sand-btn sand-btn-sm" onClick=${() => toast('Retrying connection', 'butter')}>Retry</button></div>`
+    },
+    {
+      id: 'upload-progress', name: 'Upload progress', category: 'Feedback', icon: 'cloud-upload', studio: 'progress', props: 'value, filename',
+      note: 'Byte transfer progress with a file label.',
+      code: '<Progress value={64} label="Uploading brand.zip" />',
+      render: () => html`<div class="w-full max-w-[240px] space-y-1"><${Progress} value=${64} label="Uploading brand.zip" /><span class="text-[11px] text-sand-secondary">64% of 12 MB</span></div>`
+    },
+    {
+      id: 'drawer-trigger', name: 'Drawer trigger', category: 'Overlays', icon: 'panel-left', studio: 'card', props: 'side, open, onClose',
+      note: 'Button that opens a side sheet for extra navigation.',
+      code: '<button onClick={openDrawer}>Open drawer</button>',
+      render: () => html`<${Button} onClick=${() => toast('Drawer opens from the left', 'sky')} icon="panel-left">Open drawer</${Button}>`
+    },
+    {
+      id: 'popconfirm', name: 'Popconfirm', category: 'Overlays', icon: 'message-circle-question', studio: 'card', props: 'title, confirm, cancel',
+      note: 'Small inline confirmation attached to a destructive action.',
+      code: '<div class="sand-popover-panel">Delete this node?</div>',
+      render: () => html`<div class="relative w-full max-w-[220px]"><button type="button" class="sand-btn w-full justify-between">Delete node<${Icon} name="trash-2" class="w-4 h-4" /></button><div class="sand-popover-panel w-full space-y-2"><p class="text-[11px] text-sand-secondary">Remove this node from the mesh?</p><div class="flex gap-2"><button type="button" class="sand-btn sand-btn-sm flex-1">Cancel</button><button type="button" class="sand-btn sand-btn-sm sand-btn--danger flex-1">Delete</button></div></div></div>`
+    },
+    {
+      id: 'context-menu', name: 'Context menu', category: 'Overlays', icon: 'mouse-pointer-2', studio: 'card', props: 'items, position',
+      note: 'Right-click style menu with icon actions.',
+      code: '<div role="menu" class="sand-context-menu">...</div>',
+      render: () => html`<div class="sand-popover-panel static w-full max-w-[190px] space-y-0.5" role="menu">${[['pencil', 'Rename'], ['copy', 'Copy link'], ['trash-2', 'Delete']].map(([icon, label]) => html`<button key=${label} type="button" role="menuitem" class="sand-option-row"><${Icon} name=${icon} class="w-3.5 h-3.5" />${label}</button>`)}</div>`
+    },
+    {
+      id: 'command-palette', name: 'Command palette', category: 'Overlays', icon: 'command', studio: 'card', props: 'query, commands',
+      note: 'Searchable command surface with highlighted rows.',
+      code: '<div class="sand-command-dialog"><input class="sand-command-input" /></div>',
+      render: () => html`<div class="w-full max-w-[240px] rounded-xl border border-sand-border bg-sand-surface overflow-hidden"><input class="sand-command-input" placeholder="Type a command..." aria-label="Command search" /><div class="p-1">${[['layers', 'Open components'], ['palette', 'Switch palette']].map(([icon, label]) => html`<button key=${label} type="button" class="sand-command-row"><${Icon} name=${icon} class="w-3.5 h-3.5" />${label}</button>`)}</div></div>`
+    },
+    {
+      id: 'container', name: 'Container', category: 'Layout', icon: 'frame', studio: 'card', props: 'maxWidth, padding',
+      note: 'Centered content column with a shared max width.',
+      code: '<div class="sand-container">...</div>',
+      render: () => html`<div class="w-full rounded-xl border border-dashed border-sand-borderHover p-2"><div class="max-w-[200px] mx-auto px-3 py-2 rounded-lg bg-sand-elevated border border-sand-border text-center text-[11px] text-sand-secondary">Container / 640px</div></div>`
+    },
+    {
+      id: 'grid-layout', name: 'Grid', category: 'Layout', icon: 'layout-grid', studio: 'card', props: 'columns, gap',
+      note: 'Responsive three-column grid of equal cells.',
+      code: '<div class="grid grid-cols-3 gap-2">...</div>',
+      render: () => html`<div class="grid grid-cols-3 gap-1.5 w-full max-w-[200px]">${Array.from({ length: 6 }).map((_, index) => html`<span key=${index} class="h-10 rounded-lg bg-sand-elevated border border-sand-border"></span>`)}</div>`
+    },
+    {
+      id: 'stack', name: 'Stack', category: 'Layout', icon: 'rows-3', studio: 'card', props: 'gap, align',
+      note: 'Vertical rhythm with consistent spacing.',
+      code: '<div class="space-y-2">...</div>',
+      render: () => html`<div class="w-full max-w-[220px] space-y-2"><div class="h-7 rounded-lg bg-sand-elevated border border-sand-border"></div><div class="h-7 w-4/5 rounded-lg bg-sand-elevated border border-sand-border"></div><div class="h-7 w-3/5 rounded-lg bg-sand-elevated border border-sand-border"></div></div>`
+    },
+    {
+      id: 'split-view', name: 'Split view', category: 'Layout', icon: 'columns-2', studio: 'card', props: 'ratio, direction',
+      note: 'Two panes divided by a resizable rail.',
+      code: '<div class="sand-split"><div class="sand-split-pane">...</div></div>',
+      render: () => html`<div class="flex w-full max-w-[240px] h-20 rounded-xl overflow-hidden border border-sand-border"><div class="flex-1 bg-sand-elevated p-2 text-[11px] text-sand-secondary">Sidebar</div><div class="w-1 bg-sand-borderHover"></div><div class="flex-[2] bg-black p-2 text-[11px] text-sand-secondary">Content</div></div>`
+    },
+    {
+      id: 'card-header-footer', name: 'Card header and footer', category: 'Layout', icon: 'layout-panel-top', studio: 'card', props: 'title, body, footer',
+      note: 'Card with separate header, body and action footer.',
+      code: '<div class="sand-card"><header>...</header><footer>...</footer></div>',
+      render: () => html`<div class="w-full max-w-[220px] rounded-xl border border-sand-border bg-sand-surface overflow-hidden"><div class="px-3 py-2 border-b border-sand-border text-[11px] font-semibold text-white">Card title</div><div class="px-3 py-3 text-[11px] text-sand-secondary">Body content</div><div class="px-3 py-2 border-t border-sand-border flex justify-end"><button type="button" class="sand-btn sand-btn-sm">Save</button></div></div>`
+    },
+    {
+      id: 'hero', name: 'Hero', category: 'Layout', icon: 'sparkles', studio: 'card', props: 'title, body, actions',
+      note: 'Feature block with a palette-aware gradient.',
+      code: '<section class="sand-hero">...</section>',
+      render: () => html`<div class="w-full max-w-[250px] rounded-xl theme-card-gradient p-4 space-y-2 relative overflow-hidden"><span class="absolute -right-6 -top-8 w-24 h-24 rounded-full border border-white/25" aria-hidden="true"></span><div class="text-sm font-bold text-white relative">Build faster</div><p class="text-[11px] relative">Theme-aware surfaces, no build step.</p><button type="button" class="sand-btn sand-btn-sm relative">Start</button></div>`
+    },
+    {
+      id: 'toolbar', name: 'Toolbar', category: 'Layout', icon: 'wrench', studio: 'card', props: 'items, orientation',
+      note: 'Compact row of formatting actions.',
+      code: '<div class="sand-toolbar">...</div>',
+      render: () => html`<div class="flex items-center gap-1 p-1 rounded-xl bg-sand-elevated border border-sand-border">${['bold', 'italic', 'underline', 'link'].map(icon => html`<button key=${icon} type="button" class="sand-btn sand-btn-sm w-8 h-8 p-0" aria-label=${icon}><${Icon} name=${icon} class="w-3.5 h-3.5" /></button>`)}</div>`
+    },
+    {
+      id: 'image-gallery', name: 'Image gallery', category: 'Media', icon: 'images', studio: 'card', props: 'images, columns',
+      note: 'Three-up gallery of palette tiles.',
+      code: '<div class="grid grid-cols-3 gap-2"><img /></div>',
+      render: () => html`<div class="grid grid-cols-3 gap-1.5 w-full max-w-[230px]">${['#efbcd5', '#bcefd5', '#bcd5ef'].map(color => html`<span key=${color} class="h-14 rounded-lg border border-sand-border" style=${'background:' + color}></span>`)}</div>`
+    },
+    {
+      id: 'video-player', name: 'Video player', category: 'Media', icon: 'play', studio: 'card', props: 'src, poster, controls',
+      note: 'Sixteen-by-nine media surface with playback chrome.',
+      code: '<div class="sand-video"><button aria-label="Play">...</button></div>',
+      render: () => html`<div class="relative w-full max-w-[250px] h-28 rounded-xl overflow-hidden border border-sand-border theme-card-gradient flex items-center justify-center"><button type="button" class="w-10 h-10 rounded-full bg-black/50 border border-white/30 flex items-center justify-center" aria-label="Play video"><${Icon} name="play" class="w-4 h-4 text-white" /></button><div class="absolute bottom-2 left-2 right-2 h-1 rounded-full bg-white/20"><div class="h-full w-2/5 rounded-full theme-bg-primary"></div></div></div>`
+    },
+    {
+      id: 'audio-player', name: 'Audio player', category: 'Media', icon: 'music', studio: 'card', props: 'src, duration',
+      note: 'Play control with a waveform and duration.',
+      code: '<div class="sand-audio"><button aria-label="Play">...</button></div>',
+      render: () => html`<div class="flex items-center gap-3 w-full max-w-[240px] p-3 rounded-xl bg-sand-elevated border border-sand-border"><button type="button" class="w-9 h-9 rounded-full theme-bg-primary flex items-center justify-center" aria-label="Play audio"><${Icon} name="play" class="w-4 h-4" /></button><div class="flex items-end gap-0.5 flex-1 h-8 theme-text-primary" aria-hidden="true">${[3, 6, 4, 8, 5, 7, 3, 6, 4].map((height, index) => html`<span key=${index} class="flex-1 rounded-sm bg-current" style=${'height:' + height * 10 + '%'}></span>`)}</div><span class="text-[10px] font-mono text-sand-muted">0:42</span></div>`
+    },
+    {
+      id: 'carousel', name: 'Carousel', category: 'Media', icon: 'gallery-horizontal', studio: 'card', props: 'slides, index',
+      note: 'Slide position with dots and previous and next controls.',
+      code: '<div class="sand-carousel">...</div>',
+      render: () => html`<div class="w-full max-w-[230px] space-y-2"><div class="h-20 rounded-xl theme-card-gradient border border-sand-border flex items-center justify-center text-[11px] text-white/80">Slide 2 / 4</div><div class="flex items-center justify-between"><div class="flex gap-1.5">${[0, 1, 2, 3].map(index => html`<span key=${index} class=${'w-1.5 h-1.5 rounded-full ' + (index === 1 ? 'theme-dot-primary' : 'bg-sand-borderHover')}></span>`)}</div><div class="flex gap-1"><button type="button" class="sand-btn sand-btn-sm p-1.5" aria-label="Previous slide"><${Icon} name="chevron-left" class="w-3.5 h-3.5" /></button><button type="button" class="sand-btn sand-btn-sm p-1.5" aria-label="Next slide"><${Icon} name="chevron-right" class="w-3.5 h-3.5" /></button></div></div></div>`
+    },
+    {
+      id: 'price-tag', name: 'Price tag', category: 'Commerce', icon: 'tag', studio: 'card', props: 'amount, period',
+      note: 'Price with its billing period.',
+      code: '<span class="sand-price">$12 / month</span>',
+      render: () => html`<div class="inline-flex items-baseline gap-1 px-3 py-1.5 rounded-xl bg-sand-elevated border border-sand-border"><span class="text-lg font-bold font-mono text-white">$12</span><span class="text-[11px] text-sand-secondary">/ month</span></div>`
+    },
+    {
+      id: 'pricing-card', name: 'Pricing card', category: 'Commerce', icon: 'dollar-sign', studio: 'card', props: 'plan, price, features',
+      note: 'Plan summary with a primary choice.',
+      code: '<div class="sand-pricing"><h2>Studio</h2><Button>Choose</Button></div>',
+      render: () => html`<div class="w-full max-w-[200px] rounded-xl border border-sand-border bg-sand-surface p-3 space-y-2"><div class="flex items-center justify-between"><span class="text-[13px] font-bold text-white">Studio</span><span class="text-[10px] px-2 py-0.5 rounded-full theme-chip">Popular</span></div><div class="text-xl font-bold font-mono text-white">$12<span class="text-[11px] text-sand-secondary font-normal">/mo</span></div><p class="text-[11px] text-sand-secondary">All tokens, unlimited demos.</p><${Button} accent=${true} fullWidth=${true}>Choose</${Button}></div>`
+    },
+    {
+      id: 'cart-line', name: 'Cart line', category: 'Commerce', icon: 'shopping-cart', studio: 'card', props: 'item, quantity, price',
+      note: 'Compact purchased item row.',
+      code: '<div class="sand-cart-line">...</div>',
+      render: () => html`<div class="flex items-center gap-3 w-full max-w-[250px] p-2.5 rounded-xl bg-sand-elevated border border-sand-border"><span class="w-10 h-10 rounded-lg theme-card-gradient border border-sand-border"></span><div class="flex-1 min-w-0"><div class="text-[12px] font-semibold text-white truncate">Petal token pack</div><div class="text-[11px] text-sand-secondary">Qty 1</div></div><span class="text-[12px] font-mono text-white">$12</span></div>`
+    },
+    {
+      id: 'quantity-stepper', name: 'Quantity stepper', category: 'Commerce', icon: 'plus-minus', studio: 'input', props: 'value, min, max',
+      note: 'Bounded numeric stepper for cart quantities.',
+      code: '<button aria-label="Decrease">-</button><span>{value}</span><button>+</button>',
+      render: () => html`<div class="inline-flex items-center rounded-xl border border-sand-border bg-sand-surface overflow-hidden"><button type="button" class="w-9 h-9 flex items-center justify-center text-sand-secondary hover:text-white" aria-label="Decrease quantity" onClick=${() => setQuantity(Math.max(1, quantity - 1))}><${Icon} name="minus" class="w-3.5 h-3.5" /></button><span class="w-9 text-center text-[12px] font-mono text-white">${quantity}</span><button type="button" class="w-9 h-9 flex items-center justify-center text-sand-secondary hover:text-white" aria-label="Increase quantity" onClick=${() => setQuantity(Math.min(9, quantity + 1))}><${Icon} name="plus" class="w-3.5 h-3.5" /></button></div>`
+    },
+    {
+      id: 'task-item', name: 'Task item', category: 'Productivity', icon: 'list-checks', studio: 'switch', props: 'done, title, due',
+      note: 'Checkable task row with a due label.',
+      code: '<label><input type="checkbox" />Review tokens</label>',
+      render: () => html`<label class="flex items-center gap-3 w-full max-w-[240px] p-3 rounded-xl bg-sand-elevated border border-sand-border cursor-pointer"><input type="checkbox" class="sand-check" checked=${checked} onChange=${event => setChecked(event.currentTarget.checked)} /><span class="flex-1 text-[12px] text-sand-secondary">Review palette tokens</span><span class="text-[10px] font-mono text-sand-muted">Today</span></label>`
+    },
+    {
+      id: 'kanban-card', name: 'Kanban card', category: 'Productivity', icon: 'kanban-square', studio: 'card', props: 'title, tag, assignee',
+      note: 'Draggable-looking work item with a tag.',
+      code: '<div class="sand-kanban-card">...</div>',
+      render: () => html`<div class="w-full max-w-[220px] p-3 rounded-xl bg-sand-surface border border-sand-border space-y-2"><span class="inline-flex px-2 py-0.5 rounded-full bg-[#bcd5ef]/15 text-[#bcd5ef] text-[10px] font-semibold">Design</span><div class="text-[12px] font-semibold text-white">Align card radii</div><div class="flex items-center justify-between"><span class="text-[10px] font-mono text-sand-muted">#12</span><span class="sand-avatar sand-avatar-sm mint">SU</span></div></div>`
+    },
+    {
+      id: 'calendar', name: 'Calendar', category: 'Productivity', icon: 'calendar', studio: 'card', props: 'month, selected',
+      note: 'Month grid with a selected day.',
+      code: '<div class="sand-calendar">...</div>',
+      render: () => html`<div class="w-full max-w-[220px] p-3 rounded-xl bg-sand-surface border border-sand-border space-y-2"><div class="flex items-center justify-between text-[12px] font-semibold text-white"><span>November 2026</span><${Icon} name="calendar" class="w-3.5 h-3.5 theme-text-primary" /></div><div class="grid grid-cols-7 gap-1 text-center text-[10px] text-sand-muted">${['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((day, index) => html`<span key=${'w' + index}>${day}</span>`)}${Array.from({ length: 28 }).map((_, index) => html`<span key=${'d' + index} class=${'h-5 leading-5 rounded ' + (index === 16 ? 'theme-bg-primary font-bold' : 'text-sand-secondary')}>${index + 1}</span>`)}</div></div>`
+    },
+    {
+      id: 'sticky-note', name: 'Sticky note', category: 'Productivity', icon: 'sticky-note', studio: 'card', props: 'title, body, tone',
+      note: 'Warm note block for callouts.',
+      code: '<div class="sand-sticky-note">...</div>',
+      render: () => html`<div class="w-full max-w-[180px] p-3 rounded-lg bg-[#efdfbc] text-black space-y-1 shadow-lg"><div class="text-[12px] font-bold">Palette review</div><p class="text-[11px] leading-relaxed">Check butter contrast before shipping.</p></div>`
+    },
+    {
+      id: 'chat-bubble', name: 'Chat bubble', category: 'Communication', icon: 'message-square', studio: 'card', props: 'from, text, time',
+      note: 'Incoming and outgoing message bubbles.',
+      code: '<div class="sand-chat-bubble from-me">...</div>',
+      render: () => html`<div class="w-full max-w-[230px] space-y-2"><div class="flex justify-start"><div class="max-w-[85%] px-3 py-2 rounded-2xl rounded-bl-md bg-sand-elevated border border-sand-border text-[12px] text-sand-secondary">Ship the new gallery?</div></div><div class="flex justify-end"><div class="max-w-[85%] px-3 py-2 rounded-2xl rounded-br-md theme-bg-primary text-[12px]">Yes, after tests.</div></div></div>`
+    },
+    {
+      id: 'composer', name: 'Composer', category: 'Communication', icon: 'send', studio: 'input', props: 'value, onSend, placeholder',
+      note: 'Message input paired with a send action.',
+      code: '<div class="sand-composer"><input /><Button>Send</Button></div>',
+      render: () => html`<div class="flex gap-2 w-full max-w-[240px]"><input class="sand-input flex-1" placeholder="Write a reply..." aria-label="Write a reply" /><button type="button" class="sand-btn sand-btn--primary" aria-label="Send reply"><${Icon} name="send" class="w-4 h-4" /></button></div>`
+    },
+    {
+      id: 'typing-indicator', name: 'Typing indicator', category: 'Communication', icon: 'ellipsis', studio: 'card', props: 'label, active',
+      note: 'Animated dots for an active conversation.',
+      code: '<div class="sand-typing">...</div>',
+      render: () => html`<div class="inline-flex items-center gap-2 px-3 py-2 rounded-full bg-sand-elevated border border-sand-border"><span class="flex gap-1" aria-hidden="true">${[0, 1, 2].map(index => html`<span key=${index} class="w-1.5 h-1.5 rounded-full bg-sand-muted animate-pulse" style=${'animation-delay:' + index * 0.15 + 's'}></span>`)}</span><span class="text-[11px] text-sand-secondary">operator is typing</span></div>`
     }
   ];
 
@@ -417,7 +761,7 @@ export function EverythingPage() {
       <${PageHead}
         eyebrow="Element Index"
         title="Every Element"
-        description="One instance of each sandUI building block. Search the index, switch views, inspect props, copy a snippet or continue in Studio."
+        description="One instance of each of the 100 sandUI building blocks. Search the index, switch views, inspect props, copy a snippet or continue in Studio."
         icon="layout-grid"
       />
 

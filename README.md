@@ -75,8 +75,9 @@ node scripts/sandui-toolkit.js unban 192.0.2.10
 
 `/demo/elements` shows expanded UI pieces: chips, avatars, presence dots,
 alerts, skeletons, tabs, tooltips, popovers, dialogs, steps and more.
-`/demo/everything` puts one instance of every element on a single page with
-search, category filters, grid/list/compact views, copy actions and Studio links.
+`/demo/everything` puts one instance of each of the 100 elements on a single
+page with search, category filters, grid/list/compact views, copy actions and
+Studio links.
 
 ### Studio
 
