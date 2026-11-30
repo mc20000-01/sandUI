@@ -1,6 +1,7 @@
 /* User ideas and admin review pages for the Preact SPA. */
 import { useState, useEffect } from 'https://esm.sh/preact@10.26.4/hooks';
 import { html, Icon, Card, Button, StatusBadge, Link, PageHead, EmptyState, useIcons } from './shared.js';
+import { CUSTOM_PREFIX, loadCustomElements } from '../studio-guidelines.js';
 
 async function api(method, url, body) {
   const options = { method, credentials: 'same-origin', headers: { Accept: 'application/json' } };
@@ -29,6 +30,7 @@ export function IdeasPage() {
   const [total, setTotal] = useState(0);
   const [message, setMessage] = useState('Loading ideas...');
   const [busy, setBusy] = useState(false);
+  const [prototypes, setPrototypes] = useState(() => loadCustomElements().filter(item => item.ideaId));
 
   const load = () => api('GET', '/api/ideas').then(result => {
     if (!result.ok || !result.data.ok) {
@@ -45,7 +47,12 @@ export function IdeasPage() {
   }).catch(() => setMessage('Could not reach the ideas API'));
 
   useEffect(() => { load(); }, []);
-  useIcons([ideas.length, unlimited]);
+  useEffect(() => {
+    const refresh = () => setPrototypes(loadCustomElements().filter(item => item.ideaId));
+    window.addEventListener('focus', refresh);
+    return () => window.removeEventListener('focus', refresh);
+  }, []);
+  useIcons([ideas.length, unlimited, prototypes.length]);
 
   const submit = () => {
     const value = text.trim();
@@ -128,6 +135,26 @@ export function IdeasPage() {
                   <span class="text-[10.5px] font-mono text-sand-muted">${idea.chars} chars / ${new Date(idea.createdAt).toLocaleString()}</span>
                   <button onClick=${() => remove(idea)} class="text-[11px] text-sand-secondary hover:text-white cursor-pointer">Remove</button>
                 </div>
+              </div>
+            `)}
+          </div>
+        `}
+      <//>
+
+      <${Card} class="space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div><h2 class="text-base font-bold text-white">Studio prototypes</h2><p class="text-xs text-sand-secondary">Custom elements built in Studio and linked to an idea. They stay in this browser.</p></div>
+          <${Link} to="/demo/studio" class="text-xs theme-text-primary hover:underline">Open Studio</${Link}>
+        </div>
+        ${prototypes.length === 0 ? html`<${EmptyState} title="No prototypes yet" description="Create a custom element in Studio and link it to one of your ideas." icon="sparkles" />` : html`
+          <div class="space-y-2">
+            ${prototypes.map(item => html`
+              <div key=${item.id} class="p-4 rounded-xl bg-black border border-sand-border flex flex-wrap items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2"><span class="text-xs font-bold text-white">${item.label}</span><span class="text-[10px] font-mono text-sand-muted">${CUSTOM_PREFIX}${item.id}</span></div>
+                  <p class="text-[11px] text-sand-secondary break-words">${item.description || item.ideaText || 'Linked to idea ' + item.ideaId}</p>
+                </div>
+                <${Link} to=${'/demo/studio?component=' + encodeURIComponent(CUSTOM_PREFIX + item.id)} class="text-xs theme-text-primary hover:underline">Open in Studio</${Link}>
               </div>
             `)}
           </div>

@@ -84,6 +84,17 @@ laboratory, preview at mobile/tablet/desktop/custom widths, then generate
 Preact/HTM, legacy HTML, CSS or plain-text code. The code panel supports syntax
 highlighting, formatting, wrapping, filenames, validation, copy and download.
 
+The workbench also has a custom element builder. Enter an id, label, category,
+allowlisted markup with `{{prop}}` placeholders, and prop defaults. You can
+link the element to an idea from `/api/ideas` or paste an idea id. Studio
+checks the definition before saving: safe tags and attributes, no emoji,
+accessibility basics, theme-aware active states, and spacing and radius values
+from the project scale. Saved elements appear in the catalog with a custom
+badge, are previewed from sanitized markup, and stay linked to their idea on
+`/demo/ideas`. Custom elements are stored in this browser under the
+`sandui:studio:custom-elements` local storage key; nothing is written to the
+server or to `data/`.
+
 ### Picsum placeholder imagery
 
 Use picsum only for sample imagery where the UI needs a photo, avatar, thumbnail
@@ -249,7 +260,8 @@ assets/app-pages/      Preact page modules
   overview.js          Home page
   basic.js             Devices, apps, account, primitives, examples hub, legacy
   components.js        Full components demo
-  studio.js            Interactive inspector, state lab and code generator
+  studio.js            Inspector, state lab, code generator and custom element builder
+  studio-specimens.js  Live preview renderers for every catalog entry
   web-elements.js      Plain HTML element workbench
   ui-kit.js            Palette, table, combobox, date, upload, tree, split
   elements.js          Expanded element library
@@ -262,6 +274,8 @@ assets/app-pages/      Preact page modules
 demo.html              Original single-file demo (kept intact)
 *.html                 Legacy split pages, still served raw under /files/
 assets/styles.css      All sandUI CSS variables and utility classes
+assets/studio-generators.js  Dependency-free Studio code generators
+assets/studio-guidelines.js  Custom element validation and local storage
 assets/tailwind.config.js  Tailwind CDN configuration
 assets/core.js         Palettes, data models, toast/copy/palette generator
 assets/element-runtime.js  Drop-in <element> toolkit for plain HTML pages

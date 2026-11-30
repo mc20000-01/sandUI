@@ -296,3 +296,70 @@ test('plain HTML rating uses the same partial fill and split steps', async () =>
     'inset(0px 100% 0px 0px)', 'inset(0px 100% 0px 0px)'
   ]);
 });
+
+test('Studio custom element builder validates, saves and previews a linked element', async () => {
+  await open('/demo/studio');
+  await cdp.evaluate("localStorage.removeItem('sandui:studio:custom-elements')");
+  await open('/demo/studio');
+
+  const opened = await cdp.evaluate(`(() => {
+    const button = Array.from(document.querySelectorAll('button')).find(item =>
+      (item.textContent || '').trim().includes('New custom element')
+    );
+    if (!button) return false;
+    button.click();
+    return true;
+  })()`);
+  assert.equal(opened, true, 'custom element builder is reachable');
+  await cdp.waitForExpression("!!document.querySelector('.sand-studio-builder')", 'custom element builder');
+
+  await cdp.evaluate(`(() => {
+    const builder = document.querySelector('.sand-studio-builder');
+    const set = (placeholder, value) => {
+      const field = Array.from(builder.querySelectorAll('input, textarea')).find(item =>
+        (item.getAttribute('placeholder') || '').includes(placeholder)
+      );
+      if (!field) throw new Error('Missing field with placeholder ' + placeholder);
+      const setter = Object.getOwnPropertyDescriptor(field.constructor.prototype, 'value').set;
+      setter.call(field, value);
+      field.dispatchEvent(new Event('input', { bubbles: true }));
+    };
+    set('sand-timeline', 'sand-browser-element');
+    set('Timeline', 'Browser Element');
+    set('What this element is for', 'Added from the browser check');
+    set('label=Upcoming', 'label=Activity');
+    set('<div class=', '<div class="sand-card space-y-2 theme-bg-primary"><strong>{{label}}</strong></div>');
+    return true;
+  })()`);
+  await cdp.waitForExpression(
+    "Array.from(document.querySelectorAll('.sand-studio-checks p'), node => node.textContent).some(text => text.includes('Ready to save'))",
+    'custom element guideline approval'
+  );
+
+  const saved = await cdp.evaluate(`(() => {
+    const button = Array.from(document.querySelectorAll('.sand-studio-builder button')).find(item =>
+      (item.textContent || '').trim() === 'Add to Studio'
+    );
+    if (!button) return { clicked: false };
+    const disabled = button.disabled;
+    button.click();
+    return { clicked: true, disabled };
+  })()`);
+  assert.equal(saved.clicked, true, 'save button is present');
+  assert.equal(saved.disabled, false, 'save button is enabled after validation');
+  await cdp.waitForExpression("!document.querySelector('.sand-studio-builder')", 'builder to close after save');
+  await cdp.waitForExpression(
+    "Array.from(document.querySelectorAll('.sand-studio-item.active'), node => node.textContent).some(text => text.includes('Browser Element'))",
+    'saved custom element to become active'
+  );
+
+  const result = await cdp.evaluate(`(() => ({
+    stored: JSON.parse(localStorage.getItem('sandui:studio:custom-elements') || '[]').map(item => item.id),
+    preview: document.querySelector('.sand-preview-stage').textContent,
+    code: document.querySelector('.sand-studio-code').textContent
+  }))()`);
+  assert.deepEqual(result.stored, ['sand-browser-element']);
+  assert.ok(result.preview.includes('Activity'), 'custom element preview resolves props');
+  assert.ok(result.code.includes('sand-studio-example'), 'custom element generates code');
+  assert.deepEqual(cdp.exceptions, [], 'custom element flow has no page exceptions');
+});

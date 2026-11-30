@@ -125,6 +125,13 @@ These rules apply to every file in this repository.
 80. Run automated checks before reporting changes: JS syntax checks for edited JS files; `python3 -m py_compile scripts/check-css-scale.py && python3 scripts/check-css-scale.py`; `python3 scripts/check-css-scale.py --json` when machine-readable output is useful; `node --test tests/*.test.mjs`; `node scripts/sandui-toolkit.js routes`; `node scripts/sandui-toolkit.js doctor`; and `./test-routes.sh` against an isolated server.
 81. Tests and smoke checks must use isolated `SANDUI_DATA_DIR` and never touch production data. Do not contact external production hosts during automated checks.
 
+## Studio custom elements
+
+82. Studio custom elements are authored with allowlisted markup, `{{prop}}` placeholders and prop defaults. They are stored in browser local storage under `sandui:studio:custom-elements`; never write them to server data or committed files.
+83. A custom element may link to an idea id from `/api/ideas` or a pasted id. The linked idea appears on `/demo/ideas` and opens the element in Studio. Custom elements are prototypes only; rule 35 still applies.
+84. Before saving a custom element, Studio must reject unsafe tags, event handlers, inline styles, `javascript:` URLs, inline SVG, emoji, missing alt text on images, links without `href`, off-scale spacing and radius values, and placeholder props without defaults. Warnings should nudge theme classes, accessible labels and unused props.
+85. Custom element previews must sanitize resolved markup with `assets/element-sanitizer.js` before rendering. Generated code must keep the same safety checks.
+
 ## Reviewed ideas
 
 - Idea 3 — “add toolbars and different groups for things like sidebar topbar ect” — 2026-11-30 — Implemented as the isolated `/demo/idea-toolbars` demo only. Shared shell and navigation were not changed.

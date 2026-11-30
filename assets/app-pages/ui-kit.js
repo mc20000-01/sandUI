@@ -1,7 +1,7 @@
 /* Reusable interactive UI primitives for the sandUI SPA.
    Each primitive is keyboard accessible, theme aware and usable without a backend. */
 import { useState, useEffect, useRef, useMemo } from 'https://esm.sh/preact@10.26.4/hooks';
-import { html, Icon, Button, Icon as SharedIcon, routeLink, useId } from './shared.js';
+import { html, Icon, Button, Card, Icon as SharedIcon, routeLink, useId } from './shared.js';
 import { useDialogFocus } from './overlay.js';
 
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
@@ -789,3 +789,115 @@ export const uiKitComponents = {
 };
 
 export { SharedIcon, routeLink };
+
+const REACTION_ICONS = { like: 'thumbs-up', heart: 'heart', laugh: 'laugh', wow: 'eye', sad: 'frown', angry: 'flame' };
+const REACTION_LABELS = { like: 'Like', heart: 'Love', laugh: 'Laugh', wow: 'Wow', sad: 'Sad', angry: 'Angry' };
+
+export function Avatar({ initials = 'SU', color, presence, size = 'md' }) {
+  const preset = ['petal', 'mint', 'sky', 'butter', 'lavender'].includes(color) ? color : '';
+  return html`
+    <span class=${'sand-avatar sand-avatar-' + (['sm', 'md', 'lg'].includes(size) ? size : 'md') + (preset ? ' ' + preset : '')}>
+      ${initials}
+      ${presence ? html`<span class=${'sand-presence ' + (['online', 'away', 'offline'].includes(presence) ? presence : 'offline')}></span>` : null}
+    </span>
+  `;
+}
+
+export function LikeButton({ liked = false, count = 0 }) {
+  const [active, setActive] = useState(Boolean(liked));
+  return html`
+    <${Button}
+      size="sm"
+      variant=${active ? 'primary' : 'outline'}
+      aria-pressed=${active ? 'true' : 'false'}
+      onClick=${() => setActive(value => !value)}
+    >
+      <${Icon} name="heart" class="w-3.5 h-3.5" />
+      <span class="font-mono text-[10px]">${count}</span>
+    </${Button}>
+  `;
+}
+
+export function ReactionPicker({ reactions = ['like', 'heart'] }) {
+  const items = (Array.isArray(reactions) ? reactions : ['like', 'heart']).slice(0, 6);
+  return html`
+    <div class="flex flex-wrap gap-2">
+      ${items.map(item => html`
+        <${Button}
+          key=${item}
+          size="sm"
+          variant="outline"
+          aria-label=${REACTION_LABELS[item] || String(item)}
+          onClick=${() => window.showToast && window.showToast('Reacted with ' + (REACTION_LABELS[item] || item), 'mint')}
+        ><${Icon} name=${REACTION_ICONS[item] || 'smile'} class="w-3.5 h-3.5" /></${Button}>
+      `)}
+    </div>
+  `;
+}
+
+export function FollowButton({ following = false }) {
+  const [active, setActive] = useState(Boolean(following));
+  return html`
+    <${PillButtonLike} active=${active} label=${active ? 'Following' : 'Follow'} onClick=${() => setActive(value => !value)} />
+  `;
+}
+
+function PillButtonLike({ active, label, onClick }) {
+  return html`<button type="button" aria-pressed=${active ? 'true' : 'false'} class=${'sand-pill-button' + (active ? ' active' : '')} onClick=${onClick}>${label}</button>`;
+}
+
+export function MessageItem({ author = 'User', time = '2m', content = '' }) {
+  return html`
+    <${Card} class="sand-specimen-message space-y-1">
+      <div class="flex items-start gap-3">
+        <span class="sand-avatar sand-avatar-sm"><${Icon} name="user" class="w-3.5 h-3.5" /></span>
+        <div class="min-w-0 flex-1">
+          <div class="text-[10px] text-sand-muted">${time}</div>
+          <strong class="text-xs text-white">${author}</strong>
+          <p class="text-[11px] leading-relaxed text-sand-secondary break-words">${content}</p>
+        </div>
+      </div>
+    <//>
+  `;
+}
+
+export function MessageComposer({ placeholder = 'Type a message...', rows = 3 }) {
+  const [value, setValue] = useState('');
+  return html`
+    <${Textarea}
+      placeholder=${placeholder}
+      value=${value}
+      onChange=${setValue}
+      class="sand-textarea w-full"
+      rows=${rows}
+    />
+  `;
+}
+
+export function TypingIndicator({ active = false }) {
+  return html`
+    <${Card} class="sand-specimen-message text-[11px] text-sand-secondary">
+      ${active ? 'Someone is typing...' : 'No one is typing.'}
+    <//>
+  `;
+}
+
+export function AlertList({ alerts = 0 }) {
+  return html`
+    <${Card} class="sand-specimen-message">
+      <strong class="text-[11px] text-white">${alerts} alerts</strong>
+    <//>
+  `;
+}
+
+export function Textarea({ placeholder = '', value = '', onChange, rows = 3, class: cls = '' }) {
+  return html`
+    <textarea
+      placeholder=${placeholder}
+      value=${value}
+      onInput=${event => onChange && onChange(event.currentTarget.value)}
+      class=${'sand-textarea ' + cls}
+      rows=${rows}
+    />
+  `;
+}

@@ -1077,6 +1077,108 @@ textarea:focus:not(:focus-visible) {
 .sand-specimen--compact { padding: 16px; }
 .sand-specimen--compact .sand-specimen-preview { display: none; }
 
+/* Studio workbench: calm surfaces, clear hierarchy and smooth feedback. */
+.sand-studio-toolbar {
+  padding: var(--sand-space-4);
+  background: linear-gradient(140deg, var(--sand-surface), rgba(239, 188, 213, 0.03));
+}
+.sand-studio-search { display: flex; align-items: center; gap: 8px; min-width: min(280px, 100%); }
+.sand-studio-search .sand-input { flex: 1; }
+.sand-studio-side { position: sticky; top: 80px; align-self: start; }
+.sand-studio-catalog { display: grid; gap: 4px; max-height: 560px; overflow-y: auto; padding-right: 4px; }
+.sand-studio-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--sand-radius-md);
+  color: var(--sand-text-secondary);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--sand-motion-fast) ease, border-color var(--sand-motion-fast) ease, color var(--sand-motion-fast) ease, transform var(--sand-motion-fast) var(--sand-ease-out);
+}
+.sand-studio-item:hover { background: var(--sand-surface-hover); color: #fff; transform: translateX(2px); }
+.sand-studio-item.active { background: var(--sand-active-surface); border-color: var(--sand-border-default); color: var(--theme-primary); }
+.sand-studio-item:focus-visible { outline: 2px solid var(--sand-focus-ring); outline-offset: 2px; }
+.sand-studio-item-icon { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 8px; background: var(--sand-elevated); flex-shrink: 0; }
+.sand-studio-item.active .sand-studio-item-icon { background: color-mix(in srgb, var(--theme-primary) 14%, transparent); }
+.sand-studio-dot { width: 6px; height: 6px; border-radius: 999px; flex-shrink: 0; }
+.sand-studio-meta, .sand-studio-state-count { color: var(--sand-text-muted); }
+.sand-studio-state-count { padding: 4px 8px; border-radius: 999px; background: var(--sand-active-surface); color: var(--theme-primary); font-family: var(--sand-font-mono, ui-monospace, monospace); }
+.sand-studio-field-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 10px; border: 1px solid var(--sand-border-subtle); border-radius: var(--sand-radius-md); background: #000; }
+.sand-studio-state { justify-content: flex-start; font-size: 11px; }
+.sand-studio-idea { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border: 1px solid var(--sand-border-subtle); border-radius: var(--sand-radius-md); background: rgba(188, 239, 213, 0.04); }
+
+.sand-preview-frame { display: flex; flex-direction: column; background: radial-gradient(circle at 50% 0%, rgba(239, 188, 213, 0.05), transparent 55%), #000; transition: width var(--sand-motion-slow) var(--sand-ease-out), border-color var(--sand-motion-fast) ease; }
+.sand-preview-frame:hover { border-color: var(--sand-border-hover); }
+.sand-preview-chrome { display: flex; align-items: center; gap: 6px; padding: 8px 12px; border-bottom: 1px solid var(--sand-border-subtle); flex-shrink: 0; }
+.sand-preview-chrome > span { width: 8px; height: 8px; border-radius: 999px; background: var(--sand-border-hover); }
+.sand-preview-chrome > span:first-child { background: var(--sand-magenta); }
+.sand-preview-chrome > span:nth-child(2) { background: var(--sand-butter); }
+.sand-preview-chrome > span:nth-child(3) { background: var(--sand-mint); }
+.sand-preview-address { margin-left: 8px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--sand-text-muted); font-family: var(--sand-font-mono, ui-monospace, monospace); font-size: 10px; }
+.sand-preview-stage { flex: 1; min-height: 0; overflow: auto; padding: 20px; }
+.sand-preview-stage .sand-specimen { animation: sandStudioIn var(--sand-motion-slow) var(--sand-ease-out); }
+@keyframes sandStudioIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+.sand-specimen-preview { min-width: 0; }
+.sand-specimen-caption { text-align: center; color: var(--sand-text-muted); font-family: var(--sand-font-mono, ui-monospace, monospace); font-size: 10px; }
+.sand-specimen-frame { display: flex; align-items: center; justify-content: center; width: 100%; min-width: 0; padding: 16px; }
+.sand-specimen-frame--wide { align-items: flex-start; justify-content: stretch; }
+.sand-specimen-stack { display: grid; gap: 12px; width: 100%; max-width: 560px; }
+.sand-specimen-message { width: 100%; max-width: 420px; padding: 12px; }
+.sand-specimen-column { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.sand-specimen-card { width: 100%; max-width: 420px; }
+.sand-specimen-alert { display: flex; align-items: flex-start; gap: 10px; width: 100%; max-width: 480px; padding: 14px; }
+.sand-specimen-alert > svg, .sand-specimen-alert > i { color: var(--theme-primary); flex-shrink: 0; }
+.sand-specimen-avatar { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 999px; color: #14121a; font-weight: 700; }
+.sand-specimen-avatars { display: flex; align-items: center; padding-left: 8px; }
+.sand-specimen-avatars > * { margin-left: -8px; border: 2px solid #000; border-radius: 999px; }
+.sand-specimen-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; width: 100%; }
+.sand-specimen-cell, .sand-specimen-file { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 72px; padding: 12px; border: 1px solid var(--sand-border-subtle); border-radius: var(--sand-radius-md); background: var(--sand-surface); color: var(--sand-text-secondary); font-family: var(--sand-font-mono, ui-monospace, monospace); font-size: 11px; }
+.sand-specimen-media { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 120px; padding: 16px; border: 1px solid var(--sand-border-subtle); border-radius: var(--sand-radius-md); background: linear-gradient(135deg, rgba(190, 151, 198, 0.12), rgba(188, 213, 239, 0.06)); color: var(--sand-text-secondary); font-size: 11px; text-align: center; overflow: hidden; }
+.sand-specimen-controls { display: flex; align-items: center; gap: 8px; padding-top: 8px; color: var(--sand-text-muted); font-size: 10px; }
+.sand-specimen-meter { width: 100%; height: 8px; overflow: hidden; border: 1px solid var(--sand-border-default); border-radius: 999px; background: #000; }
+.sand-specimen-spark { display: flex; align-items: flex-end; gap: 4px; height: 48px; }
+.sand-specimen-spark span { flex: 1; min-width: 4px; border-radius: 2px 2px 0 0; background: var(--theme-primary); opacity: 0.75; }
+.sand-specimen-code, .sand-specimen-terminal { width: 100%; max-height: 180px; overflow: auto; margin: 0; padding: 12px; border: 1px solid var(--sand-border-subtle); border-radius: var(--sand-radius-md); background: #000; color: var(--sand-text-secondary); font-family: var(--sand-font-mono, ui-monospace, monospace); font-size: 11px; line-height: 1.7; white-space: pre-wrap; }
+.sand-specimen-diff { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; width: 100%; }
+.sand-specimen-commit { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-bottom: 1px solid var(--sand-border-subtle); font-size: 11px; color: var(--sand-text-secondary); }
+.sand-specimen-chat { display: grid; grid-template-columns: 140px minmax(0, 1fr); width: 100%; min-height: 180px; overflow: hidden; border: 1px solid var(--sand-border-subtle); border-radius: var(--sand-radius-md); }
+.sand-specimen-chat-side { display: flex; align-items: center; gap: 8px; padding: 12px; border-right: 1px solid var(--sand-border-subtle); background: var(--sand-surface); font-size: 11px; }
+.sand-specimen-chat-main { display: flex; flex-direction: column; gap: 8px; padding: 12px; }
+.sand-specimen-chart { display: flex; align-items: flex-end; gap: 8px; width: 100%; max-width: 420px; height: 140px; padding: 12px; border: 1px solid var(--sand-border-subtle); border-radius: var(--sand-radius-md); background: #000; }
+.sand-specimen-chart span { flex: 1; border-radius: 2px 2px 0 0; background: linear-gradient(180deg, var(--theme-primary), rgba(239, 188, 213, 0.18)); }
+.sand-specimen-gauge { display: flex; align-items: center; justify-content: center; width: 120px; height: 120px; border-radius: 999px; background: conic-gradient(var(--theme-primary) var(--gauge), var(--sand-border-subtle) 0); }
+.sand-specimen-gauge span { display: flex; align-items: center; justify-content: center; width: 96px; height: 96px; border-radius: 999px; background: #000; color: #fff; font-family: var(--sand-font-mono, ui-monospace, monospace); font-size: 16px; }
+.sand-specimen-fieldset { display: grid; gap: 8px; width: 100%; max-width: 320px; padding: 12px; border: 1px solid var(--sand-border-subtle); border-radius: var(--sand-radius-md); }
+.sand-check-row { display: flex; align-items: center; gap: 8px; color: var(--sand-text-secondary); font-size: 12px; cursor: pointer; }
+.sand-check-row input { accent-color: var(--theme-primary); }
+.sand-mention { color: var(--theme-primary); text-decoration: underline; font-size: 12px; }
+.sand-search-field { display: flex; align-items: center; gap: 8px; width: 100%; }
+.sand-studio-custom { width: 100%; max-width: 100%; }
+.sand-studio-custom > * { max-width: 100%; }
+
+.sand-studio-code-card { padding: var(--sand-space-5); }
+.sand-studio-tabs { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; border: 1px solid var(--sand-border-subtle); border-radius: var(--sand-radius-md); background: #000; }
+.sand-studio-tab { padding: 6px 10px; border-radius: 8px; color: var(--sand-text-muted); font-size: 11px; cursor: pointer; transition: color var(--sand-motion-fast) ease, background-color var(--sand-motion-fast) ease; }
+.sand-studio-tab:hover { color: #fff; background: var(--sand-surface-hover); }
+.sand-studio-tab.active { background: var(--sand-active-surface); color: var(--theme-primary); }
+.sand-studio-code { overflow: hidden; padding: 16px; border: 1px solid var(--sand-border-subtle); border-radius: var(--sand-radius-md); background: #000; }
+.sand-studio-code pre { max-height: 460px; overflow: auto; color: var(--sand-text-secondary); }
+.sand-studio-code .tok-comment { color: var(--sand-text-muted); }
+.sand-studio-code .tok-string { color: #bcefd5; }
+.sand-studio-code .tok-keyword { color: #be97c6; }
+.sand-studio-code .tok-component { color: #bcd5ef; }
+.sand-studio-alert { display: flex; align-items: flex-start; gap: 10px; padding: 12px; border: 1px solid rgba(194, 40, 135, 0.45); border-radius: var(--sand-radius-md); background: rgba(194, 40, 135, 0.09); color: #efbcd5; }
+.sand-studio-alert button { color: inherit; cursor: pointer; }
+.sand-studio-builder { padding: var(--sand-space-5); animation: sandStudioIn var(--sand-motion-normal) var(--sand-ease-out); }
+.sand-studio-checks { display: grid; gap: 10px; padding: 14px; border: 1px solid var(--sand-border-subtle); border-radius: var(--sand-radius-md); background: #000; }
+.sand-studio-check-list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.sand-studio-check-list li { display: flex; align-items: flex-start; gap: 8px; font-size: 11px; line-height: 1.5; }
+.sand-studio-check-list svg { margin-top: 2px; }
+
 /* Gallery cards keep a generous preview area instead of collapsing in a grid. */
 .sand-gallery-card {
   display: flex;
@@ -1149,6 +1251,8 @@ textarea:focus:not(:focus-visible) {
 
 @media (max-width: 1023px) {
   .sand-studio-shell, .sand-element-workbench { grid-template-columns: minmax(0, 1fr); }
+  .sand-studio-side { position: static; }
+  .sand-studio-catalog { max-height: 320px; }
   .sand-element-textarea, .sand-element-preview-stage { min-height: 300px; }
 }
 

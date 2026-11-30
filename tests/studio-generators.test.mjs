@@ -6,7 +6,7 @@ import test from 'node:test';
 
 import {
   CATALOG, GENERATOR_IDS, LANGUAGES, STATE_LABS,
-  generateCss, generateHtml, generateJsx, generateText, formatCode, validateGenerated
+  escapeHtml, generateCss, generateHtml, generateJsx, generateText, formatCode, validateGenerated
 } from '../assets/studio-generators.js';
 
 const NASTY = '" \' \\ ${something} </script> <element> &test `';
@@ -55,9 +55,9 @@ function nastyProps(defaults, entryId) {
   return props;
 }
 
-test('catalog exposes the 13 Studio components with unique ids and complete languages', () => {
-  assert.equal(GENERATOR_IDS.length, 13);
-  assert.equal(new Set(GENERATOR_IDS).size, 13);
+test('catalog exposes all Studio components with unique ids and complete languages', () => {
+  assert.equal(GENERATOR_IDS.length, 64);
+  assert.equal(new Set(GENERATOR_IDS).size, 64);
   assert.deepEqual(GENERATOR_IDS, CATALOG.map(item => item.id));
   assert.deepEqual(LANGUAGES.map(item => item.value), ['jsx', 'jsx-standalone', 'html', 'css', 'text']);
   CATALOG.forEach(entry => {
@@ -118,4 +118,44 @@ test('generated JSX keeps quotes, backslashes, template markers and closing tags
 test('formatCode removes trailing whitespace without changing behavior', () => {
   const source = 'const a = 1;   \n\nconst b = 2;\t\n';
   assert.equal(formatCode(source), 'const a = 1;\n\nconst b = 2;\n');
+});
+
+function distinctiveValue(entry) {
+  const strings = Object.values(entry.defaults).filter(value => typeof value === 'string' && value.trim().length > 1);
+  return strings.length ? strings[0] : entry.label;
+}
+
+function outputsFor(entry) {
+  return {
+    jsx: generateJsx(entry, entry.defaults, {}, { language: 'jsx' }),
+    'jsx-standalone': generateJsx(entry, entry.defaults, {}, { language: 'jsx-standalone' }),
+    html: generateHtml(entry, entry.defaults, {}),
+    css: generateCss(entry, entry.defaults, {}),
+    text: generateText(entry, entry.defaults, {})
+  };
+}
+
+test('every catalog entry renders its label or a distinctive prop value in all languages', () => {
+  for (const entry of CATALOG) {
+    const needle = distinctiveValue(entry);
+    const outputs = outputsFor(entry);
+    for (const [language, output] of Object.entries(outputs)) {
+      const accepted = language === 'css'
+        ? [entry.label]
+        : [needle, JSON.stringify(needle), escapeHtml(needle)];
+      assert.ok(accepted.some(form => output.includes(form)),
+        entry.id + ' ' + language + ' should mention "' + needle + '"\n' + output);
+    }
+  }
+});
+
+test('no generator falls back to placeholder guidance for any catalog entry', () => {
+  const placeholders = [/Choose a component in Studio/, /Use the Preact \/ HTM output/];
+  for (const entry of CATALOG) {
+    for (const [language, output] of Object.entries(outputsFor(entry))) {
+      assert.ok(!placeholders.some(pattern => pattern.test(output)),
+        entry.id + ' ' + language + ' contains placeholder guidance');
+      assert.ok(output.trim().length > 80, entry.id + ' ' + language + ' output is too short');
+    }
+  }
 });

@@ -101,7 +101,7 @@ check "/assets/styles.css"
 check "/assets/element-runtime.js"
 check "/app.html"
 check "/assets/app.js"
-for module in shared overview basic components examples demos ideas-admin toolkit studio web-elements elements everything idea-toolbars; do
+for module in shared overview basic components examples demos ideas-admin toolkit studio studio-specimens web-elements elements everything idea-toolbars; do
   check "/assets/app-pages/$module.js"
 done
 for script in toolkit elements everything; do
