@@ -89,6 +89,12 @@ async function checkRoutes() {
   const checks = [
     { path: '/', expected: 200 },
     { path: '/demo', expected: 200 },
+    { path: '/ideas', expected: 200 },
+    { path: '/ideas/id1795998040912-ihvkdr', expected: 200 },
+    { path: '/ideas/id1795994180991-7r54os', expected: 200 },
+    { path: '/ideas/id1795996134547-9kqgaj', expected: 200 },
+    { path: '/ideas/id1796051910626-4826bf6c', expected: 200 },
+    { path: '/ideas/id1796052005550-c50cb44c', expected: 200 },
     { path: '/app.html', expected: 200 },
     { path: '/health', expected: 200 },
     { path: '/files/', expected: 200 },

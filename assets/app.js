@@ -1,7 +1,7 @@
 /* sandUI Preact SPA entry point. No build step: htm + Preact from esm.sh. */
 import { h, render } from 'https://esm.sh/preact@10.26.4';
 import { useState, useEffect, useRef } from 'https://esm.sh/preact@10.26.4/hooks';
-import { html, Icon, Link, Button, refreshIcons } from './app-pages/shared.js';
+import { html, Icon, Link, Button, refreshIcons, watchIcons } from './app-pages/shared.js';
 import { useDialogFocus } from './app-pages/overlay.js';
 import { CommandPalette } from './app-pages/ui-kit.js';
 import { OverviewPage } from './app-pages/overview.js';
@@ -16,6 +16,8 @@ import { WebElementsPage } from './app-pages/web-elements.js';
 import { ElementsPage } from './app-pages/elements.js';
 import { EverythingPage } from './app-pages/everything.js';
 import { IdeaToolbarsPage } from './app-pages/idea-toolbars.js';
+import { IdeaPage, IdeaShareBar } from './app-pages/idea-page.js';
+import { IDEA_PAGES } from './app-pages/idea-pages.js';
 
 const ALIASES = {
   home: 'overview',
@@ -73,6 +75,7 @@ const PAGES = {
   examples: { label: 'Examples', icon: 'shapes', component: ExamplesPage, top: true },
   'more-demos': { label: 'More Demos', icon: 'gallery-vertical-end', component: MoreDemosPage },
   ideas: { label: 'Ideas', icon: 'lightbulb', component: IdeasPage },
+  'idea-page': { label: 'Idea Page', icon: 'lightbulb', component: IdeaPage },
   admin: { label: 'Admin', icon: 'shield-check', component: AdminPage },
   legacy: { label: 'Original Demo', icon: 'file-code', component: LegacyPage },
   'idea-demo': { label: 'Idea Demo', icon: 'lightbulb', component: IdeaDemoPage },
@@ -92,6 +95,8 @@ const PAGES = {
   'demo-kanban': { label: 'Kanban Demo', icon: 'kanban-square', component: KanbanDemo }
 };
 
+const PRIMARY_NAV = ['overview', 'components', 'primitives', 'toolkit', 'studio', 'examples'];
+
 const GROUPS = [
   { label: 'Build', keys: ['toolkit', 'studio', 'web-elements', 'elements', 'everything', 'primitives', 'components'] },
   { label: 'Workspace', keys: ['overview', 'devices', 'apps', 'account'] },
@@ -100,9 +105,17 @@ const GROUPS = [
   { label: 'Community', keys: ['ideas', 'idea-toolbars', 'admin', 'legacy'] }
 ];
 
+function ideaRefFromPath() {
+  const pathname = decodeURIComponent(window.location.pathname || '/');
+  const match = pathname.match(/^\/ideas\/(?:id)?([0-9][A-Za-z0-9_-]*)\/?$/i);
+  return match ? match[1] : '';
+}
+
 function routeFromPath() {
   const pathname = decodeURIComponent(window.location.pathname || '/');
   if (pathname === '/' || pathname === '/index.html' || pathname === '/app.html' || pathname === '/demo' || pathname === '/demo/') return 'overview';
+  if (pathname === '/ideas' || pathname === '/ideas/') return 'ideas';
+  if (ideaRefFromPath()) return 'idea-page';
   if (pathname.startsWith('/demo/')) {
     const slug = pathname.slice('/demo/'.length).replace(/\.html$/, '').replace(/\/+$/, '');
     return ALIASES[slug] || slug;
@@ -111,7 +124,9 @@ function routeFromPath() {
 }
 
 function hrefFor(key) {
-  return key === 'overview' ? '/' : '/demo/' + key;
+  if (key === 'overview') return '/';
+  if (key === 'idea-page') return '/ideas';
+  return '/demo/' + key;
 }
 
 function navigate(to) {
@@ -155,15 +170,29 @@ function NotFoundPage({ keyName }) {
 }
 
 function Header({ route, theme, menuOpen, commandOpen, onPalette, onOpenMenu, onOpenCommand }) {
-  const topKeys = Object.keys(PAGES).filter(key => PAGES[key].top);
+  const [moreOpen, setMoreOpen] = useState(false);
+  const moreRef = useRef(null);
+  const primaryKeys = PRIMARY_NAV.filter(key => PAGES[key]);
+  const moreKeys = Object.keys(PAGES).filter(key => PAGES[key].top && !PRIMARY_NAV.includes(key));
   const paletteKeys = ['petal', 'mint', 'sky', 'butter'];
+
+  useEffect(() => { setMoreOpen(false); }, [route]);
+  useEffect(() => {
+    if (!moreOpen) return undefined;
+    const onDocumentClick = event => {
+      if (moreRef.current && !moreRef.current.contains(event.target)) setMoreOpen(false);
+    };
+    document.addEventListener('mousedown', onDocumentClick);
+    return () => document.removeEventListener('mousedown', onDocumentClick);
+  }, [moreOpen]);
+
   return html`
     <header class="sticky top-0 z-40 bg-black/80 backdrop-blur-xl border-b border-sand-border">
-      <div class="max-w-[1380px] w-full mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-3">
-        <div class="flex items-center gap-2 min-w-0">
+      <div class="max-w-[1380px] w-full mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-4 sm:gap-6">
+        <div class="flex items-center gap-2 flex-shrink-0">
           <button
             type="button"
-            class="md:hidden w-9 h-9 rounded-lg border border-sand-border text-sand-secondary hover:text-white flex items-center justify-center"
+            class="lg:hidden w-9 h-9 rounded-lg border border-sand-border text-sand-secondary hover:text-white flex items-center justify-center"
             aria-label="Open navigation menu"
             aria-expanded=${menuOpen ? 'true' : 'false'}
             aria-controls="sand-mobile-navigation"
@@ -172,27 +201,49 @@ function Header({ route, theme, menuOpen, commandOpen, onPalette, onOpenMenu, on
           <a href="/" onClick=${event => { event.preventDefault(); navigate('/'); }} class="flex items-center gap-2.5 flex-shrink-0">
             <span class="w-9 h-9 rounded-xl theme-bg-primary flex items-center justify-center text-black"><${Icon} name="layers" class="w-5 h-5" /></span>
             <span class="text-sm font-extrabold tracking-tight text-white">sandUI<span class="theme-text-primary">.</span></span>
-            <span class="hidden sm:inline-flex px-2 py-0.5 rounded-full bg-sand-pill border border-sand-border text-[10px] font-mono text-sand-muted">Preact</span>
           </a>
+          <span class="hidden xl:inline-flex flex-shrink-0 px-2 py-0.5 rounded-full bg-sand-pill border border-sand-border text-[11px] font-mono text-sand-secondary">Preact</span>
         </div>
 
-        <nav class="hidden lg:flex items-center gap-0.5 overflow-x-auto" aria-label="Primary navigation">
-          ${topKeys.map(key => html`
-            <a key=${key} href=${hrefFor(key)} onClick=${event => { event.preventDefault(); navigate(hrefFor(key)); }} aria-current=${route === key ? 'page' : null} class=${'whitespace-nowrap px-2.5 py-1.5 rounded-lg text-[13px] font-medium transition ' + (route === key ? 'bg-sand-pill text-white' : 'text-sand-secondary hover:text-white')}>${PAGES[key].label}</a>
-          `)}
-        </nav>
+        <div class="hidden lg:flex flex-1 items-center justify-center gap-1 min-w-0">
+          <nav class="sand-nav flex items-center gap-1 min-w-0 overflow-x-auto" aria-label="Primary navigation">
+            ${primaryKeys.map(key => html`
+              <a key=${key} href=${hrefFor(key)} onClick=${event => { event.preventDefault(); navigate(hrefFor(key)); }} aria-current=${route === key ? 'page' : null} class=${'whitespace-nowrap px-3 py-1.5 rounded-lg text-[13px] font-medium transition ' + (route === key ? 'sand-nav-active' : 'text-sand-secondary hover:text-white')}>${PAGES[key].label}</a>
+            `)}
+          </nav>
+          ${moreKeys.length ? html`
+            <div ref=${moreRef} class="relative flex-shrink-0">
+              <button
+                type="button"
+                class=${'whitespace-nowrap px-3 py-1.5 rounded-lg text-[13px] font-medium transition flex items-center gap-1 ' + (moreKeys.includes(route) ? 'sand-nav-active' : 'text-sand-secondary hover:text-white')}
+                aria-haspopup="menu"
+                aria-expanded=${moreOpen ? 'true' : 'false'}
+                onClick=${() => setMoreOpen(open => !open)}
+              >More<${Icon} name="chevron-down" class="w-3.5 h-3.5" /></button>
+              ${moreOpen ? html`
+                <div class="sand-nav-more" role="menu" aria-label="More pages">
+                  ${moreKeys.map(key => html`
+                    <a key=${key} role="menuitem" href=${hrefFor(key)} aria-current=${route === key ? 'page' : null} onClick=${event => { event.preventDefault(); setMoreOpen(false); navigate(hrefFor(key)); }}>
+                      <${Icon} name=${PAGES[key].icon} class="w-4 h-4" /><span>${PAGES[key].label}</span>
+                    </a>
+                  `)}
+                </div>
+              ` : null}
+            </div>
+          ` : null}
+        </div>
 
         <div class="flex items-center gap-2 flex-shrink-0">
           <button
             type="button"
             onClick=${onOpenCommand}
-            class="hidden md:flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-sand-surface border border-sand-border text-[11px] text-sand-secondary hover:text-white transition"
+            class="hidden md:flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-sand-surface border border-sand-border text-[12px] text-sand-secondary hover:text-white transition"
             aria-label="Open command palette"
             aria-expanded=${commandOpen ? 'true' : 'false'}
             aria-haspopup="dialog"
           >
             <${Icon} name="search" class="w-3.5 h-3.5" /><span class="hidden xl:inline">Search</span>
-            <kbd class="hidden xl:inline text-[9px] font-mono text-sand-muted border border-sand-border rounded px-1">Ctrl K</kbd>
+            <kbd class="hidden xl:inline text-[10px] font-mono text-sand-muted border border-sand-border rounded px-1">Ctrl K</kbd>
           </button>
           <div class="hidden sm:flex items-center gap-1 p-1 rounded-xl bg-sand-surface border border-sand-border" role="group" aria-label="Theme palette">
             ${paletteKeys.map(key => {
@@ -212,7 +263,7 @@ function Header({ route, theme, menuOpen, commandOpen, onPalette, onOpenMenu, on
               `;
             })}
           </div>
-          <${Link} to="/demo/ideas" class="hidden sm:inline-flex px-3 py-1.5 rounded-lg text-xs font-semibold theme-bg-primary hover:brightness-105 transition">Ideas</${Link}>
+          <${Link} to="/demo/ideas" class="hidden sm:inline-flex px-3 py-1.5 rounded-lg text-xs font-semibold bg-sand-surface border border-sand-border text-sand-secondary hover:text-white transition">Ideas</${Link}>
           <${Link} to="/demo/admin" class="hidden lg:inline-flex px-3 py-1.5 rounded-lg text-xs font-semibold bg-sand-surface border border-sand-border text-sand-secondary hover:text-white transition">Admin</${Link}>
         </div>
       </div>
@@ -228,7 +279,7 @@ function MobileDrawer({ open, onClose, route, theme, onPalette }) {
   const paletteKeys = ['petal', 'mint', 'sky', 'butter', 'custom'];
 
   return html`
-    <div ref=${rootRef} class="fixed inset-0 z-50 md:hidden" role="presentation">
+    <div ref=${rootRef} class="fixed inset-0 z-50 lg:hidden" role="presentation">
       <div class="sand-drawer-backdrop" onClick=${onClose} aria-hidden="true"></div>
       <aside class="sand-mobile-drawer" role="dialog" aria-modal="true" aria-label="Navigation menu" tabindex="-1">
         <div class="flex items-center justify-between gap-3">
@@ -284,33 +335,35 @@ function MobileDrawer({ open, onClose, route, theme, onPalette }) {
 }
 
 function Sidebar({ route, query, onQuery }) {
+  /* The top navigation is the single primary nav. The sidebar only lists
+     destinations that are not already in the header, so nothing is repeated. */
   const groups = GROUPS.map(group => Object.assign({}, group, {
-    keys: group.keys.filter(key => PAGES[key] && PAGES[key].label.toLowerCase().includes(query.toLowerCase()))
+    keys: group.keys.filter(key => PAGES[key] && !PAGES[key].top && PAGES[key].label.toLowerCase().includes(query.toLowerCase()))
   })).filter(group => group.keys.length);
 
   return html`
-    <aside class="hidden md:flex flex-col justify-between gap-6 min-w-[240px]">
+    <aside class="hidden lg:flex flex-col justify-between gap-6 min-w-[240px]">
       <div class="space-y-5">
         <label class="block relative">
           <${Icon} name="search" class="w-4 h-4 absolute left-3 top-3 text-sand-muted" />
-          <input value=${query} onInput=${event => onQuery(event.currentTarget.value)} placeholder="Search pages..." class="w-full bg-black border border-sand-border rounded-xl pl-9 pr-3 py-2.5 text-xs text-white placeholder-sand-muted focus:outline-none focus:border-sand-borderHover transition" />
+          <input value=${query} onInput=${event => onQuery(event.currentTarget.value)} placeholder="Search more pages..." class="w-full bg-black border border-sand-border rounded-xl pl-9 pr-3 py-2.5 text-sm text-white placeholder-sand-muted focus:outline-none focus:border-sand-borderHover transition" />
         </label>
-        ${groups.map(group => html`
+        ${groups.length ? groups.map(group => html`
           <div key=${group.label} class="space-y-1">
-            <div class="px-3 pb-1.5 text-[11.5px] font-medium text-sand-muted">${group.label}</div>
+            <div class="px-3 pb-1.5 text-[13px] font-medium text-sand-muted">${group.label}</div>
             ${group.keys.map(key => html`
               <a key=${key} href=${hrefFor(key)} onClick=${event => { event.preventDefault(); navigate(hrefFor(key)); }} class=${'sand-pill flex items-center gap-2.5 ' + (route === key ? 'active' : '')}>
                 <${Icon} name=${PAGES[key].icon} class="w-4 h-4" /><span>${PAGES[key].label}</span>
               </a>
             `)}
           </div>
-        `)}
+        `) : html`<p class="px-3 text-[13px] text-sand-secondary">No more pages match. Press Ctrl K for the full index.</p>`}
       </div>
 
       <div class="sand-card p-4 space-y-2">
-        <div class="text-[10.5px] uppercase tracking-wide font-mono theme-text-primary">Idea pipeline</div>
-        <p class="text-[11px] text-sand-secondary leading-relaxed">Most ideas get a demo first. Approved ideas are implemented everywhere.</p>
-        <${Link} to="/demo/ideas" class="text-[11px] theme-text-primary hover:underline">Submit an idea &rarr;</${Link}>
+        <div class="text-[12px] uppercase tracking-wide font-mono theme-text-primary">Idea pipeline</div>
+        <p class="text-[13px] text-sand-secondary leading-relaxed">Most ideas get a demo first. Approved ideas are implemented everywhere.</p>
+        <${Link} to="/demo/ideas" class="text-[13px] theme-text-primary hover:underline">Submit an idea &rarr;</${Link}>
       </div>
     </aside>
   `;
@@ -374,6 +427,8 @@ function App() {
     return () => document.removeEventListener('keydown', onKey);
   }, [commandOpen, menuOpen]);
 
+  useEffect(() => watchIcons());
+
   useEffect(() => {
     refreshIcons();
   });
@@ -382,7 +437,7 @@ function App() {
     if (window.setThemePalette) window.setThemePalette(key);
   };
 
-  const commandItems = Object.keys(PAGES).map(key => ({
+  const commandItems = Object.keys(PAGES).filter(key => key !== 'idea-page').map(key => ({
     label: PAGES[key].label,
     description: 'Open the ' + PAGES[key].label + ' page',
     icon: PAGES[key].icon,
@@ -397,7 +452,10 @@ function App() {
   })));
 
   const page = PAGES[route];
-  const PageComponent = page ? page.component : NotFoundPage;
+  const ideaRef = ideaRefFromPath();
+  const PageComponent = ideaRef
+    ? (IDEA_PAGES[ideaRef] || (page && page.component) || IdeaPage)
+    : (page ? page.component : NotFoundPage);
 
   return html`
     <div class="min-h-screen flex flex-col bg-black text-white">
@@ -419,10 +477,11 @@ function App() {
         onPalette=${choosePalette}
       />
       <${CommandPalette} open=${commandOpen} onClose=${() => setCommandOpen(false)} items=${commandItems} />
-      <div class="flex-1 max-w-[1380px] w-full mx-auto px-4 sm:px-8 py-6 sm:py-8 grid grid-cols-1 md:grid-cols-[240px_1fr] gap-8 lg:gap-12">
+      <div class="flex-1 max-w-[1380px] w-full mx-auto px-4 sm:px-8 py-6 sm:py-8 grid grid-cols-1 lg:grid-cols-[240px_1fr] gap-8 lg:gap-12">
         <${Sidebar} route=${route} query=${query} onQuery=${setQuery} />
         <main ref=${mainRef} tabindex="-1" class="min-w-0">
-          <${PageComponent} key=${route} keyName=${route} />
+          ${ideaRef ? html`<${IdeaShareBar} ideaRef=${ideaRef} />` : null}
+          <${PageComponent} key=${route + (ideaRef ? ':' + ideaRef : '')} keyName=${route} ideaRef=${ideaRef} />
         </main>
       </div>
       <${Footer} />

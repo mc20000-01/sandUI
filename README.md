@@ -23,6 +23,7 @@ default `0.0.0.0`). Change the port with `PORT=4549 ./start.sh`.
 | `/` | Preact SPA overview |
 | `/demo` | Preact SPA overview |
 | `/demo/{demoname}` | Preact SPA page, e.g. `/demo/components`, `/demo/example-buttons` |
+| `/ideas/id{idea-id}` | Standalone SPA page for one submitted idea |
 | `/files/{filename}` | Raw source file, e.g. `/files/demo.html` |
 | `/files/` | JSON index of every servable file |
 | `/assets/{filename}` | Shared CSS/JS assets and SPA modules |
@@ -34,15 +35,16 @@ default `0.0.0.0`). Change the port with `PORT=4549 ./start.sh`.
 | `/api/admin/bans` | Banned IPs: GET list, POST ban, DELETE unban (admin session) |
 | `/health` | JSON health check |
 
-`app.html` is the SPA shell. `/`, `/index.html`, `/app.html`, `/demo` and any
-`/demo/{name}` all serve it, so deep links work on refresh. `/demo/assets/...`
-still resolves to shared assets for legacy links.
+`app.html` is the SPA shell. `/`, `/index.html`, `/app.html`, `/demo`, any
+`/demo/{name}` and any `/ideas/id{idea-id}` all serve it, so deep links work on
+refresh. `/demo/assets/...` still resolves to shared assets for legacy links.
 
 Main SPA pages: `overview`, `devices`, `apps`, `account`, `primitives`,
 `components`, `studio`, `web-elements`, `elements`, `everything`, `toolkit`,
-`examples`, `more-demos`, `ideas`, `idea-toolbars`, `admin`, plus eight `demo-*` screens and five
-`example-*` focused pages. `/demo/full` shows the original monolith as an SPA page;
-`/files/demo.html` serves the raw file.
+`examples`, `more-demos`, `ideas`, `idea-toolbars`, `admin`, plus eight `demo-*` screens, five
+`example-*` focused pages and standalone idea pages under `/ideas/id<idea-id>`.
+`/demo/full` shows the original monolith as an SPA page; `/files/demo.html`
+serves the raw file.
 
 ### Full components demo
 
@@ -159,11 +161,29 @@ Ideas have a status shown on both ideas and admin pages:
 | `demo` | A standalone demo was built for the idea |
 | `implemented` | The user approved it and it was applied everywhere |
 
-Most ideas get a demo first. Admin changes status with
-`PATCH /api/ideas?id=...&ip=...` and a JSON body such as `{"status":"demo"}`.
-Idea data lives in `data/ideas.json`; the claimed admin IP lives in
-`data/admin.json`; banned IPs live in `data/bans.json`. All three files are
-ignored by git.
+Most ideas get a demo first. New ideas are implemented only as standalone
+pages at `/ideas/id<idea-id>`, where `<idea-id>` is the id printed by
+`node scripts/review-ideas.js`. For example, idea `1796051910626-4826bf6c` opens
+at `/ideas/id1796051910626-4826bf6c`. These pages are public by exact id:
+anyone with the link can read the idea text and status, and every page has a
+**Share link** control. The per-IP list still only shows the submitter's own
+ideas. Unregistered ids render a generic public idea page; registered ids render
+their own page-local implementation from `assets/app-pages/idea-pages.js`.
+Create one with `node scripts/new-idea-demo.js <idea-id> "Idea Title"`. Keep
+prototype code inside that page until the user approves it, then apply it to
+shared UI.
+
+`GET /api/ideas/<idea-id>` returns one public idea without its submitter IP.
+`GET /api/ideas` still returns only the current IP's list. The submitter view
+(`/demo/ideas` and `/ideas.html`) shows an **Open demo** link on every idea that
+has a registered page, plus a direct idea-page link on the raw HTML view.
+Admin's all-ideas list shows the same link. Everyone else can open a shared URL
+directly without seeing the submitter's list.
+
+Admin changes status with `PATCH /api/ideas?id=...&ip=...` and a JSON body such
+as `{"status":"demo"}`. Idea data lives in `data/ideas.json`; the claimed admin
+IP lives in `data/admin.json`; banned IPs live in `data/bans.json`. All three
+files are ignored by git.
 
 ### IP bans
 
@@ -327,11 +347,20 @@ python3 -m py_compile scripts/ascii-preview.py scripts/check-css-scale.py
 python3 scripts/check-css-scale.py
 python3 scripts/check-css-scale.py --json
 node --test tests/*.test.mjs
+node scripts/browser-check.mjs /tmp/opencode/sandui-browser-frames.txt
 SANDUI_URL="http://localhost:4548" node scripts/sandui-toolkit.js routes
 SANDUI_URL="http://localhost:4548" node scripts/sandui-toolkit.js doctor
 SANDUI_DATA_DIR=/tmp/sandui-test-data PORT=0 ./test-routes.sh
 SELF_TEST=1 SANDUI_DATA_DIR=/tmp/sandui-test-data PORT=0 ./test-routes.sh
 ```
+
+`scripts/browser-check.mjs` opens every SPA and raw HTML route in headless
+Chromium, activates every visible button, switch and field once, and writes an
+ASCII before/after frame for each activation to the file named on the command
+line (default `/tmp/opencode/sandui-browser-frames.txt`). It fails on uncaught
+exceptions and on arrow controls that lose their arrow glyph after a click, so
+regressions such as Kanban arrows turning into empty buttons are caught. The
+browser test suite runs the same sweep automatically.
 
 `scripts/sandui-toolkit.js` defaults to `http://localhost:4548`; set
 `SANDUI_URL` when checking a different isolated port. `./test-routes.sh` can

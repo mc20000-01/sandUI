@@ -46,6 +46,7 @@ function DemoShell({ eyebrow, title, description, icon, current, children }) {
 export function NavigationDemo() {
   const [pane, setPane] = useState('overview');
   const [step, setStep] = useState(2);
+  useIcons([step, pane]);
   return html`
     <${DemoShell} eyebrow="Demo 01" title="Navigation" description="Breadcrumbs, sidebar-style pills, live tabs and a stepper." icon="panel-left" current="demo-navigation">
       <${Card} class="space-y-5">
@@ -94,10 +95,10 @@ export function DashboardDemo() {
       <${Card} class="space-y-3">
         <${SectionTitle} title="Recent activity" hint="A compact feed of module events." icon="history" />
         ${[
-          { text: 'Mesh sync complete', avatar: 'https://picsum.photos/200?random=401', alt: 'Operator avatar for mesh sync event' },
-          { text: 'Palette switched to Mint', avatar: 'https://picsum.photos/200?random=402', alt: 'Operator avatar for palette event' },
-          { text: 'sandBeam sent 1.4 GB', avatar: 'https://picsum.photos/200?random=403', alt: 'Operator avatar for transfer event' }
-        ].map(item => html`<div key=${item.text} class="flex items-center gap-3 p-3 rounded-xl bg-black border border-sand-border"><img src=${item.avatar} alt=${item.alt} loading="lazy" width="32" height="32" class="w-8 h-8 rounded-lg object-cover border border-sand-border flex-shrink-0" /><span class="text-xs text-sand-secondary">${item.text}</span></div>`)}
+          { text: 'Mesh sync complete', initials: 'MS' },
+          { text: 'Palette switched to Mint', initials: 'PM' },
+          { text: 'sandBeam sent 1.4 GB', initials: 'SB' }
+        ].map(item => html`<div key=${item.text} class="flex items-center gap-3 p-3 rounded-xl bg-sand-elevated border border-sand-border"><div role="img" aria-label=${item.initials + ' avatar'} class="sand-avatar sand-avatar-md flex-shrink-0">${item.initials}</div><span class="text-[13px] text-sand-secondary">${item.text}</span></div>`)}
       <//>
     </${DemoShell}>
   `;
@@ -168,7 +169,7 @@ export function ProfileDemo() {
   return html`
     <${DemoShell} eyebrow="Demo 05" title="Profile" description="Profile header, avatar, stats, badges and tabs." icon="user-round" current="demo-profile">
       <${Card} class="flex flex-col sm:flex-row sm:items-center gap-5">
-        <img src="https://picsum.photos/200?random=201" alt="sandUser profile photo" loading="lazy" width="96" height="96" class="w-24 h-24 rounded-3xl object-cover border border-sand-border flex-shrink-0" />
+        <div role="img" aria-label="sandUser initials avatar" class="w-24 h-24 rounded-3xl theme-bg-primary flex items-center justify-center flex-shrink-0 text-3xl font-extrabold tracking-tight">SU</div>
         <div class="space-y-3 min-w-0">
           <div><h2 class="text-2xl font-bold text-white">sandUser</h2><p class="text-xs text-sand-secondary">Origin node operator / joined 2026</p></div>
           <div class="flex flex-wrap gap-2"><span class="px-2.5 py-1 rounded-full bg-[#bcefd5]/15 text-[#bcefd5] text-[11px] font-semibold">Verified</span><span class="px-2.5 py-1 rounded-full bg-sand-pill border border-sand-border text-[11px] font-semibold text-sand-secondary">Early user</span></div>
@@ -238,7 +239,7 @@ export function ChatDemo() {
     <${DemoShell} eyebrow="Demo 07" title="Messaging" description="Incoming and outgoing bubbles with a working composer." icon="message-square" current="demo-chat">
       <${Card} class="space-y-4">
         <div class="flex items-center gap-3 pb-4 border-b border-sand-border">
-          <img src="https://picsum.photos/200?random=301" alt="originOS operator avatar" loading="lazy" width="40" height="40" class="w-10 h-10 rounded-xl object-cover border border-sand-border" />
+          <div role="img" aria-label="originOS operator initials avatar" class="w-10 h-10 rounded-xl sand-icon-box mint flex items-center justify-center text-[13px] font-bold flex-shrink-0">OS</div>
           <div><div class="text-sm font-semibold text-white">originOS operator</div><div class="text-[11px] text-sand-muted">Online now</div></div>
         </div>
         <div class="space-y-3 min-h-[260px]">
@@ -267,6 +268,7 @@ export function KanbanDemo() {
   };
   const [columns, setColumns] = useState(initial);
   const order = ['backlog', 'doing', 'done'];
+  useIcons([columns]);
   const move = (column, index, direction) => {
     const target = order[order.indexOf(column) + direction];
     if (!target) return;

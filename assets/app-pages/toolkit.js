@@ -3,7 +3,7 @@ import { h } from 'https://esm.sh/preact@10.26.4';
 import { useState, useEffect } from 'https://esm.sh/preact@10.26.4/hooks';
 import {
   html, Icon, Link, Button, Card, PageHead, SectionTitle, CodeBlock,
-  EmptyState, useIcons, refreshIcons
+  EmptyState, Progress, useIcons, refreshIcons
 } from './shared.js';
 
 const COMMANDS = [

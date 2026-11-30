@@ -3,12 +3,19 @@
 import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
 
+import fs from 'node:fs';
+import path from 'node:path';
+
 import { launchBrowser, sleep, startIsolatedServer } from './browser.mjs';
+import { runBrowserCheck } from './browser-check.mjs';
 
 const ROUTES = [
   '/', '/demo/toolkit', '/demo/studio', '/demo/web-elements', '/demo/elements',
   '/demo/everything', '/demo/components', '/demo/ideas', '/demo/admin',
-  '/demo/idea-toolbars', '/demo/overview', '/demo/example-data'
+  '/demo/idea-toolbars', '/demo/overview', '/demo/example-data',
+  '/ideas', '/ideas/id1795998040912-ihvkdr', '/ideas/id1795994180991-7r54os',
+  '/ideas/id1795996134547-9kqgaj', '/ideas/id1796051910626-4826bf6c',
+  '/ideas/id1796052005550-c50cb44c', '/ideas/id9999999999999-test'
 ];
 
 let browser;
@@ -297,6 +304,86 @@ test('plain HTML rating uses the same partial fill and split steps', async () =>
   ]);
 });
 
+test('idea pages live at /ideas/id<idea-id> and use isolated or generic pages', async () => {
+  await open('/ideas/id1795998040912-ihvkdr');
+  const registered = await cdp.evaluate("document.querySelector('main').textContent");
+  assert.ok(registered.includes('Toolbar Groups'), 'registered idea id renders its own page');
+  assert.ok(registered.includes('Demo scope'), 'idea implementation stays inside the page');
+  assert.ok(registered.includes('Public idea page'), 'registered idea page is marked public');
+  assert.ok(registered.includes('Share link'), 'registered idea page is shareable');
+  assert.deepEqual(cdp.exceptions, [], 'registered idea page has no exceptions');
+
+  await open('/ideas/id9999999999999-test');
+  await cdp.waitForExpression(
+    "document.querySelector('main').textContent.includes('Idea page not found')",
+    'generic idea page fallback'
+  );
+  const generic = await cdp.evaluate("document.querySelector('main').textContent");
+  assert.ok(generic.includes('/ideas/id9999999999999-test'), 'generic page shows the requested permalink');
+  assert.deepEqual(cdp.exceptions, [], 'generic idea page has no exceptions');
+});
+
+test('public idea pages reveal an idea to anyone with the exact link', async () => {
+  const dataFile = path.join(server.dataDir, 'ideas.json');
+  fs.writeFileSync(dataFile, JSON.stringify({
+    '198.51.100.77': [
+      {
+        id: '1796000000001-share',
+        text: 'Public idea text from another IP',
+        chars: 33,
+        createdAt: new Date().toISOString(),
+        status: 'demo'
+      }
+    ]
+  }, null, 2), 'utf8');
+
+  try {
+    await open('/ideas/id1796000000001-share');
+    await cdp.waitForExpression(
+      "document.querySelector('main').textContent.includes('Public idea text from another IP')",
+      'public idea lookup across IPs'
+    );
+    const text = await cdp.evaluate("document.querySelector('main').textContent");
+    assert.ok(text.includes('Public idea page'), 'public page is marked shareable');
+    assert.ok(text.includes('Share link'), 'public page offers a share control');
+    assert.deepEqual(cdp.exceptions, [], 'public idea page has no exceptions');
+  } finally {
+    fs.writeFileSync(dataFile, '{}', 'utf8');
+  }
+});
+
+test('idea submitters see demo links only for ideas that have pages', async () => {
+  const dataFile = path.join(server.dataDir, 'ideas.json');
+  const now = new Date().toISOString();
+  fs.writeFileSync(dataFile, JSON.stringify({
+    '127.0.0.1': [
+      { id: '1795998040912-ihvkdr', text: 'Toolbar demo', chars: 12, createdAt: now, status: 'demo' },
+      { id: '1796051910626-4826bf6c', text: 'Unified tabs', chars: 12, createdAt: now, status: 'submitted' },
+      { id: '1796000000000-nope', text: 'No demo yet', chars: 12, createdAt: now, status: 'submitted' }
+    ]
+  }, null, 2), 'utf8');
+
+  try {
+    await open('/demo/ideas');
+    const links = await cdp.evaluate(`Array.from(document.querySelectorAll('main a[href^="/ideas/id"]')).map(a => ({
+      href: a.getAttribute('href'), text: (a.textContent || '').trim()
+    }))`);
+    assert.deepEqual(links.map(item => item.href).sort(), [
+      '/ideas/id1795998040912-ihvkdr',
+      '/ideas/id1796051910626-4826bf6c'
+    ].sort());
+    assert.ok(links.every(item => item.text.includes('Open demo')), 'links are labelled as demos');
+    assert.deepEqual(cdp.exceptions, [], 'submitter idea list has no exceptions');
+
+    await open('/ideas.html');
+    const rawLinks = await cdp.evaluate(`Array.from(document.querySelectorAll('a[href^="/ideas/id"]')).map(a => a.getAttribute('href'))`);
+    assert.ok(rawLinks.includes('/ideas/id1795998040912-ihvkdr'), 'raw idea list links to the demo page');
+    assert.deepEqual(cdp.exceptions, [], 'raw idea list has no exceptions');
+  } finally {
+    fs.writeFileSync(dataFile, '{}', 'utf8');
+  }
+});
+
 test('Studio custom element builder validates, saves and previews a linked element', async () => {
   await open('/demo/studio');
   await cdp.evaluate("localStorage.removeItem('sandui:studio:custom-elements')");
@@ -362,4 +449,15 @@ test('Studio custom element builder validates, saves and previews a linked eleme
   assert.ok(result.preview.includes('Activity'), 'custom element preview resolves props');
   assert.ok(result.code.includes('sand-studio-example'), 'custom element generates code');
   assert.deepEqual(cdp.exceptions, [], 'custom element flow has no page exceptions');
+});
+
+test('browser sweep clicks every control once and keeps arrow glyphs', async () => {
+  const framesPath = path.join('/tmp/opencode', 'sandui-browser-frames-test.txt');
+  const result = await runBrowserCheck({
+    cdp, server, framesPath,
+    maxInteractionsPerRoute: 300
+  });
+  assert.equal(result.routesRendered, result.routes, 'every route rendered');
+  assert.ok(result.interactions > 80, 'sweep exercised a meaningful number of controls');
+  assert.deepEqual(result.failures, [], 'no control lost an arrow glyph or threw');
 });

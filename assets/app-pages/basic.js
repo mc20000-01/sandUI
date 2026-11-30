@@ -10,6 +10,15 @@ const EXAMPLES = [
   { key: 'example-feedback', label: 'Feedback States', icon: 'bell-ring', desc: 'Toasts, alerts, empty states and skeletons.' }
 ];
 
+const ACCOUNT_ACTIVITY = [
+  { icon: 'zap', title: 'sandBeam synced 4 nodes', meta: 'originOS mesh', time: '12 min ago' },
+  { icon: 'palette', title: 'Palette switched to Mint', meta: 'Appearance settings', time: '1 hour ago' },
+  { icon: 'hard-drive', title: 'sandDrive quota reached 72 percent', meta: 'Storage pool', time: 'Yesterday' },
+  { icon: 'file-up', title: 'Uploaded palette.json', meta: 'sandFiles / projects', time: 'Yesterday' },
+  { icon: 'shield-check', title: 'Signed in from a new node', meta: 'originOS-04', time: '2 days ago' },
+  { icon: 'message-square', title: 'Replied to the design review', meta: 'Messaging', time: '3 days ago' }
+];
+
 const MORE_DEMOS = [
   { key: 'demo-navigation', label: 'Navigation', icon: 'panel-left', desc: 'Breadcrumbs, tabs, pills and steppers.' },
   { key: 'demo-dashboard', label: 'Dashboard', icon: 'layout-dashboard', desc: 'Stat tiles, gauges and activity.' },
@@ -139,7 +148,7 @@ export function AccountPage() {
       <section class="ui-section grid grid-cols-1 lg:grid-cols-[300px_1fr] gap-5">
         <div class="space-y-5">
           <${Card} class="space-y-4 text-center">
-            <img src="https://picsum.photos/200?random=601" alt="sandUser profile photo" loading="lazy" width="80" height="80" class="w-20 h-20 rounded-2xl object-cover border border-sand-border mx-auto" />
+            <div role="img" aria-label="sandUser initials avatar" class="w-20 h-20 rounded-2xl theme-bg-primary flex items-center justify-center mx-auto text-2xl font-extrabold tracking-tight">SU</div>
             <div>
               <div class="text-base font-bold text-white">sandUser</div>
               <div class="text-xs text-sand-secondary">Origin node operator</div>
@@ -162,7 +171,7 @@ export function AccountPage() {
           ${tab === 'feed' ? html`
             <${Card} class="space-y-3">
               ${posts.map(post => html`
-                <div key=${post.title} class="flex items-center gap-3 p-3 rounded-xl bg-black border border-sand-border">
+                <div key=${post.title} class="flex items-center gap-3 p-3 rounded-xl bg-sand-elevated border border-sand-border">
                   <div class="sand-icon-box petal w-8 h-8 rounded-lg flex items-center justify-center"><${Icon} name=${post.icon} class="w-4 h-4" /></div>
                   <div class="min-w-0 flex-1"><div class="text-xs font-semibold text-white">${post.title}</div><div class="text-[11px] text-sand-muted">${post.time}</div></div>
                   <${Icon} name="chevron-right" class="w-4 h-4 text-sand-muted" />
@@ -181,10 +190,26 @@ export function AccountPage() {
             <//>
           `}
           <${Card} class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div class="text-xs text-sand-secondary">Need the raw original demo? <${Link} to="/files/demo.html" class="text-sand-secondary hover:text-white">Open demo.html as a file &rarr;</${Link}></div>
-            <${Link} to="/demo/dashboard" class="text-xs theme-text-primary hover:underline">Dashboard demo &rarr;</${Link}>
+            <div class="text-[13px] text-sand-secondary">Recent module activity is linked below. Open a demo to see the same patterns in a full layout.</div>
+            <${Link} to="/demo/dashboard" class="text-[13px] theme-text-primary hover:underline">Dashboard demo &rarr;</${Link}>
           <//>
         </div>
+      </section>
+
+      <section class="ui-section space-y-5">
+        <${SectionTitle} title="Recent activity" hint="The last things this account touched across the workspace." icon="history" />
+        <${Card} class="space-y-1">
+          ${ACCOUNT_ACTIVITY.map((item, index) => html`
+            <div key=${item.title} class=${'flex items-center gap-3 py-3 ' + (index > 0 ? 'border-t border-sand-border' : '')}>
+              <div class="sand-icon-box ${['petal', 'mint', 'sky', 'butter'][index % 4]} w-9 h-9 rounded-xl flex items-center justify-center"><${Icon} name=${item.icon} class="w-4 h-4" /></div>
+              <div class="min-w-0 flex-1">
+                <div class="text-[13px] font-semibold text-white">${item.title}</div>
+                <div class="text-[12px] text-sand-secondary">${item.meta}</div>
+              </div>
+              <span class="text-[12px] text-sand-muted whitespace-nowrap">${item.time}</span>
+            </div>
+          `)}
+        <//>
       </section>
     </div>
   `;
@@ -193,8 +218,8 @@ export function AccountPage() {
 function SettingRow({ label }) {
   const [on, setOn] = useState(false);
   return html`
-    <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-black border border-sand-border">
-      <span class="text-xs text-sand-secondary">${label}</span>
+    <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-sand-elevated border border-sand-border">
+      <span class="text-[13px] text-sand-secondary">${label}</span>
       <${Switch} checked=${on} label=${label} onChange=${setOn} />
     </div>
   `;
@@ -207,14 +232,14 @@ export function PrimitivesPage() {
       <${PageHead} eyebrow="Design tokens" title="Primitives" description="Colors, radii, type scale and spacing rules shared by every component." icon="sliders-horizontal" />
       <section class="ui-section space-y-6">
         <${SectionTitle} title="Palette tokens" hint="Click a swatch to copy its hex value." icon="palette" />
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
           ${keys.map(key => {
             const palette = window.themePalettes[key];
             return html`
               <${Card} key=${key} class="space-y-3">
                 <div class="h-16 rounded-xl" style=${'background:linear-gradient(135deg,' + palette.primary + ',' + palette.secondary + ')' }></div>
-                <div class="text-xs font-semibold text-white capitalize">${key}</div>
-                <button onClick=${() => { if (window.copyHex) window.copyHex(palette.primary); }} class="font-mono text-[10px] text-sand-secondary hover:text-white cursor-pointer">${palette.primary}</button>
+                <div class="text-[13px] font-semibold text-white capitalize">${key}</div>
+                <button onClick=${() => { if (window.copyHex) window.copyHex(palette.primary); }} class="font-mono text-[12px] text-sand-secondary hover:text-white cursor-pointer">${palette.primary}</button>
               <//>
             `;
           })}
@@ -224,13 +249,13 @@ export function PrimitivesPage() {
       <section class="ui-section grid grid-cols-1 lg:grid-cols-2 gap-5">
         <${Card} class="space-y-4">
           <${SectionTitle} title="Radii and icon boxes" hint="Nested corners stay concentric." icon="scan" />
-          <div class="grid grid-cols-3 gap-3 text-center text-[11px] text-sand-secondary">
-            <div><div class="h-14 rounded-lg bg-black border border-sand-border mb-2"></div>rounded-lg</div>
-            <div><div class="h-14 rounded-xl bg-black border border-sand-border mb-2"></div>rounded-xl</div>
-            <div><div class="h-14 rounded-2xl bg-black border border-sand-border mb-2"></div>rounded-2xl</div>
+          <div class="grid grid-cols-3 gap-3 text-center text-[13px] text-sand-secondary">
+            <div><div class="h-14 rounded-lg bg-sand-elevated border border-sand-border mb-2"></div>rounded-lg</div>
+            <div><div class="h-14 rounded-xl bg-sand-elevated border border-sand-border mb-2"></div>rounded-xl</div>
+            <div><div class="h-14 rounded-2xl bg-sand-elevated border border-sand-border mb-2"></div>rounded-2xl</div>
           </div>
           <div class="flex flex-wrap gap-2">
-            ${['petal', 'mint', 'sky', 'butter', 'lavender'].map(accent => html`<div key=${accent} class=${'sand-icon-box ' + accent + ' w-10 h-10 rounded-xl flex items-center justify-center'}><${Icon} name="sparkles" class="w-4 h-4" /></div>`)}
+            ${[['petal', 'palette'], ['mint', 'component'], ['sky', 'box'], ['butter', 'sparkles']].map(([accent, icon]) => html`<div key=${accent} class=${'sand-icon-box ' + accent + ' w-10 h-10 rounded-xl flex items-center justify-center'} title=${accent}><${Icon} name=${icon} class="w-4 h-4" /></div>`)}
           </div>
         <//>
         <${Card} class="space-y-4">
@@ -239,14 +264,14 @@ export function PrimitivesPage() {
             <div class="text-3xl font-extrabold text-white tracking-tight">Display text</div>
             <div class="text-xl font-bold text-white">Heading text</div>
             <div class="text-sm font-semibold text-sand-secondary">Body label</div>
-            <div class="font-mono text-[11px] text-sand-muted">font-mono: 11.4ms / #efbcd5</div>
+            <div class="font-mono text-[13px] text-sand-muted">font-mono: 11.4ms / #efbcd5</div>
           </div>
         <//>
       </section>
 
       <section class="ui-section">
         <${Card} class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div><div class="text-sm font-bold text-white">Ready to see these tokens in use?</div><p class="text-xs text-sand-secondary">The full components demo uses every primitive above.</p></div>
+          <div><div class="text-sm font-bold text-white">Ready to see these tokens in use?</div><p class="text-[13px] text-sand-secondary">The full components demo uses every primitive above.</p></div>
           <${Link} to="/demo/components" class="text-xs theme-text-primary hover:underline">Full components demo &rarr;</${Link}>
         <//>
       </section>
@@ -259,20 +284,20 @@ export function ExamplesPage() {
     <div class="spa-page space-y-10">
       <${PageHead} eyebrow="Examples" title="Example Gallery" description="Focused pages for one family of patterns each. Every example links to the next one." icon="shapes" />
       <section class="ui-section space-y-5">
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4">
           ${EXAMPLES.map((item, index) => html`
-            <${Link} key=${item.key} to=${'/demo/' + item.key} class="sand-card sand-card-interactive p-5 space-y-3">
+            <${Link} key=${item.key} to=${'/demo/' + item.key} class=${'sand-card sand-card-interactive p-5 space-y-3 lg:col-span-2' + (index === 3 ? ' lg:col-start-2' : '')}>
               <div class="flex items-center justify-between">
-                <div class="sand-icon-box ${['petal', 'mint', 'sky', 'butter', 'lavender'][index % 5]} w-10 h-10 rounded-xl flex items-center justify-center"><${Icon} name=${item.icon} class="w-5 h-5" /></div>
-                <span class="text-[10px] font-mono text-sand-muted">0${index + 1}</span>
+                <div class="sand-icon-box ${['petal', 'mint', 'sky', 'butter'][index % 4]} w-10 h-10 rounded-xl flex items-center justify-center"><${Icon} name=${item.icon} class="w-5 h-5" /></div>
+                <span class="text-[12px] font-mono text-sand-muted">0${index + 1}</span>
               </div>
               <div class="text-sm font-bold text-white">${item.label}</div>
-              <p class="text-xs text-sand-secondary leading-relaxed">${item.desc}</p>
+              <p class="text-[13px] text-sand-secondary leading-relaxed">${item.desc}</p>
             <//>
           `)}
         </div>
         <${Card} class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div><div class="text-sm font-bold text-white">Looking for the big picture?</div><p class="text-xs text-sand-secondary">The full components demo combines all of these into one page.</p></div>
+          <div><div class="text-sm font-bold text-white">Looking for the big picture?</div><p class="text-[13px] text-sand-secondary">The full components demo combines all of these into one page.</p></div>
           <${Link} to="/demo/components" class="text-xs theme-text-primary hover:underline">All components &rarr;</${Link}>
         <//>
       </section>
@@ -290,10 +315,10 @@ export function MoreDemosPage() {
             <${Link} key=${item.key} to=${'/demo/' + item.key} class="sand-card sand-card-interactive p-5 space-y-3">
               <div class="flex items-center justify-between">
                 <div class="sand-icon-box ${['mint', 'sky', 'butter', 'lavender'][index % 4]} w-10 h-10 rounded-xl flex items-center justify-center"><${Icon} name=${item.icon} class="w-5 h-5" /></div>
-                <span class="text-[10px] font-mono text-sand-muted">0${index + 1}</span>
+                <span class="text-[12px] font-mono text-sand-muted">0${index + 1}</span>
               </div>
               <div class="text-sm font-bold text-white">${item.label}</div>
-              <p class="text-xs text-sand-secondary leading-relaxed">${item.desc}</p>
+              <p class="text-[13px] text-sand-secondary leading-relaxed">${item.desc}</p>
             <//>
           `)}
         </div>

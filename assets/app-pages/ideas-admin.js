@@ -2,6 +2,7 @@
 import { useState, useEffect } from 'https://esm.sh/preact@10.26.4/hooks';
 import { html, Icon, Card, Button, StatusBadge, Link, PageHead, EmptyState, useIcons } from './shared.js';
 import { CUSTOM_PREFIX, loadCustomElements } from '../studio-guidelines.js';
+import { hasIdeaPage } from './idea-pages.js';
 
 async function api(method, url, body) {
   const options = { method, credentials: 'same-origin', headers: { Accept: 'application/json' } };
@@ -133,7 +134,10 @@ export function IdeasPage() {
                 <p class="text-[13px] text-sand-secondary leading-relaxed whitespace-pre-wrap break-words">${idea.text}</p>
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <span class="text-[10.5px] font-mono text-sand-muted">${idea.chars} chars / ${new Date(idea.createdAt).toLocaleString()}</span>
-                  <button onClick=${() => remove(idea)} class="text-[11px] text-sand-secondary hover:text-white cursor-pointer">Remove</button>
+                  <div class="flex flex-wrap items-center gap-3">
+                    ${hasIdeaPage(idea.id) ? html`<${Link} to=${'/ideas/id' + idea.id} class="text-[11px] theme-text-primary hover:underline">Open demo &rarr;</${Link}>` : null}
+                    <button onClick=${() => remove(idea)} class="text-[11px] text-sand-secondary hover:text-white cursor-pointer">Remove</button>
+                  </div>
                 </div>
               </div>
             `)}
@@ -321,6 +325,7 @@ export function AdminPage() {
                   <span class="text-xs font-semibold text-white">Idea ${index + 1}</span>
                   <div class="flex flex-wrap items-center gap-2">
                     <${StatusBadge} status=${idea.status} />
+                    ${hasIdeaPage(idea.id) ? html`<${Link} to=${'/ideas/id' + idea.id} class="text-[11px] theme-text-primary hover:underline">Open demo &rarr;</${Link}>` : null}
                     <select value=${idea.status} onChange=${event => changeStatus(idea, event.currentTarget.value)} class="bg-sand-surface border border-sand-border rounded-lg px-2.5 py-1.5 text-[11px] text-white focus:outline-none focus:border-sand-borderHover cursor-pointer">
                       <option value="submitted">Submitted</option><option value="demo">Demo made</option><option value="implemented">Implemented</option>
                     </select>

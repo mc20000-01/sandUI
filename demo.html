@@ -1146,6 +1146,7 @@
     // 3. Render Devices Grid (Adapts to active theme palette)
     function renderDevices() {
       const grid = document.getElementById('devicesGrid');
+      if (!grid) return;
       grid.innerHTML = '';
 
       let onlineCount = 0;
@@ -1218,6 +1219,7 @@
     // 4. Render App Shelf / List
     function renderAppShelf() {
       const container = document.getElementById('appShelfContainer');
+      if (!container) return;
       container.innerHTML = '';
 
       const filtered = currentAppCategory === 'all'

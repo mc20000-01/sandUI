@@ -190,6 +190,31 @@ describe('server with isolated data', () => {
     assert.deepEqual(fs.readdirSync(server.dataDir).filter(name => name.endsWith('.tmp')), [], 'no temp files remain');
   });
 
+  test('idea pages are public by exact id without exposing the IP list', async () => {
+    const mine = await request(server.base, '/api/ideas');
+    const idea = mine.json.ideas[0];
+    assert.ok(idea && idea.id);
+
+    const shared = await request(server.base, '/api/ideas/' + encodeURIComponent(idea.id));
+    assert.equal(shared.status, 200);
+    assert.equal(shared.json.ok, true);
+    assert.equal(shared.json.idea.id, idea.id);
+    assert.equal(shared.json.idea.text, idea.text);
+    assert.equal(shared.json.idea.ip, undefined, 'public lookup does not expose the submitter IP');
+    assert.equal(shared.json.ideas, undefined, 'public lookup does not return the IP idea list');
+
+    const numeric = await request(server.base, '/api/ideas/' + idea.id.split('-')[0]);
+    assert.equal(numeric.status, 200, 'the numeric id prefix also resolves');
+
+    const missing = await request(server.base, '/api/ideas/0000000000000-nope');
+    assert.equal(missing.status, 404);
+    const wrongMethod = await request(server.base, '/api/ideas/' + encodeURIComponent(idea.id), {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}'
+    });
+    assert.equal(wrongMethod.status, 405);
+    assert.equal(wrongMethod.headers.get('allow'), 'GET');
+  });
+
   test('admin login is env-only, session-bound and rate limited', async () => {
     const status = await request(server.base, '/api/admin/status');
     assert.equal(status.status, 200);

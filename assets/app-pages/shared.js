@@ -35,6 +35,35 @@ export function refreshIcons() {
   }
 }
 
+/* Lucide replaces <i data-lucide> nodes with SVG. When Preact re-renders a
+   keyed list it can put a fresh <i> back in the DOM without re-running an
+   effect, which makes arrows and other icons vanish. Watch for those nodes
+   and refresh them after the current render settles. */
+export function watchIcons(root = document.body) {
+  if (typeof MutationObserver === 'undefined' || !root) return () => {};
+  let queued = false;
+  const schedule = () => {
+    if (queued) return;
+    queued = true;
+    window.requestAnimationFrame(() => {
+      queued = false;
+      if (root.querySelector('i[data-lucide]')) refreshIcons();
+    });
+  };
+  const observer = new MutationObserver(mutations => {
+    for (const mutation of mutations) {
+      for (const node of mutation.addedNodes) {
+        if (node.nodeType !== 1) continue;
+        if (node.matches && node.matches('i[data-lucide]')) { schedule(); break; }
+        if (node.querySelector && node.querySelector('i[data-lucide]')) { schedule(); break; }
+      }
+    }
+  });
+  observer.observe(root, { childList: true, subtree: true });
+  schedule();
+  return () => observer.disconnect();
+}
+
 let idCounter = 0;
 export function useId(prefix = 'sand') {
   const ref = useRef(null);
@@ -84,7 +113,7 @@ export function PageHead({ eyebrow, title, description, icon, breadcrumb }) {
   const crumbs = Array.isArray(breadcrumb) && breadcrumb.length ? breadcrumb : [{ label: 'Overview', to: '/' }, { label: title }];
   return html`
     <div class="space-y-3">
-      <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-[11px] text-sand-muted">
+      <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-[13px] text-sand-secondary">
         ${crumbs.map((item, index) => html`
           <span key=${index} class="flex items-center gap-2">
             ${index > 0 ? html`<span aria-hidden="true">/</span>` : null}
@@ -95,7 +124,7 @@ export function PageHead({ eyebrow, title, description, icon, breadcrumb }) {
       <div class="flex items-start gap-3">
         ${icon ? html`<div class="sand-icon-box theme-icon-active w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"><${Icon} name=${icon} class="w-5 h-5" /></div>` : null}
         <div class="space-y-1.5 min-w-0">
-          ${eyebrow ? html`<div class="text-[10.5px] uppercase tracking-[0.16em] font-mono theme-text-primary">${eyebrow}</div>` : null}
+          ${eyebrow ? html`<div class="text-[11.5px] uppercase tracking-[0.16em] font-mono theme-text-primary">${eyebrow}</div>` : null}
           <h1 class="text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-white">${title}</h1>
           ${description ? html`<p class="text-sand-secondary text-[15px] max-w-3xl leading-relaxed">${description}</p>` : null}
         </div>
@@ -112,7 +141,7 @@ export function SectionTitle({ title, hint, icon, action }) {
           ${icon ? html`<${Icon} name=${icon} class="w-4 h-4 theme-text-primary" />` : null}
           ${title}
         </h2>
-        ${hint ? html`<p class="text-xs text-sand-secondary mt-1">${hint}</p>` : null}
+        ${hint ? html`<p class="text-[13px] text-sand-secondary mt-1">${hint}</p>` : null}
       </div>
       ${action || null}
     </div>
@@ -124,10 +153,10 @@ export function StatTile({ label, value, icon, accent = 'petal', hint, trend }) 
     <${Card} class="sand-stat-tile">
       <div class="flex items-start justify-between gap-4">
         <div class="space-y-2 min-w-0">
-          <div class="text-[11px] text-sand-muted">${label}</div>
+          <div class="text-[13px] text-sand-secondary">${label}</div>
           <div class="text-2xl font-bold font-mono text-white break-words">${value}</div>
-          ${hint ? html`<div class="text-[11px] text-sand-secondary">${hint}</div>` : null}
-          ${trend ? html`<div class="text-[10.5px] font-mono theme-text-primary">${trend}</div>` : null}
+          ${hint ? html`<div class="text-[12px] text-sand-secondary">${hint}</div>` : null}
+          ${trend ? html`<div class="text-[12px] font-mono theme-text-primary">${trend}</div>` : null}
         </div>
         ${icon ? html`<div class=${'sand-icon-box ' + accent}><${Icon} name=${icon} class="w-4 h-4" /></div>` : null}
       </div>
@@ -150,7 +179,7 @@ export function StatusBadge({ status, tone }) {
     info: 'bg-[#bcd5ef]/15 text-[#bcd5ef]'
   };
   const item = map[status] || { label: status || 'Status', cls: tones.neutral };
-  return html`<span class=${'inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold ' + (tone ? tones[tone] || tones.neutral : item.cls)}>${item.label}</span>`;
+  return html`<span class=${'inline-flex items-center px-2.5 py-1 rounded-full text-[12px] font-semibold ' + (tone ? tones[tone] || tones.neutral : item.cls)}>${item.label}</span>`;
 }
 
 export function Button({
@@ -247,7 +276,7 @@ export function Progress({ value, label, color = 'theme-bg-primary', variant = '
   return html`
     <div class="space-y-1.5 sand-progress sand-progress--${variant} sand-progress--${size}">
       ${label || showValue ? html`
-        <div class="flex justify-between text-xs">
+        <div class="flex justify-between text-[13px]">
           <span class="text-sand-secondary">${label}</span>
           ${showValue ? html`<span class="font-mono text-white">${safe}%</span>` : null}
         </div>

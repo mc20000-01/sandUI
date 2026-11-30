@@ -170,18 +170,26 @@ function setThemePalette(key, options) {
   activePaletteKey = key;
   const silent = !!(options && options.silent);
 
-  const root = document.documentElement;
-  root.style.setProperty('--theme-primary', palette.primary);
-  root.style.setProperty('--theme-secondary', palette.secondary);
-  root.style.setProperty('--theme-deep', palette.deep);
-  root.style.setProperty('--theme-vivid', palette.vivid);
-  root.style.setProperty('--theme-primary-rgb', palette.primaryRgb);
-  root.style.setProperty('--theme-secondary-rgb', palette.secondaryRgb);
-  root.setAttribute('data-theme', key);
+  const apply = () => {
+    const root = document.documentElement;
+    root.style.setProperty('--theme-primary', palette.primary);
+    root.style.setProperty('--theme-secondary', palette.secondary);
+    root.style.setProperty('--theme-deep', palette.deep);
+    root.style.setProperty('--theme-vivid', palette.vivid);
+    root.style.setProperty('--theme-primary-rgb', palette.primaryRgb);
+    root.style.setProperty('--theme-secondary-rgb', palette.secondaryRgb);
+    root.setAttribute('data-theme', key);
+    syncThemeIndicators(key, palette);
+    window.dispatchEvent(new CustomEvent('sand:themechange', { detail: { key: key, palette: palette } }));
+  };
 
   if (!silent) storageSet(THEME_STORAGE_KEY, key);
-  syncThemeIndicators(key, palette);
-  window.dispatchEvent(new CustomEvent('sand:themechange', { detail: { key: key, palette: palette } }));
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!silent && !reduced && typeof document.startViewTransition === 'function') {
+    document.startViewTransition(apply);
+  } else {
+    apply();
+  }
   if (!silent) showToast('Switched theme to ' + palette.name, palette.toastKey || key);
 }
 

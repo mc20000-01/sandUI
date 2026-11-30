@@ -5,6 +5,7 @@
    GET /                          -> the split demo home (index.html)
    GET /demo                      -> same home
    GET /demo/{demoname}           -> {demoname}.html (e.g. /demo/devices)
+   GET /ideas/id{idea-id}         -> standalone idea page in the SPA
    GET /files/{filename}          -> raw example/static file from this folder
    GET /files/                    -> JSON index of available files
    GET /assets/{filename}         -> shared CSS/JS assets
@@ -289,6 +290,33 @@ function normalizeIdea(idea) {
   return Object.assign({}, source, {
     status: IDEA_STATUSES.indexOf(source.status) >= 0 ? source.status : 'submitted'
   });
+}
+
+function publicIdea(idea) {
+  const source = normalizeIdea(idea);
+  return {
+    id: source.id,
+    text: source.text,
+    chars: source.chars,
+    createdAt: source.createdAt,
+    status: source.status
+  };
+}
+
+function ideaRefMatches(idea, ref) {
+  const needle = String(ref || '').trim().toLowerCase().replace(/^id/, '');
+  if (!needle) return false;
+  const id = String(idea && idea.id || '').toLowerCase();
+  return id === needle || id.split('-')[0] === needle || id.startsWith(needle + '-');
+}
+
+function findIdeaByRef(store, ref) {
+  for (const key of Object.keys(store)) {
+    const list = Array.isArray(store[key]) ? store[key] : [];
+    const found = list.find(item => ideaRefMatches(item, ref));
+    if (found) return publicIdea(found);
+  }
+  return null;
 }
 
 function loadBans() {
@@ -658,7 +686,23 @@ function readJsonBody(req, callback, maxBytes) {
   req.on('error', () => finish({ error: 'Request failed' }));
 }
 
-function handleIdeas(req, res, query) {
+function handleIdeas(req, res, query, pathname = '') {
+  if (pathname.startsWith('/api/ideas/')) {
+    if (req.method !== 'GET') { methodNotAllowed(res, ['GET']); return; }
+    let ref = '';
+    try {
+      ref = decodeURIComponent(pathname.slice('/api/ideas/'.length)).replace(/\/+$/, '');
+    } catch (err) {
+      sendJson(res, 400, { ok: false, error: 'Invalid idea id' });
+      return;
+    }
+    if (!ref) { sendJson(res, 400, { ok: false, error: 'Missing idea id' }); return; }
+    const idea = findIdeaByRef(loadIdeaStore(), ref);
+    if (!idea) { sendJson(res, 404, { ok: false, error: 'Idea not found' }); return; }
+    sendJson(res, 200, { ok: true, idea: idea });
+    return;
+  }
+
   if (req.method === 'GET') {
     sendJson(res, 200, Object.assign({ ok: true }, ideaPayload(req, loadIdeaStore())));
     return;
@@ -856,7 +900,7 @@ function createAppServer() {
     }
 
     if (pathname === '/api/ideas' || pathname.startsWith('/api/ideas/')) {
-      handleIdeas(req, res, query);
+      handleIdeas(req, res, query, pathname);
       return;
     }
 
@@ -879,6 +923,12 @@ function createAppServer() {
     if (pathname.startsWith('/demo/')) {
       if (req.method !== 'GET' && req.method !== 'HEAD') { methodNotAllowed(res, ['GET', 'HEAD']); return; }
       handleDemo(req, res, pathname.slice('/demo/'.length), query);
+      return;
+    }
+
+    if (pathname === '/ideas' || pathname.startsWith('/ideas/')) {
+      if (req.method !== 'GET' && req.method !== 'HEAD') { methodNotAllowed(res, ['GET', 'HEAD']); return; }
+      handleSpa(req, res);
       return;
     }
 
@@ -916,7 +966,7 @@ function startServer(port, host) {
     const address = server.address();
     const actualPort = address && typeof address === 'object' ? address.port : port;
     log('sandUI server listening on http://localhost:' + actualPort);
-    log('Routes: / | /demo/{name} | /files/{filename} | /api/ideas | /api/admin | /health');
+    log('Routes: / | /demo/{name} | /ideas/id{idea-id} | /files/{filename} | /api/ideas | /api/admin | /health');
   });
   return server;
 }

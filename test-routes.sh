@@ -94,6 +94,12 @@ check_any() {
 
 check "/"
 check "/demo"
+check "/ideas"
+check "/ideas/id1795998040912-ihvkdr"
+check "/ideas/id1795994180991-7r54os"
+check "/ideas/id1795996134547-9kqgaj"
+check "/ideas/id1796051910626-4826bf6c"
+check "/ideas/id1796052005550-c50cb44c"
 check "/health"
 check "/files/"
 check "/assets/core.js"

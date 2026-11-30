@@ -198,12 +198,12 @@ export function ComponentsPage() {
               <${DemoCard} title="Avatar stack" tag="people">
                 <div class="flex -space-x-2">
                   ${[
-                    { src: 'https://picsum.photos/200?random=501', alt: 'Team member 1 avatar' },
-                    { src: 'https://picsum.photos/200?random=502', alt: 'Team member 2 avatar' },
-                    { src: 'https://picsum.photos/200?random=503', alt: 'Team member 3 avatar' },
-                    { src: 'https://picsum.photos/200?random=504', alt: 'Team member 4 avatar' },
-                    { src: 'https://picsum.photos/200?random=505', alt: 'Team member 5 avatar' }
-                  ].map(avatar => html`<img key=${avatar.src} src=${avatar.src} alt=${avatar.alt} loading="lazy" width="36" height="36" class="w-9 h-9 rounded-full border-2 border-black object-cover" />`)}
+                    { initials: 'AR', tone: 'petal' },
+                    { initials: 'MK', tone: 'mint' },
+                    { initials: 'JD', tone: 'sky' },
+                    { initials: 'TL', tone: 'butter' },
+                    { initials: 'SP', tone: 'lavender' }
+                  ].map(avatar => html`<div key=${avatar.initials} role="img" aria-label=${avatar.initials + ' avatar'} class=${'sand-avatar sand-avatar-md border-2 border-black ' + avatar.tone}>${avatar.initials}</div>`)}
                 </div>
               <//>
             ` : null}

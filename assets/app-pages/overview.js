@@ -3,7 +3,7 @@ import { useState } from 'https://esm.sh/preact@10.26.4/hooks';
 import { html, Icon, Card, StatTile, Link, PageHead, SectionTitle, useIcons, routeLink } from './shared.js';
 
 function AppIcon({ app, index, href }) {
-  const style = 'background:linear-gradient(145deg,' + app.innerBg + ' 0%,' + app.outerBg + ' 130%);animation-delay:' + (index * 0.35).toFixed(2) + 's;box-shadow:inset 0 1px 0 rgba(255,255,255,0.35),0 12px 26px -14px rgba(0,0,0,0.9);';
+  const style = 'background:linear-gradient(145deg,' + app.innerBg + ' 0%,' + app.outerBg + ' 130%);box-shadow:inset 0 1px 0 rgba(255,255,255,0.35),0 12px 26px -14px rgba(0,0,0,0.9);';
   return html`
     <a href=${href} onClick=${routeLink} class="sand-app-tile flex flex-col items-center gap-2.5">
       <div class="sand-app-icon w-20 h-20 flex items-center justify-center text-black" style=${style}>
@@ -12,9 +12,9 @@ function AppIcon({ app, index, href }) {
           <${Icon} name=${app.icon} class="w-7 h-7 stroke-[1.75]" />
         </span>
       </div>
-      <span class="sand-app-label text-center">
+      <span class="sand-app-label text-center min-h-[36px]">
         <span class="block text-[13px] font-semibold text-white">${app.name}</span>
-        <span class="block text-[11px] text-sand-secondary">${app.desc.split(' ')[0]}</span>
+        <span class="block text-[12px] text-sand-secondary">${app.desc.split(' ')[0]}</span>
       </span>
     </a>
   `;
@@ -53,8 +53,8 @@ export function OverviewPage() {
                 <${Link} to="/demo/toolkit" class="px-4 py-2.5 rounded-xl theme-bg-primary text-xs font-semibold hover:brightness-105 transition">Open the toolkit</${Link}>
                 <${Link} to="/demo/components" class="px-4 py-2.5 rounded-xl bg-sand-surface border border-sand-border text-xs font-semibold text-sand-secondary hover:text-white transition">Full components</${Link}>
               </div>
-              <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] text-sand-muted">
-                <span>28 linked pages</span><span>5 palettes</span><span>No build step</span><span>Ideas tracked by status</span>
+              <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] text-sand-secondary">
+                <span>28 linked pages</span><span>${palettes.length} palettes</span><span>No build step</span><span>Ideas tracked by status</span>
               </div>
             </div>
 
@@ -75,7 +75,7 @@ export function OverviewPage() {
 
       <section class="ui-section space-y-6">
         <${SectionTitle} title="Featured modules" hint="App icons, not list cards. Hover to wake them up." icon="folder-kanban" />
-        <div class="grid grid-cols-2 sm:grid-cols-5 gap-x-4 gap-y-8 py-2">
+        <div class="grid grid-cols-2 sm:grid-cols-5 items-start gap-x-4 gap-y-8 py-2">
           ${apps.map((app, index) => html`<${AppIcon} key=${app.id} app=${app} index=${index} href="/demo/apps" />`)}
         </div>
       </section>
@@ -96,8 +96,8 @@ export function OverviewPage() {
                 return html`
                   <button key=${key} onClick=${() => choosePalette(key)} class="p-3 rounded-xl bg-black border border-sand-border hover:border-sand-borderHover text-left transition cursor-pointer">
                     <div class="w-full h-8 rounded-lg mb-2" style=${'background:' + palette.primary}></div>
-                    <div class="text-[11px] font-semibold text-white capitalize">${key}</div>
-                    <div class="font-mono text-[10px] text-sand-secondary">${palette.primary}</div>
+                    <div class="text-[13px] font-semibold text-white capitalize">${key}</div>
+                    <div class="font-mono text-[12px] text-sand-secondary">${palette.primary}</div>
                   </button>
                 `;
               })}
@@ -108,18 +108,18 @@ export function OverviewPage() {
         <${Card}>
           <div class="space-y-4">
             <${SectionTitle} title="Where to go next" hint="Everything links back to something else." icon="git-branch" />
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-              <${Link} to="/demo/toolkit" class="p-3 rounded-xl bg-black border border-sand-border hover:border-sand-borderHover text-sand-secondary hover:text-white transition">Build toolkit</${Link}>
-              <${Link} to="/demo/studio" class="p-3 rounded-xl bg-black border border-sand-border hover:border-sand-borderHover text-sand-secondary hover:text-white transition">Component studio</${Link}>
-              <${Link} to="/demo/web-elements" class="p-3 rounded-xl bg-black border border-sand-border hover:border-sand-borderHover text-sand-secondary hover:text-white transition">HTML elements</${Link}>
-              <${Link} to="/demo/elements" class="p-3 rounded-xl bg-black border border-sand-border hover:border-sand-borderHover text-sand-secondary hover:text-white transition">More UI elements</${Link}>
-              <${Link} to="/demo/everything" class="p-3 rounded-xl bg-black border border-sand-border hover:border-sand-borderHover text-sand-secondary hover:text-white transition">One of every element</${Link}>
-              <${Link} to="/demo/components" class="p-3 rounded-xl bg-black border border-sand-border hover:border-sand-borderHover text-sand-secondary hover:text-white transition">Full components demo</${Link}>
-              <${Link} to="/demo/examples" class="p-3 rounded-xl bg-black border border-sand-border hover:border-sand-borderHover text-sand-secondary hover:text-white transition">Focused examples</${Link}>
-              <${Link} to="/demo/more-demos" class="p-3 rounded-xl bg-black border border-sand-border hover:border-sand-borderHover text-sand-secondary hover:text-white transition">More demos</${Link}>
-              <${Link} to="/demo/ideas" class="p-3 rounded-xl bg-black border border-sand-border hover:border-sand-borderHover text-sand-secondary hover:text-white transition">User ideas and status</${Link}>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-[13px]">
+              <${Link} to="/demo/toolkit" class="p-3 rounded-xl bg-sand-elevated border border-sand-border hover:border-sand-borderHover text-sand-secondary hover:text-white transition">Build toolkit</${Link}>
+              <${Link} to="/demo/studio" class="p-3 rounded-xl bg-sand-elevated border border-sand-border hover:border-sand-borderHover text-sand-secondary hover:text-white transition">Component studio</${Link}>
+              <${Link} to="/demo/web-elements" class="p-3 rounded-xl bg-sand-elevated border border-sand-border hover:border-sand-borderHover text-sand-secondary hover:text-white transition">HTML elements</${Link}>
+              <${Link} to="/demo/elements" class="p-3 rounded-xl bg-sand-elevated border border-sand-border hover:border-sand-borderHover text-sand-secondary hover:text-white transition">More UI elements</${Link}>
+              <${Link} to="/demo/everything" class="p-3 rounded-xl bg-sand-elevated border border-sand-border hover:border-sand-borderHover text-sand-secondary hover:text-white transition">One of every element</${Link}>
+              <${Link} to="/demo/components" class="p-3 rounded-xl bg-sand-elevated border border-sand-border hover:border-sand-borderHover text-sand-secondary hover:text-white transition">Full components demo</${Link}>
+              <${Link} to="/demo/examples" class="p-3 rounded-xl bg-sand-elevated border border-sand-border hover:border-sand-borderHover text-sand-secondary hover:text-white transition">Focused examples</${Link}>
+              <${Link} to="/demo/more-demos" class="p-3 rounded-xl bg-sand-elevated border border-sand-border hover:border-sand-borderHover text-sand-secondary hover:text-white transition">More demos</${Link}>
+              <${Link} to="/demo/ideas" class="p-3 rounded-xl bg-sand-elevated border border-sand-border hover:border-sand-borderHover text-sand-secondary hover:text-white transition">User ideas and status</${Link}>
             </div>
-            <div class="p-3.5 rounded-xl bg-black border border-sand-border text-xs text-sand-secondary leading-relaxed">
+            <div class="p-3.5 rounded-xl bg-sand-elevated border border-sand-border text-[13px] text-sand-secondary leading-relaxed">
               Most ideas get a demo before they are implemented. Submit yours, then watch its status move from submitted to demo made to implemented.
             </div>
           </div>

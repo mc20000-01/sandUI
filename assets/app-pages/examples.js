@@ -43,13 +43,13 @@ export function ButtonsExample() {
         <${SectionTitle} title="Button variants" hint="Click any button to fire a toast." icon="mouse-pointer-click" />
         <div class="flex flex-wrap gap-2">
           <${Button} accent=${true} onClick=${() => toast('Primary saved', 'petal')}>Primary</${Button}>
-          <${Button} onClick=${() => toast('Secondary opened', 'lavender')}>Secondary</${Button}>
-          <${Button} class="border border-dashed" onClick=${() => toast('Ghost clicked', 'sky')}>Ghost</${Button}>
-          <button disabled class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-sand-surface border border-sand-border text-sand-muted cursor-not-allowed">Disabled</button>
+          <${Button} onClick=${() => toast('Secondary opened', 'sky')}>Secondary</${Button}>
+          <${Button} class="border border-dashed" onClick=${() => toast('Ghost clicked', 'butter')}>Ghost</${Button}>
+          <${Button} disabled=${true}>Disabled</${Button}>
         </div>
       <//>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 items-start gap-4">
         <${Card} class="space-y-4">
           <${SectionTitle} title="Icon actions" hint="Square buttons keep the same 12px radius as inputs." icon="grid-2x2" />
           <div class="flex flex-wrap gap-2">
@@ -63,16 +63,16 @@ export function ButtonsExample() {
           <div class="grid grid-cols-3 gap-1 p-1 rounded-xl bg-black border border-sand-border">
             ${['primary', 'secondary', 'ghost'].map(key => html`<${PillButton} key=${key} active=${selected === key} onClick=${() => { setSelected(key); toast('Selected ' + key, 'sky'); }}>${key}<//>`)}
           </div>
-          <div class="text-[11px] font-mono text-sand-secondary">mode: ${selected}</div>
+          <div class="text-[13px] font-mono text-sand-secondary">mode: ${selected}</div>
         <//>
       </div>
 
       <${Card} class="space-y-4">
         <${SectionTitle} title="Switches and pills" hint="Toggles work with Preact state, not inline handlers." icon="sliders-horizontal" />
         <div class="flex flex-wrap items-center justify-between gap-4">
-          <div class="flex items-center gap-3"><span class="text-xs text-sand-secondary">Auto apply</span><${Switch} checked=${on} label="Auto apply" onChange=${value => { setOn(value); toast('Auto apply ' + (value ? 'on' : 'off'), value ? 'mint' : 'magenta'); }} /></div>
+          <div class="flex items-center gap-3"><span class="text-[13px] text-sand-secondary">Auto apply</span><${Switch} checked=${on} label="Auto apply" onChange=${value => { setOn(value); toast('Auto apply ' + (value ? 'on' : 'off'), value ? 'mint' : 'magenta'); }} /></div>
           <div class="flex flex-wrap gap-2">
-            ${['All', 'Petal', 'Mint', 'Sky'].map((label, index) => html`<button key=${label} onClick=${() => toast(label + ' filter', 'petal')} class=${'px-3 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer ' + (index === 0 ? 'theme-bg-primary border-transparent text-white' : 'bg-sand-pill border border-sand-border text-sand-secondary hover:text-white')}>${label}</button>`)}
+            ${['All', 'Petal', 'Mint', 'Sky'].map(label => html`<${PillButton} key=${label} active=${label === 'All'} onClick=${() => toast(label + ' filter', 'petal')}>${label}<//>`)}
           </div>
         </div>
       <//>
@@ -80,7 +80,7 @@ export function ButtonsExample() {
       <${Card} class="space-y-3">
         <${SectionTitle} title="Loading and disabled" hint="States remain readable on true black." icon="loader" />
         <div class="flex flex-wrap gap-2">
-          <button class="px-4 py-2 rounded-xl theme-bg-primary text-xs font-semibold text-white flex items-center gap-2 cursor-pointer" onClick=${() => toast('Sync complete', 'mint')}><span class="w-3.5 h-3.5 rounded-full border-2 border-white/40 border-t-white animate-spin"></span>Syncing</button>
+          <${Button} loading=${true} accent=${true}>Syncing</${Button}>
           <${Button} disabled=${true}>Unavailable</${Button}>
         </div>
       <//>
@@ -89,31 +89,48 @@ export function ButtonsExample() {
 }
 
 export function CardsExample() {
-  const accents = ['petal', 'mint', 'sky', 'butter', 'lavender'];
+  const accents = ['petal', 'mint', 'sky', 'butter'];
+  const iconBoxes = [['petal', 'palette'], ['mint', 'component'], ['sky', 'box'], ['butter', 'sparkles']];
   return html`
     <${ExampleShell} index=${1} title="Cards & Containers" description="Surfaces, gradients, stat tiles and nested icon boxes with concentric radii." icon="layout-panel-top">
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        ${['Basic', 'Interactive', 'Gradient'].map((label, index) => html`
-          <${Card} key=${label} interactive=${index === 1} class="space-y-3">
-            <div class="flex items-center justify-between"><span class="text-sm font-bold text-white">${label} card</span><span class="text-[10px] font-mono text-sand-muted">0${index + 1}</span></div>
-            <p class="text-xs text-sand-secondary leading-relaxed">A rounded surface with a thin border. Hover behavior is opt-in.</p>
-          <//>`)}
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 items-stretch">
+        <${Card} class="space-y-3">
+          <div class="flex items-center justify-between"><span class="text-sm font-bold text-white">Basic card</span><span class="text-[12px] font-mono text-sand-muted">01</span></div>
+          <p class="text-[13px] text-sand-secondary leading-relaxed">A quiet surface with a thin border. It stays put on hover by design.</p>
+        <//>
+
+        <button
+          type="button"
+          onClick=${() => window.showToast && window.showToast('Interactive card pressed', 'mint')}
+          class="sand-card sand-card-interactive filterable-item p-5 w-full text-left space-y-3 cursor-pointer"
+        >
+          <div class="flex items-center justify-between"><span class="text-sm font-bold text-white">Interactive card</span><span class="text-[12px] font-mono text-sand-muted">02</span></div>
+          <p class="text-[13px] text-sand-secondary leading-relaxed">Hover lifts this card 2px, brightens the border and adds an accent glow. Click it for a toast.</p>
+          <span class="flex items-center gap-2 text-[12px] font-mono theme-text-primary"><${Icon} name="mouse-pointer-click" class="w-3.5 h-3.5" />hover + press</span>
+        </button>
+
+        <div class="sand-card theme-card-gradient filterable-item p-5 space-y-3 relative overflow-hidden">
+          <span class="absolute -right-10 -top-12 w-36 h-36 rounded-full border border-white/25" aria-hidden="true"></span>
+          <span class="absolute -right-2 -top-6 w-20 h-20 rounded-full border border-white/20" aria-hidden="true"></span>
+          <div class="flex items-center justify-between relative"><span class="text-sm font-bold text-white">Gradient card</span><span class="text-[12px] font-mono text-white/70">03</span></div>
+          <p class="text-[13px] leading-relaxed relative">A two-stop accent gradient over the surface. The overlay keeps body text readable in every palette.</p>
+        </div>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
         ${[['Latency', '11.4ms', 'activity'], ['Nodes', '6', 'server'], ['Storage', '72%', 'hard-drive']].map(([label, value, icon], index) => html`
           <${Card} key=${label} class="space-y-4">
-            <div class="flex items-start justify-between"><div><div class="text-[11px] text-sand-muted">${label}</div><div class="text-2xl font-bold font-mono text-white">${value}</div></div><div class=${'sand-icon-box ' + accents[index] + ' w-9 h-9 rounded-xl flex items-center justify-center'}><${Icon} name=${icon} class="w-4 h-4" /></div></div>
+            <div class="flex items-start justify-between"><div><div class="text-[13px] text-sand-muted">${label}</div><div class="text-2xl font-bold font-mono text-white">${value}</div></div><div class=${'sand-icon-box ' + accents[index % accents.length] + ' w-9 h-9 rounded-xl flex items-center justify-center'}><${Icon} name=${icon} class="w-4 h-4" /></div></div>
           <//>`)}
       </div>
 
       <${Card} class="space-y-4">
-        <${SectionTitle} title="Nested icon boxes" hint="Outer radius 12px, inner radius 8px." icon="scan" />
+        <${SectionTitle} title="Nested icon boxes" hint="Outer radius 12px, inner radius 8px. Each accent carries a different icon." icon="scan" />
         <div class="flex flex-wrap gap-3">
-          ${accents.map(accent => html`
+          ${iconBoxes.map(([accent, icon]) => html`
             <div key=${accent} class="sand-card p-3 space-y-2 text-center">
-              <div class=${'sand-icon-box ' + accent + ' w-12 h-12 rounded-xl flex items-center justify-center mx-auto'}><${Icon} name="sparkles" class="w-5 h-5" /></div>
-              <div class="text-[10px] font-mono text-sand-muted">${accent}</div>
+              <div class=${'sand-icon-box ' + accent + ' w-12 h-12 rounded-xl flex items-center justify-center mx-auto'}><${Icon} name=${icon} class="w-5 h-5" /></div>
+              <div class="text-[12px] font-mono text-sand-secondary">${accent}</div>
             </div>
           `)}
         </div>
@@ -121,7 +138,7 @@ export function CardsExample() {
 
       <${Card} class="sand-card theme-card-gradient p-6 space-y-2">
         <div class="text-sm font-bold text-white">Gradient container</div>
-        <p class="text-xs text-sand-secondary">Uses active palette variables, so switching palettes updates this card too.</p>
+        <p class="text-[13px] text-sand-secondary">Uses active palette variables, so switching palettes updates this card too.</p>
       <//>
     </${ExampleShell}>
   `;

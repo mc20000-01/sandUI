@@ -109,15 +109,25 @@ function renderIdeas(data) {
     body.appendChild(text);
     body.appendChild(meta);
 
+    const actions = document.createElement('div');
+    actions.className = 'flex flex-col items-end gap-2 flex-shrink-0';
+
+    const demo = document.createElement('a');
+    demo.href = '/ideas/id' + encodeURIComponent(idea.id);
+    demo.className = 'text-[11px] theme-text-primary hover:underline';
+    demo.textContent = 'Open idea page \u2192';
+    actions.appendChild(demo);
+
     const remove = document.createElement('button');
     remove.type = 'button';
     remove.className = 'px-2.5 py-1.5 rounded-lg bg-sand-surface border border-sand-border text-[11px] font-semibold text-sand-secondary hover:text-white hover:border-sand-borderHover transition cursor-pointer flex-shrink-0';
     remove.textContent = 'Remove';
     remove.setAttribute('aria-label', 'Remove idea ' + (index + 1));
     remove.onclick = () => deleteIdea(idea.id);
+    actions.appendChild(remove);
 
     row.appendChild(body);
-    row.appendChild(remove);
+    row.appendChild(actions);
     list.appendChild(row);
   });
 

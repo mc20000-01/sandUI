@@ -86,9 +86,9 @@ These rules apply to every file in this repository.
 
 54. Check submitted ideas regularly with `node scripts/review-ideas.js`. Use `--interval 300` to print a fresh snapshot every five minutes.
 55. Review ideas one at a time. Ask the user about a specific idea before spending time on it. Do not auto-implement or poll for approval; wait for the user's signal to review an idea.
-56. For an idea under review, build a small standalone demo first. The SPA renders any `/demo/idea-{slug}` route with the `IdeaDemoPage` scaffold until it is replaced.
-57. Show the demo to the user and wait for an explicit yes or no. Do not implement the idea across the rest of the site before approval.
-58. On yes, apply the idea everywhere it fits: shared components, styles, SPA pages and documentation. On no, leave the scaffolded demo out of navigation and record the decision in `rules.md` under "Reviewed ideas".
+56. For an idea under review, build a small standalone page at `/ideas/id<idea-id>` first. Use `node scripts/new-idea-demo.js <idea-id> "Idea Title"` to scaffold a page and register it in `assets/app-pages/idea-pages.js`. Unregistered ids render the generic `IdeaPage` scaffold.
+57. Show the idea page to the user and wait for an explicit yes or no. Do not implement the idea across the rest of the site before approval; keep prototype code inside that page.
+58. On yes, apply the idea everywhere it fits: shared components, styles, SPA pages and documentation. On no, leave the idea page out of navigation and record the decision in `rules.md` under "Reviewed ideas".
 59. Record every approved or rejected idea in the "Reviewed ideas" list below with its title, date and outcome.
 60. Mark an idea `demo` when its standalone demo exists and `implemented` only after the user approves and the change is applied everywhere.
 61. If an idea needs extra context (new token names, new API routes, new limits), write that context into these rules before implementing it.
@@ -131,7 +131,15 @@ These rules apply to every file in this repository.
 83. A custom element may link to an idea id from `/api/ideas` or a pasted id. The linked idea appears on `/demo/ideas` and opens the element in Studio. Custom elements are prototypes only; rule 35 still applies.
 84. Before saving a custom element, Studio must reject unsafe tags, event handlers, inline styles, `javascript:` URLs, inline SVG, emoji, missing alt text on images, links without `href`, off-scale spacing and radius values, and placeholder props without defaults. Warnings should nudge theme classes, accessible labels and unused props.
 85. Custom element previews must sanitize resolved markup with `assets/element-sanitizer.js` before rendering. Generated code must keep the same safety checks.
+86. New idea implementations live only on their `/ideas/id<idea-id>` page until approved. Do not add idea-specific code to shared pages, global styles or navigation during review.
+87. `scripts/browser-check.mjs` is the full browser sweep. It must visit every SPA and raw HTML route, exercise every visible control once, write ASCII before/after frames, and fail on uncaught exceptions or arrow controls that stop showing an arrow glyph.
+88. Idea pages at `/ideas/id<idea-id>` are public by exact link: anyone may read one idea and share it, but the per-IP list must not expose other submitters' ideas. The public endpoint is `GET /api/ideas/<idea-id>` and must never include the submitter IP.
+89. An idea with a registered page must expose a direct link on the submitter's own idea list (`/demo/ideas` and `/ideas.html`) and in the admin all-ideas list. Do not link to demos that do not exist.
 
 ## Reviewed ideas
 
 - Idea 3 — “add toolbars and different groups for things like sidebar topbar ect” — 2026-11-30 — Implemented as the isolated `/demo/idea-toolbars` demo only. Shared shell and navigation were not changed.
+- Idea “admin” — 2026-11-30 — Page-local Admin Console concept at `/ideas/id1795994180991-7r54os`; fake local data only.
+- Idea “Diamonds Diamonds Diamonds” — 2026-11-30 — Page-local diamond lattice demo at `/ideas/id1795996134547-9kqgaj`.
+- Idea “make the elements, more elements, and components tabs one” — 2026-11-30 — Page-local Unified Library demo at `/ideas/id1796051910626-4826bf6c`.
+- Idea “Studio color math and checked case file” — 2026-11-30 — Page-local Color Math & Rule Checker at `/ideas/id1796052005550-c50cb44c`.
