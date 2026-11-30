@@ -28,59 +28,70 @@ These rules apply to every file in this repository.
 16. Reuse the shared components (`Card`, `Button`, `PillButton`, `Switch`, `Progress`, `StatusBadge`, `StatTile`, `PageHead`, `SectionTitle`, `EmptyState`, `CodeBlock`) instead of repeating markup.
 17. Outer card radius 12px, inner box radius 8px, button radius 8px. Keep nested corners concentric.
 
+## Toolkit and elements
+
+18. `/demo/toolkit` is the build companion. Keep the snippet studio, token explorer, palette presets, route probe and CLI reference working together.
+19. `scripts/sandui-toolkit.js` is dependency free. Its commands are `help`, `doctor`, `routes`, `pages`, `snippets`, `snippet`, `palette`, `ideas`, `bans`, `ban`, `unban` and `new-page`.
+20. The CLI reads local source files instead of duplicating the page registry or palette values. When routes or palettes change, CLI output must stay in step.
+21. `new-page` scaffolds a SPA module, a raw HTML page and a legacy page script. It does not edit navigation; the caller must register and link the page.
+22. New utility classes belong in `assets/styles.css`, use the `sand-` prefix and use theme variables wherever a palette applies.
+23. `/demo/elements` holds expanded element examples. `/demo/everything` holds exactly one instance of every element type.
+24. Every new element added to shared components or styles must be represented once on `/demo/everything` and at least once on `/demo/elements` or `/demo/components`.
+25. A raw HTML mirror file must exist for every registered SPA page so `/files/{page}.html` and the route smoke tests stay valid.
+
 ## User ideas feature
 
-18. A visitor may submit at most 5 ideas per IP address.
-19. Each idea is at most 400 characters after trimming. Empty ideas are rejected.
-20. Ideas are stored server-side in `data/ideas.json`, which is ignored by git.
-21. The browser talks to `/api/ideas` with absolute paths so it works from `/` and every `/demo/{name}` route.
-22. Render user-submitted text as text, never as HTML, to avoid injected markup.
+26. A visitor may submit at most 5 ideas per IP address.
+27. Each idea is at most 400 characters after trimming. Empty ideas are rejected.
+28. Ideas are stored server-side in `data/ideas.json`, which is ignored by git.
+29. The browser talks to `/api/ideas` with absolute paths so it works from `/` and every `/demo/{name}` route.
+30. Render user-submitted text as text, never as HTML, to avoid injected markup.
 
 ## Idea status workflow
 
-23. Every idea has a status: `submitted`, `demo` or `implemented`. New ideas start as `submitted`.
-24. Most ideas get a standalone demo first. Tell users this on the ideas page and in the sidebar.
-25. Only an admin may change a status, via `PATCH /api/ideas?id=...&ip=...` with body `{ "status": "demo" }`.
-26. Show the status badge on the user ideas page and the admin ideas list. Add a status picker on the admin page.
-27. Never implement an idea across the site before the user approves its demo.
+31. Every idea has a status: `submitted`, `demo` or `implemented`. New ideas start as `submitted`.
+32. Most ideas get a standalone demo first. Tell users this on the ideas page and in the sidebar.
+33. Only an admin may change a status, via `PATCH /api/ideas?id=...&ip=...` with body `{ "status": "demo" }`.
+34. Show the status badge on the user ideas page and the admin ideas list. Add a status picker on the admin page.
+35. Never implement an idea across the site before the user approves its demo.
 
 ## Admin access
 
-28. The first IP that successfully submits an idea is claimed as the admin IP and stored in `data/admin.json`. If the file is missing, the server re-derives the claim from the earliest stored idea.
-29. Login is `admin` / `1112` and works from any IP once the admin claim exists. The claimed IP records who earned admin but does not lock the login to that address.
-30. A valid admin session bypasses both idea limits: unlimited ideas and unlimited characters per submission. The request body cap is raised to 2 MB for admins.
-31. Admin sessions use an HttpOnly cookie `sandui_admin`, expire after 8 hours, and are held in memory only. Sessions are not bound to an IP so a changing address does not log the admin out.
-32. Admin API routes are `GET /api/admin/status`, `POST /api/admin/login`, `POST /api/admin/logout` and `GET /api/admin/ideas`.
-33. The admin page is reachable at `/demo/admin`. Render all idea text as text, never as HTML.
+36. The first IP that successfully submits an idea is claimed as the admin IP and stored in `data/admin.json`. If the file is missing, the server re-derives the claim from the earliest stored idea.
+37. Login is `admin` / `1112` and works from any IP once the admin claim exists. The claimed IP records who earned admin but does not lock the login to that address.
+38. A valid admin session bypasses both idea limits: unlimited ideas and unlimited characters per submission. The request body cap is raised to 2 MB for admins.
+39. Admin sessions use an HttpOnly cookie `sandui_admin`, expire after 8 hours, and are held in memory only. Sessions are not bound to an IP so a changing address does not log the admin out.
+40. Admin API routes are `GET /api/admin/status`, `POST /api/admin/login`, `POST /api/admin/logout`, `GET /api/admin/ideas` and the `/api/admin/bans` routes.
+41. The admin page is reachable at `/demo/admin`. Render all idea text as text, never as HTML.
 
 ## Banned IP addresses
 
-34. Bans are stored in `data/bans.json` with IP, reason, timestamp and source (`manual` or `auto`).
-35. A banned IP receives HTTP 403 for every route: pages, assets, files, APIs and health. The block happens before any route handling, so the GUI is never served.
-36. The ban check looks at both the socket address and `x-forwarded-for`, so spoofing the header cannot bypass a socket-level ban.
-37. Repeated-word spam ideas are auto-banned. A submission with three or more of the same word making up most of the text triggers the ban, and the idea is rejected without being stored. Short ideas of fewer than three words are never auto-banned.
-38. Admin routes are `GET /api/admin/bans`, `POST /api/admin/bans` with `{ip, reason}`, and `DELETE /api/admin/bans?ip=...`. All require an admin session.
-39. The admin page has a ban manager with add and unban controls. Show bans to admins only.
-40. Do not put real visitor IPs in committed files. `data/` is ignored by git.
+42. Bans are stored in `data/bans.json` with IP, reason, timestamp and source (`manual` or `auto`).
+43. A banned IP receives HTTP 403 for every route: pages, assets, files, APIs and health. The block happens before any route handling, so the GUI is never served.
+44. The ban check looks at both the socket address and `x-forwarded-for`, so spoofing the header cannot bypass a socket-level ban.
+45. Repeated-word spam ideas are auto-banned. A submission with three or more of the same word making up most of the text triggers the ban, and the idea is rejected without being stored. Short ideas of fewer than three words are never auto-banned.
+46. Admin routes are `GET /api/admin/bans`, `POST /api/admin/bans` with `{ip, reason}`, and `DELETE /api/admin/bans?ip=...`. All require an admin session.
+47. The admin page has a ban manager with add and unban controls. Show bans to admins only.
+48. Do not put real visitor IPs in committed files. `data/` is ignored by git.
 
 ## Server and repository
 
-41. `server.js` has no third-party dependencies. Routes: `/`, `/demo/{name}`, `/files/{filename}`, `/assets/{filename}`, `/api/ideas`, `/api/admin`, `/health`.
-42. `/`, `/index.html`, `/app.html` and every `/demo/{name}` serve `app.html`, the Preact SPA shell. `/demo/assets/...` still resolves to shared assets for legacy links.
-43. The server runs as the enabled systemd unit `sandui.service` with `Restart=always`. Use `sudo systemctl restart sandui.service` after changing `server.js`.
-44. Runtime files (`server.log`, `server.pid`, `data/`) are not committed.
-45. The default branch is `main`. Commit with plain descriptive messages, no emoji.
+49. `server.js` has no third-party dependencies. Routes: `/`, `/demo/{name}`, `/files/{filename}`, `/assets/{filename}`, `/api/ideas`, `/api/admin`, `/health`.
+50. `/`, `/index.html`, `/app.html` and every `/demo/{name}` serve `app.html`, the Preact SPA shell. `/demo/assets/...` still resolves to shared assets for legacy links.
+51. The server runs as the enabled systemd unit `sandui.service` with `Restart=always`. Use `sudo systemctl restart sandui.service` after changing `server.js`.
+52. Runtime files (`server.log`, `server.pid`, `data/`) are not committed.
+53. The default branch is `main`. Commit with plain descriptive messages, no emoji.
 
 ## Idea review loop
 
-46. Check submitted ideas regularly with `node scripts/review-ideas.js`. Use `--interval 300` to print a fresh snapshot every five minutes.
-47. Review ideas one at a time. Ask the user about a specific idea before spending time on it. Do not auto-implement or poll for approval; wait for the user's signal to review an idea.
-48. For an idea under review, build a small standalone demo first. The SPA renders any `/demo/idea-{slug}` route with the `IdeaDemoPage` scaffold until it is replaced.
-49. Show the demo to the user and wait for an explicit yes or no. Do not implement the idea across the rest of the site before approval.
-50. On yes, apply the idea everywhere it fits: shared components, styles, SPA pages and documentation. On no, leave the scaffolded demo out of navigation and record the decision in `rules.md` under "Reviewed ideas".
-51. Record every approved or rejected idea in the "Reviewed ideas" list below with its title, date and outcome.
-52. Mark an idea `demo` when its standalone demo exists and `implemented` only after the user approves and the change is applied everywhere.
-53. If an idea needs extra context (new token names, new API routes, new limits), write that context into these rules before implementing it.
+54. Check submitted ideas regularly with `node scripts/review-ideas.js`. Use `--interval 300` to print a fresh snapshot every five minutes.
+55. Review ideas one at a time. Ask the user about a specific idea before spending time on it. Do not auto-implement or poll for approval; wait for the user's signal to review an idea.
+56. For an idea under review, build a small standalone demo first. The SPA renders any `/demo/idea-{slug}` route with the `IdeaDemoPage` scaffold until it is replaced.
+57. Show the demo to the user and wait for an explicit yes or no. Do not implement the idea across the rest of the site before approval.
+58. On yes, apply the idea everywhere it fits: shared components, styles, SPA pages and documentation. On no, leave the scaffolded demo out of navigation and record the decision in `rules.md` under "Reviewed ideas".
+59. Record every approved or rejected idea in the "Reviewed ideas" list below with its title, date and outcome.
+60. Mark an idea `demo` when its standalone demo exists and `implemented` only after the user approves and the change is applied everywhere.
+61. If an idea needs extra context (new token names, new API routes, new limits), write that context into these rules before implementing it.
 
 ## Reviewed ideas
 

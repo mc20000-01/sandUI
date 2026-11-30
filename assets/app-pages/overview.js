@@ -50,11 +50,11 @@ export function OverviewPage() {
                 sandUI is a linked playground of palettes, primitives, components and full-screen demos. Every section is built from small reusable Preact pieces.
               </p>
               <div class="flex flex-wrap gap-3">
-                <Link to="/demo/components" class="px-4 py-2.5 rounded-xl theme-bg-primary text-xs font-semibold hover:brightness-105 transition">Open full components</Link>
-                <Link to="/demo/ideas" class="px-4 py-2.5 rounded-xl bg-sand-surface border border-sand-border text-xs font-semibold text-sand-secondary hover:text-white transition">Submit an idea</Link>
+                <Link to="/demo/toolkit" class="px-4 py-2.5 rounded-xl theme-bg-primary text-xs font-semibold hover:brightness-105 transition">Open the toolkit</Link>
+                <Link to="/demo/components" class="px-4 py-2.5 rounded-xl bg-sand-surface border border-sand-border text-xs font-semibold text-sand-secondary hover:text-white transition">Full components</Link>
               </div>
               <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] text-sand-muted">
-                <span>25 linked pages</span><span>5 palettes</span><span>No build step</span><span>Ideas tracked by status</span>
+                <span>28 linked pages</span><span>5 palettes</span><span>No build step</span><span>Ideas tracked by status</span>
               </div>
             </div>
 
@@ -109,6 +109,9 @@ export function OverviewPage() {
           <div class="space-y-4">
             <${SectionTitle} title="Where to go next" hint="Everything links back to something else." icon="git-branch" />
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+              <${Link} to="/demo/toolkit" class="p-3 rounded-xl bg-black border border-sand-border hover:border-sand-borderHover text-sand-secondary hover:text-white transition">Build toolkit</${Link}>
+              <${Link} to="/demo/elements" class="p-3 rounded-xl bg-black border border-sand-border hover:border-sand-borderHover text-sand-secondary hover:text-white transition">More UI elements</${Link}>
+              <${Link} to="/demo/everything" class="p-3 rounded-xl bg-black border border-sand-border hover:border-sand-borderHover text-sand-secondary hover:text-white transition">One of every element</${Link}>
               <${Link} to="/demo/components" class="p-3 rounded-xl bg-black border border-sand-border hover:border-sand-borderHover text-sand-secondary hover:text-white transition">Full components demo</${Link}>
               <${Link} to="/demo/examples" class="p-3 rounded-xl bg-black border border-sand-border hover:border-sand-borderHover text-sand-secondary hover:text-white transition">Focused examples</${Link}>
               <${Link} to="/demo/more-demos" class="p-3 rounded-xl bg-black border border-sand-border hover:border-sand-borderHover text-sand-secondary hover:text-white transition">More demos</${Link}>

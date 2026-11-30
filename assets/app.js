@@ -8,6 +8,9 @@ import { ComponentsPage } from './app-pages/components.js';
 import { NavigationDemo, DashboardDemo, FilesDemo, SettingsDemo, ProfileDemo, MediaDemo, ChatDemo, KanbanDemo } from './app-pages/demos.js';
 import { IdeasPage, AdminPage } from './app-pages/ideas-admin.js';
 import { ButtonsExample, CardsExample, FormsExample, DataExample, FeedbackExample } from './app-pages/examples.js';
+import { ToolkitPage } from './app-pages/toolkit.js';
+import { ElementsPage } from './app-pages/elements.js';
+import { EverythingPage } from './app-pages/everything.js';
 
 const ALIASES = {
   home: 'overview',
@@ -19,6 +22,12 @@ const ALIASES = {
   examples: 'examples',
   ideas: 'ideas',
   admin: 'admin',
+  toolkit: 'toolkit',
+  utils: 'toolkit',
+  elements: 'elements',
+  ui: 'elements',
+  everything: 'everything',
+  all: 'everything',
   demos: 'more-demos',
   'more-demos': 'more-demos',
   'idea-demo': 'idea-demo',
@@ -44,6 +53,9 @@ const PAGES = {
   account: { label: 'Account & Feed', icon: 'credit-card', component: AccountPage, top: true },
   primitives: { label: 'Primitives', icon: 'sliders-horizontal', component: PrimitivesPage, top: true },
   components: { label: 'Components', icon: 'blocks', component: ComponentsPage, top: true },
+  elements: { label: 'More Elements', icon: 'shapes', component: ElementsPage, top: true },
+  toolkit: { label: 'Toolkit', icon: 'wrench', component: ToolkitPage, top: true },
+  everything: { label: 'Every Element', icon: 'layout-grid', component: EverythingPage },
   examples: { label: 'Examples', icon: 'shapes', component: ExamplesPage, top: true },
   'more-demos': { label: 'More Demos', icon: 'gallery-vertical-end', component: MoreDemosPage },
   ideas: { label: 'Ideas', icon: 'lightbulb', component: IdeasPage },
@@ -66,7 +78,8 @@ const PAGES = {
 };
 
 const GROUPS = [
-  { label: 'Workspace', keys: ['overview', 'devices', 'apps', 'account', 'primitives', 'components'] },
+  { label: 'Build', keys: ['toolkit', 'elements', 'everything', 'primitives', 'components'] },
+  { label: 'Workspace', keys: ['overview', 'devices', 'apps', 'account'] },
   { label: 'Patterns', keys: ['examples', 'example-buttons', 'example-cards', 'example-forms', 'example-data', 'example-feedback'] },
   { label: 'Screens', keys: ['more-demos', 'demo-navigation', 'demo-dashboard', 'demo-files', 'demo-settings', 'demo-profile', 'demo-media', 'demo-chat', 'demo-kanban'] },
   { label: 'Community', keys: ['ideas', 'admin', 'legacy'] }
@@ -174,7 +187,7 @@ function Sidebar({ route, query, onQuery }) {
 }
 
 function Footer() {
-  const keys = ['overview', 'components', 'examples', 'more-demos', 'ideas', 'admin'];
+  const keys = ['overview', 'toolkit', 'everything', 'elements', 'components', 'examples', 'more-demos', 'ideas', 'admin'];
   return html`
     <footer class="max-w-[1380px] w-full mx-auto px-4 sm:px-8 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 text-xs text-sand-secondary">
       <div class="space-y-2">

@@ -38,9 +38,10 @@ default `0.0.0.0`). Change the port with `PORT=4549 ./start.sh`.
 still resolves to shared assets for legacy links.
 
 Main SPA pages: `overview`, `devices`, `apps`, `account`, `primitives`,
-`components`, `examples`, `more-demos`, `ideas`, `admin`, plus eight `demo-*`
-screens and five `example-*` focused pages. `/demo/full` shows the original
-monolith as an SPA page; `/files/demo.html` serves the raw file.
+`components`, `elements`, `everything`, `toolkit`, `examples`, `more-demos`,
+`ideas`, `admin`, plus eight `demo-*` screens and five `example-*` focused
+pages. `/demo/full` shows the original monolith as an SPA page;
+`/files/demo.html` serves the raw file.
 
 ### Full components demo
 
@@ -48,6 +49,30 @@ monolith as an SPA page; `/files/demo.html` serves the raw file.
 buttons and controls, inputs and forms, data display, feedback states,
 navigation, cards, overlays and an authoring guide. A filter field narrows the
 grid. Each focused `/demo/example-*` page covers one family in more detail.
+
+### Toolkit and element library
+
+`/demo/toolkit` is the build companion: a snippet studio with live previews,
+a CSS token explorer, palette presets, a route probe and a copyable command
+reference. The same commands live in `scripts/sandui-toolkit.js`, a dependency-free
+Node CLI.
+
+```bash
+node scripts/sandui-toolkit.js help
+node scripts/sandui-toolkit.js doctor
+node scripts/sandui-toolkit.js routes
+node scripts/sandui-toolkit.js snippets
+node scripts/sandui-toolkit.js palette mint --css
+node scripts/sandui-toolkit.js new-page my-page "My Page"
+node scripts/sandui-toolkit.js ideas
+node scripts/sandui-toolkit.js bans
+node scripts/sandui-toolkit.js ban 192.0.2.10 "Spam"
+node scripts/sandui-toolkit.js unban 192.0.2.10
+```
+
+`/demo/elements` shows expanded UI pieces: chips, avatars, presence dots,
+alerts, skeletons, tabs, tooltips, popovers, dialogs, steps and more.
+`/demo/everything` puts one instance of every element on a single page.
 
 ### User ideas and admin
 
@@ -111,6 +136,9 @@ assets/app-pages/      Preact page modules
   overview.js          Home page
   basic.js             Devices, apps, account, primitives, examples hub, legacy
   components.js        Full components demo
+  elements.js          Expanded element library
+  everything.js        One instance of every element
+  toolkit.js           Snippet studio, token explorer and route probe
   examples.js          Focused example pages
   demos.js             Eight linked screen demos
   ideas-admin.js       Ideas and admin pages
@@ -123,16 +151,18 @@ assets/core.js         Palettes, data models, toast/copy/palette generator
 assets/shell.js        Shared header/sidebar/footer for legacy pages
 assets/pages/*.js      Per-page interactions for legacy pages
 server.js              Dependency-free static server and APIs
-scripts/               Idea review and demo scaffold helpers
+scripts/               Idea review, demo scaffold and sandUI toolkit CLI
 rules.md               Project rules and idea review workflow
 test-routes.sh         Route smoke tests
 ```
 
 ## Adding an SPA page
 
-1. Create a module under `assets/app-pages/` that exports a Preact component.
-2. Reuse components from `assets/app-pages/shared.js` instead of repeating markup.
-3. Register it in `PAGES` and `ALIASES` in `assets/app.js`.
-4. Add it to `GROUPS` so the sidebar can find it.
-5. Link it from at least two sibling pages and a hub page.
-6. Check it with `node --input-type=module --check < your-file.js`.
+1. Scaffold the files with `node scripts/sandui-toolkit.js new-page my-page "My Page"`, or create them by hand.
+2. Edit the module under `assets/app-pages/` so it exports a Preact component.
+3. Reuse components from `assets/app-pages/shared.js` instead of repeating markup.
+4. Register it in `PAGES` and `ALIASES` in `assets/app.js`.
+5. Add it to `GROUPS` so the sidebar can find it.
+6. Link it from at least two sibling pages and a hub page.
+7. Check it with `node --input-type=module --check < your-file.js`.
+8. Verify routes with `node scripts/sandui-toolkit.js routes` or `./test-routes.sh`.

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>More Elements — sandUI</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/tailwind.config.js"></script>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body data-page="elements" class="min-h-screen flex flex-col selection:bg-sand-lavender/30 selection:text-white">
+
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+  <div id="appHeader"></div>
+
+  <div class="flex-1 max-w-[1380px] w-full mx-auto px-4 sm:px-8 py-6 sm:px-8 grid grid-cols-1 md:grid-cols-[240px_1fr] gap-8 lg:gap-12">
+    <aside id="sidebarMenu" class="hidden md:flex flex-col justify-between gap-6"></aside>
+
+    <main class="min-w-0 space-y-10">
+      <section id="sec-elements" class="ui-section space-y-8">
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center gap-2 text-[11px] text-sand-muted">
+            <a href="index.html" class="hover:text-white transition">Overview</a><span>/</span>
+            <span class="theme-text-primary">More Elements</span>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="sand-icon-box theme-icon-active w-10 h-10 rounded-xl flex items-center justify-center"><i data-lucide="shapes" class="w-5 h-5"></i></div>
+            <div class="space-y-1.5">
+              <div class="text-[10.5px] uppercase tracking-[0.16em] font-mono theme-text-primary">UI Library</div>
+              <h1 class="text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-white">More Elements</h1>
+              <p class="text-sand-secondary text-[15px] max-w-3xl leading-relaxed">Small reusable interface pieces: chips, avatars, alerts, tabs, range controls, skeletons and overlays. All interactions use toasts instead of native dialogs.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="sand-card p-6 space-y-4 filterable-item">
+          <div><h2 class="text-base font-bold text-white">Buttons and controls</h2><p class="text-xs text-sand-secondary mt-1">Three sizes and two surface treatments.</p></div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button class="sand-btn sand-btn-sm" data-toast="Small action complete">Small</button>
+            <button class="sand-btn" data-toast="Medium action complete">Medium</button>
+            <button class="sand-btn sand-btn-lg" data-toast="Large action complete">Large</button>
+            <button class="sand-btn sand-btn-accent" data-toast="Accent action complete">Accent</button>
+            <button class="sand-btn sand-btn-quiet" data-toast="Quiet action complete">Quiet</button>
+            <button class="sand-btn" disabled>Disabled</button>
+            <button class="sand-btn" data-toast="Download started"><i data-lucide="download" class="w-4 h-4"></i>Download</button>
+          </div>
+          <div class="sand-divider"></div>
+          <div class="sand-tabs">
+            <button class="sand-tab active" data-element-tab="Details">Details</button>
+            <button class="sand-tab" data-element-tab="Activity">Activity</button>
+            <button class="sand-tab" data-element-tab="Settings">Settings</button>
+          </div>
+          <div id="elementTabPanel" class="p-4 rounded-xl bg-black border border-sand-border text-xs text-sand-secondary">Element metadata, class names and token usage.</div>
+        </div>
+
+        <div class="sand-card p-6 space-y-4 filterable-item">
+          <div><h2 class="text-base font-bold text-white">Chips and badges</h2><p class="text-xs text-sand-secondary mt-1">Add a chip label, then remove any chip with its close control.</p></div>
+          <div id="chipList" class="flex flex-wrap gap-2">
+            <span class="sand-chip sand-chip-accent"><i data-lucide="hash" class="w-3 h-3"></i>Petal<button class="sand-chip-remove" data-chip-remove="Petal" title="Remove Petal">x</button></span>
+            <span class="sand-chip"><i data-lucide="hash" class="w-3 h-3"></i>Mint<button class="sand-chip-remove" data-chip-remove="Mint" title="Remove Mint">x</button></span>
+            <span class="sand-chip"><i data-lucide="hash" class="w-3 h-3"></i>Sky<button class="sand-chip-remove" data-chip-remove="Sky" title="Remove Sky">x</button></span>
+          </div>
+          <div class="flex gap-2">
+            <input id="chipInput" placeholder="New chip label" class="flex-1 bg-black border border-sand-border rounded-xl px-3 py-2.5 text-xs text-white placeholder-sand-muted focus:outline-none focus:border-sand-borderHover" />
+            <button id="addChip" class="sand-btn">Add chip</button>
+          </div>
+          <div class="sand-divider"></div>
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="sand-chip bg-sand-pill">Submitted</span>
+            <span class="sand-chip" style="background:rgba(188,213,239,0.15);color:#bcd5ef">Demo made</span>
+            <span class="sand-chip" style="background:rgba(188,239,213,0.15);color:#bcefd5">Implemented</span>
+            <span class="sand-chip"><span class="sand-notification-dot"></span>3 updates</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
+          <div class="sand-card p-6 space-y-4 filterable-item">
+            <div><h2 class="text-base font-bold text-white">People and presence</h2><p class="text-xs text-sand-secondary mt-1">Avatars with status indicators.</p></div>
+            <div class="flex flex-wrap items-center gap-4">
+              <span class="sand-avatar sand-avatar-lg theme-bg-primary">SU<span class="sand-presence online"></span></span>
+              <span class="sand-avatar sand-icon-box petal">MK<span class="sand-presence away"></span></span>
+              <span class="sand-avatar sand-avatar-sm sand-icon-box sky">JS<span class="sand-presence offline"></span></span>
+              <div class="flex items-center -space-x-2">
+                <span class="sand-avatar sand-avatar-sm sand-icon-box mint">SU</span>
+                <span class="sand-avatar sand-avatar-sm sand-icon-box lavender">MK</span>
+                <span class="sand-avatar sand-avatar-sm sand-icon-box butter">JS</span>
+              </div>
+            </div>
+            <div class="p-3 rounded-xl bg-black border border-sand-border flex items-center gap-3">
+              <span class="sand-avatar sand-avatar-sm theme-bg-primary">SU</span>
+              <div class="flex-1"><div class="text-xs font-semibold text-white">sandUI</div><div class="text-[11px] text-sand-muted">Design system</div></div>
+              <span class="text-[10.5px] font-mono text-sand-muted">Now</span>
+            </div>
+          </div>
+
+          <div class="sand-card p-6 space-y-4 filterable-item">
+            <div><h2 class="text-base font-bold text-white">Form elements</h2><p class="text-xs text-sand-secondary mt-1">Range, select and checkbox states.</p></div>
+            <label class="block space-y-2"><span class="text-[11px] text-sand-muted">Opacity: <span id="rangeValue">68</span>%</span><input id="elementRange" type="range" min="0" max="100" value="68" class="sand-range" /></label>
+            <label class="block space-y-1.5"><span class="text-[11px] text-sand-muted">Surface</span><select class="w-full bg-black border border-sand-border rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-sand-borderHover"><option>OLED black</option><option>Elevated graphite</option><option>Soft charcoal</option></select></label>
+            <label class="flex items-start gap-3 p-3 rounded-xl bg-black border border-sand-border cursor-pointer"><input type="checkbox" class="sand-check mt-0.5" checked /><span class="space-y-0.5"><span class="block text-xs font-semibold text-white">Email notifications</span><span class="block text-[11px] text-sand-secondary">Send a note when an idea changes status.</span></span></label>
+          </div>
+        </div>
+
+        <div class="sand-card p-6 space-y-4 filterable-item">
+          <div><h2 class="text-base font-bold text-white">Feedback states</h2><p class="text-xs text-sand-secondary mt-1">Alerts, skeletons and non-blocking toasts.</p></div>
+          <div id="alertList" class="space-y-2">
+            <div class="sand-alert sand-alert-info"><span class="sand-icon-box sky"><i data-lucide="info" class="w-4 h-4"></i></span><div class="flex-1"><div class="text-xs font-semibold text-white">Palette applied</div><p class="text-[11px] text-sand-secondary mt-0.5">Theme variables changed across the whole site.</p></div><button class="sand-chip-remove" data-alert-dismiss title="Dismiss alert">x</button></div>
+            <div class="sand-alert sand-alert-success"><span class="sand-icon-box mint"><i data-lucide="circle-check" class="w-4 h-4"></i></span><div class="flex-1"><div class="text-xs font-semibold text-white">Demo ready</div><p class="text-[11px] text-sand-secondary mt-0.5">The standalone review demo was created.</p></div><button class="sand-chip-remove" data-alert-dismiss title="Dismiss alert">x</button></div>
+            <div class="sand-alert sand-alert-error"><span class="sand-icon-box magenta"><i data-lucide="octagon-alert" class="w-4 h-4"></i></span><div class="flex-1"><div class="text-xs font-semibold text-white">Request rejected</div><p class="text-[11px] text-sand-secondary mt-0.5">The idea was flagged as repeated-word spam.</p></div><button class="sand-chip-remove" data-alert-dismiss title="Dismiss alert">x</button></div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="restoreAlerts" class="sand-btn">Restore alerts</button>
+            <button class="sand-btn" data-toast="Saved without leaving the page">Success toast</button>
+            <button class="sand-btn" data-toast="Check the highlighted field">Error toast</button>
+            <button id="toggleSkeleton" class="sand-btn">Show skeleton</button>
+          </div>
+          <div id="skeletonBox" class="hidden space-y-2 p-4 rounded-xl bg-black border border-sand-border">
+            <div class="sand-skeleton h-4 w-2/5"></div>
+            <div class="sand-skeleton h-3 w-4/5"></div>
+            <div class="sand-skeleton h-3 w-3/5"></div>
+            <div class="sand-skeleton h-10 w-full"></div>
+          </div>
+        </div>
+
+        <div class="sand-card p-6 space-y-4 filterable-item">
+          <div><h2 class="text-base font-bold text-white">Overlays</h2><p class="text-xs text-sand-secondary mt-1">Tooltip, popover and a small dialog.</p></div>
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="sand-tooltip"><button class="sand-btn"><i data-lucide="info" class="w-4 h-4"></i>Hover target</button><span class="sand-tooltip-content">Tooltips describe the next action.</span></span>
+            <div class="relative">
+              <button id="togglePopover" class="sand-btn"><i data-lucide="list-filter" class="w-4 h-4"></i>Toggle popover</button>
+              <div id="elementPopover" class="hidden absolute z-20 mt-2 left-0 w-56 p-2 rounded-xl bg-sand-elevated border border-sand-border shadow-xl space-y-1">
+                <button class="w-full text-left px-3 py-2 rounded-lg text-xs text-sand-secondary hover:text-white hover:bg-sand-surface cursor-pointer" data-toast="Sorted by name">Sort by name</button>
+                <button class="w-full text-left px-3 py-2 rounded-lg text-xs text-sand-secondary hover:text-white hover:bg-sand-surface cursor-pointer" data-toast="Sorted by date">Sort by date</button>
+                <button class="w-full text-left px-3 py-2 rounded-lg text-xs text-sand-secondary hover:text-white hover:bg-sand-surface cursor-pointer" data-toast="Showing favorites">Show favorites</button>
+              </div>
+            </div>
+            <button id="openDialog" class="sand-btn sand-btn-accent">Open dialog</button>
+          </div>
+          <div class="flex flex-wrap items-center gap-2"><span class="sand-kbd">Ctrl</span><span class="sand-kbd">K</span><span class="text-[11px] text-sand-muted">opens the command bar in editors</span><span class="sand-code-inline">sand-card</span><span class="text-[11px] text-sand-muted">is the base surface class</span></div>
+        </div>
+
+        <div class="sand-card p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div><h2 class="text-sm font-bold text-white">Keep exploring</h2><p class="text-xs text-sand-secondary mt-1">Generate snippets in the toolkit or review the full component set.</p></div>
+          <div class="flex flex-wrap gap-3 text-xs">
+            <a href="everything.html" class="theme-text-primary hover:underline">Every Element &rarr;</a>
+            <a href="toolkit.html" class="text-sand-secondary hover:text-white">Toolkit &rarr;</a>
+            <a href="components.html" class="text-sand-secondary hover:text-white">Components &rarr;</a>
+            <a href="examples.html" class="text-sand-secondary hover:text-white">Examples &rarr;</a>
+            <a href="index.html" class="text-sand-secondary hover:text-white">Overview &rarr;</a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="appFooter"></div>
+
+  <div id="elementModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
+    <div class="sand-card p-6 w-full max-w-md space-y-4">
+      <div class="flex items-start justify-between gap-3"><div class="sand-icon-box theme-icon-active"><i data-lucide="sparkles" class="w-4 h-4"></i></div><button id="closeDialog" class="sand-chip-remove" title="Close dialog">x</button></div>
+      <div class="space-y-1.5"><h2 class="text-lg font-bold text-white">Element preview</h2><p class="text-xs text-sand-secondary">This dialog uses the shared card surface and a plain close control.</p></div>
+      <div class="flex justify-end gap-2"><button class="sand-btn" data-close-dialog>Close</button><button class="sand-btn sand-btn-accent" id="confirmDialog">Confirm</button></div>
+    </div>
+  </div>
+
+  <script src="assets/core.js"></script>
+  <script src="assets/shell.js"></script>
+  <script src="assets/pages/elements.js"></script>
+</body>
+</html>

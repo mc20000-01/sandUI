@@ -26,11 +26,14 @@ check "/assets/core.js"
 check "/assets/styles.css"
 check "/app.html"
 check "/assets/app.js"
-for module in shared overview basic components examples demos ideas-admin; do
+for module in shared overview basic components examples demos ideas-admin toolkit elements everything; do
   check "/assets/app-pages/$module.js"
 done
+for script in toolkit elements everything; do
+  check "/assets/pages/$script.js"
+done
 
-for page in index devices apps account primitives components examples ideas admin more-demos idea-demo example-buttons example-cards example-forms example-data example-feedback demo-navigation demo-dashboard demo-files demo-settings demo-profile demo-media demo-chat demo-kanban; do
+for page in index devices apps account primitives components elements everything toolkit examples ideas admin more-demos idea-demo example-buttons example-cards example-forms example-data example-feedback demo-navigation demo-dashboard demo-files demo-settings demo-profile demo-media demo-chat demo-kanban; do
   check "/demo/$page"
   check "/files/$page.html"
 done

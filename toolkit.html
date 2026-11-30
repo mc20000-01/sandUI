@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>sandUI Toolkit</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/tailwind.config.js"></script>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body data-page="toolkit" class="min-h-screen flex flex-col selection:bg-sand-lavender/30 selection:text-white">
+
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+  <div id="appHeader"></div>
+
+  <div class="flex-1 max-w-[1380px] w-full mx-auto px-4 sm:px-8 py-6 sm:px-8 grid grid-cols-1 md:grid-cols-[240px_1fr] gap-8 lg:gap-12">
+    <aside id="sidebarMenu" class="hidden md:flex flex-col justify-between gap-6"></aside>
+
+    <main class="min-w-0 space-y-10">
+      <section id="sec-toolkit" class="ui-section space-y-8">
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center gap-2 text-[11px] text-sand-muted">
+            <a href="index.html" class="hover:text-white transition">Overview</a><span>/</span>
+            <span class="theme-text-primary">sandUI Toolkit</span>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="sand-icon-box theme-icon-active w-10 h-10 rounded-xl flex items-center justify-center"><i data-lucide="wrench" class="w-5 h-5"></i></div>
+            <div class="space-y-1.5">
+              <div class="text-[10.5px] uppercase tracking-[0.16em] font-mono theme-text-primary">Developer Tools</div>
+              <h1 class="text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-white">sandUI Toolkit</h1>
+              <p class="text-sand-secondary text-[15px] max-w-3xl leading-relaxed">Build with the same pieces the showcase uses. Copy CLI commands, inspect design tokens and open the full Preact toolkit in the SPA.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <div class="sand-card p-5 space-y-2 filterable-item">
+            <div class="sand-icon-box mint"><i data-lucide="terminal" class="w-4 h-4"></i></div>
+            <div class="text-sm font-bold text-white">CLI toolkit</div>
+            <p class="text-xs text-sand-secondary">Doctor, routes, pages, snippets, ideas and bans.</p>
+          </div>
+          <div class="sand-card p-5 space-y-2 filterable-item">
+            <div class="sand-icon-box sky"><i data-lucide="palette" class="w-4 h-4"></i></div>
+            <div class="text-sm font-bold text-white">Design tokens</div>
+            <p class="text-xs text-sand-secondary">Read the live CSS variables from the shared stylesheet.</p>
+          </div>
+          <div class="sand-card p-5 space-y-2 filterable-item">
+            <div class="sand-icon-box butter"><i data-lucide="blocks" class="w-4 h-4"></i></div>
+            <div class="text-sm font-bold text-white">Element library</div>
+            <p class="text-xs text-sand-secondary">New chips, avatars, alerts, tabs and overlays.</p>
+          </div>
+        </div>
+
+        <div class="sand-card p-6 space-y-4">
+          <div>
+            <h2 class="text-base font-bold text-white">Quick commands</h2>
+            <p class="text-xs text-sand-secondary mt-1">Run these from the project folder. Copy buttons use toasts, not dialogs.</p>
+          </div>
+          <div class="space-y-2">
+            <div class="p-3 rounded-xl bg-black border border-sand-border flex items-center justify-between gap-3"><code class="text-[11px] font-mono text-white break-all">node scripts/sandui-toolkit.js doctor</code><button data-copy="node scripts/sandui-toolkit.js doctor" class="sand-btn sand-btn-sm">Copy</button></div>
+            <div class="p-3 rounded-xl bg-black border border-sand-border flex items-center justify-between gap-3"><code class="text-[11px] font-mono text-white break-all">node scripts/sandui-toolkit.js routes</code><button data-copy="node scripts/sandui-toolkit.js routes" class="sand-btn sand-btn-sm">Copy</button></div>
+            <div class="p-3 rounded-xl bg-black border border-sand-border flex items-center justify-between gap-3"><code class="text-[11px] font-mono text-white break-all">node scripts/sandui-toolkit.js snippet button</code><button data-copy="node scripts/sandui-toolkit.js snippet button" class="sand-btn sand-btn-sm">Copy</button></div>
+            <div class="p-3 rounded-xl bg-black border border-sand-border flex items-center justify-between gap-3"><code class="text-[11px] font-mono text-white break-all">node scripts/sandui-toolkit.js new-page my-page &quot;My Page&quot;</code><button data-copy="node scripts/sandui-toolkit.js new-page my-page &quot;My Page&quot;" class="sand-btn sand-btn-sm">Copy</button></div>
+          </div>
+        </div>
+
+        <div class="sand-card p-6 space-y-4">
+          <div class="flex items-center justify-between gap-3">
+            <div><h2 class="text-base font-bold text-white">CSS variables</h2><p class="text-xs text-sand-secondary mt-1">Loaded from assets/styles.css.</p></div>
+            <button data-copy="" id="copyAllTokens" class="sand-btn">Copy all</button>
+          </div>
+          <div id="tokenList" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-2 text-xs text-sand-secondary">Loading tokens...</div>
+        </div>
+
+        <div class="sand-card p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div><h2 class="text-sm font-bold text-white">Continue building</h2><p class="text-xs text-sand-secondary mt-1">The SPA toolkit has a live snippet studio, palette presets and a route probe.</p></div>
+          <div class="flex flex-wrap gap-3 text-xs">
+            <a href="everything.html" class="theme-text-primary hover:underline">Every Element &rarr;</a>
+            <a href="elements.html" class="text-sand-secondary hover:text-white">More Elements &rarr;</a>
+            <a href="components.html" class="text-sand-secondary hover:text-white">Components &rarr;</a>
+            <a href="examples.html" class="text-sand-secondary hover:text-white">Examples &rarr;</a>
+            <a href="ideas.html" class="text-sand-secondary hover:text-white">Ideas &rarr;</a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="appFooter"></div>
+
+  <script src="assets/core.js"></script>
+  <script src="assets/shell.js"></script>
+  <script src="assets/pages/toolkit.js"></script>
+</body>
+</html>

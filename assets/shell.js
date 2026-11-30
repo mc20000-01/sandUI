@@ -11,6 +11,9 @@ const PRIMARY_NAV = [
   { key: 'account', href: 'account.html', label: 'Account & Feed', icon: 'credit-card' },
   { key: 'primitives', href: 'primitives.html', label: 'Primitives', icon: 'sliders-horizontal' },
   { key: 'components', href: 'components.html', label: 'Components', icon: 'blocks' },
+  { key: 'elements', href: 'elements.html', label: 'More Elements', icon: 'shapes', topNav: false },
+  { key: 'toolkit', href: 'toolkit.html', label: 'Toolkit', icon: 'wrench', topNav: false },
+  { key: 'everything', href: 'everything.html', label: 'Every Element', icon: 'layout-grid', topNav: false },
   { key: 'examples', href: 'examples.html', label: 'Examples', icon: 'shapes' },
   { key: 'more-demos', href: 'more-demos.html', label: 'More Demos', icon: 'gallery-vertical-end', topNav: false },
   { key: 'ideas', href: 'ideas.html', label: 'Ideas', icon: 'lightbulb', topNav: false },
@@ -87,7 +90,10 @@ function renderSidebar(page) {
     overview: { text: 'New', theme: true },
     devices: { text: '', theme: false },
     apps: { text: '5', theme: false },
-    components: { text: '12+', theme: true }
+    components: { text: '12+', theme: true },
+    elements: { text: 'New', theme: true },
+    everything: { text: 'All', theme: false },
+    toolkit: { text: 'CLI', theme: false }
   };
 
   const primaryPills = PRIMARY_NAV.map(item =>
@@ -159,6 +165,9 @@ function renderFooter() {
     { href: 'apps.html', label: 'App Shelf' },
     { href: 'primitives.html', label: 'Palettes' },
     { href: 'components.html', label: 'Components' },
+    { href: 'elements.html', label: 'More Elements' },
+    { href: 'everything.html', label: 'Every Element' },
+    { href: 'toolkit.html', label: 'Toolkit' },
     { href: 'examples.html', label: 'Examples' },
     { href: 'more-demos.html', label: 'More Demos' },
     { href: 'ideas.html', label: 'Ideas' },
