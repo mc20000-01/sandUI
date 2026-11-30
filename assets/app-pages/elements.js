@@ -3,7 +3,8 @@ import { h } from 'https://esm.sh/preact@10.26.4';
 import { useState } from 'https://esm.sh/preact@10.26.4/hooks';
 import {
   html, Icon, Link, Button, Card, PageHead, SectionTitle, CodeBlock,
-  EmptyState, StatTile, Switch, Progress, StatusBadge, useIcons
+  EmptyState, StatTile, Switch, Progress, StatusBadge, Spinner,
+  SPINNER_PATTERNS, useIcons
 } from './shared.js';
 
 const INITIAL_CHIPS = ['Petal', 'Mint', 'Sky', 'Butter'];
@@ -248,6 +249,17 @@ export function ElementsPage() {
               <div class="sand-skeleton h-10 w-full"></div>
             </div>
           ` : null}
+        <//>
+        <${DemoCard} title="Spinner patterns" hint="Choose a motion style with the pattern prop; tune size, speed, direction and accent.">
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+            ${SPINNER_PATTERNS.slice(0, 6).map(item => html`
+              <div key=${item.value} class="flex flex-col items-center gap-3 p-4 rounded-xl bg-black border border-sand-border">
+                <${Spinner} pattern=${item.value} size="lg" speed="fast" label=${item.label} />
+                <span class="text-[10.5px] font-mono text-sand-muted">${item.value}</span>
+              </div>
+            `)}
+          </div>
+          <${CodeBlock} code='<${Spinner} pattern="comet" size="lg" speed="fast" color="#bcefd5" />' language="jsx" />
         <//>
       </section>
 

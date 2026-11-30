@@ -58,7 +58,7 @@ These rules apply to every file in this repository.
 ## Admin access
 
 36. The first IP that successfully submits an idea is claimed as the admin IP and stored in `data/admin.json`. If the file is missing, the server re-derives the claim from the earliest stored idea.
-37. Login is `admin` / `1112` and works from any IP once the admin claim exists. The claimed IP records who earned admin but does not lock the login to that address.
+37. Login uses the username in `SANDUI_ADMIN_USER` (default `admin`) and the password digest in `SANDUI_ADMIN_PASSWORD` or `SANDUI_ADMIN_PASSWORD_SHA256`. Never hardcode a password in source, docs, service files or pages. Login works from any IP once the admin claim exists; the claimed IP records who earned admin but does not lock the login to that address.
 38. A valid admin session bypasses both idea limits: unlimited ideas and unlimited characters per submission. The request body cap is raised to 2 MB for admins.
 39. Admin sessions use an HttpOnly cookie `sandui_admin`, expire after 8 hours, and are held in memory only. Sessions are not bound to an IP so a changing address does not log the admin out.
 40. Admin API routes are `GET /api/admin/status`, `POST /api/admin/login`, `POST /api/admin/logout`, `GET /api/admin/ideas` and the `/api/admin/bans` routes.
@@ -93,6 +93,31 @@ These rules apply to every file in this repository.
 60. Mark an idea `demo` when its standalone demo exists and `implemented` only after the user approves and the change is applied everywhere.
 61. If an idea needs extra context (new token names, new API routes, new limits), write that context into these rules before implementing it.
 
+## Security and deployment configuration
+
+62. Admin credentials come from the environment only. Prefer `SANDUI_ADMIN_PASSWORD_SHA256` for deployment; plain `SANDUI_ADMIN_PASSWORD` is accepted for local development.
+63. Verify the username and password hash with `crypto.timingSafeEqual`. Log in with an HttpOnly, SameSite=Lax cookie; add Secure with `SANDUI_SECURE_COOKIES=1` or `NODE_ENV=production`.
+64. Trust `x-forwarded-for` only from addresses listed in `SANDUI_TRUST_PROXY`. Otherwise use the socket address so a client cannot spoof its IP.
+65. Throttle failed admin logins to five per 15 minutes per IP. Never reveal whether the username or password was the failing part.
+66. The CLI reads `SANDUI_URL`, `SANDUI_ADMIN_USER` and `SANDUI_ADMIN_PASSWORD`. Admin CLI commands must fail with a clear message when no password is configured.
+
+## Plain HTML element runtime
+
+67. `assets/element-runtime.js` upgrades `<element data="type">text</element>`, `<sand-type>` and `[data-sand-element="type"]` into styled sandUI components.
+68. Include `/assets/styles.css`, `/assets/core.js` and `/assets/element-runtime.js` once per page. Dynamic markup must be passed through `SandElements.upgrade(root)`.
+69. `/demo/web-elements` is the authoritative workbench: it lists every type, supports markup editing and sanitizes user HTML before rendering.
+70. The SPA preview removes script, event-handler and style attributes from authored markup. Keep that allowlist when adding renderers.
+71. Every new runtime type needs a catalog entry, visual QA, theme support, keyboard access and a raw HTML mirror example.
+72. Spinners expose ten named patterns through a `pattern` prop/attribute. Size, speed, reverse and color stay configurable in Preact, Studio, the HTML runtime and the raw mirrors.
+73. Shared cards carry their own padding so galleries do not squeeze content. StatTiles use equal vertical and horizontal padding with no forced min-height; gallery previews keep a generous minimum area in all view modes.
+
+## Spacing and radius scale
+
+74. Spacing values for padding, margin, gap, inset and offsets use 0, 1, 2, 3, 4, 6, 8, 10, 12, 14, 16, 18, 20, 24, 28, 32, 36, 40, 44, 48, 56, 64, 72, 80 or 96 px. Negative values are allowed only for resets and offsets.
+75. Radius values use 0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 24, 999 px or 50%/100%. Keep nested corners concentric: outer card radius must be at least as large as the inner box radius.
+76. Prefer `var(--sand-space-*)` and `var(--sand-radius-*)` when a token exists. Run `python3 scripts/check-css-scale.py` before committing; it checks CSS declarations, inline styles and Tailwind utilities, and it intentionally skips `demo.html`.
+77. Elements that wrap other elements use `--sand-space-card` (20px) for their base padding, matching `StatTile`. The checker requires that token on `.sand-card`, `.sand-stat-tile` and `.sand-gallery-card`; compact variants may override it deliberately.
+
 ## Reviewed ideas
 
-No ideas reviewed yet.
+- Idea 3 — “add toolbars and different groups for things like sidebar topbar ect” — 2026-11-30 — Implemented as the isolated `/demo/idea-toolbars` demo only. Shared shell and navigation were not changed.

@@ -88,6 +88,26 @@ const themePalettes = {
 };
 
 let activePaletteKey = 'petal';
+
+/* Theme state is shared by every page and survives reloads. */
+const THEME_STORAGE_KEY = 'sandui:theme:v1';
+const CUSTOM_THEME_STORAGE_KEY = 'sandui:custom-theme:v1';
+
+function storageGet(key) {
+  try { return window.localStorage ? window.localStorage.getItem(key) : null; } catch (err) { return null; }
+}
+
+function storageSet(key, value) {
+  try { if (window.localStorage) window.localStorage.setItem(key, value); } catch (err) { /* private mode */ }
+}
+
+function storageGetJson(key) {
+  try {
+    const raw = storageGet(key);
+    return raw ? JSON.parse(raw) : null;
+  } catch (err) { return null; }
+}
+
 let generatedTheme = {
   name: 'Custom Hex',
   primary: '#bce7fa',
@@ -121,6 +141,29 @@ function sandRefreshIcons() {
 }
 
 /* ---------- Theme switching ---------- */
+function syncThemeIndicators(key, palette) {
+  document.querySelectorAll('[data-theme-btn]').forEach(btn => {
+    const isActive = btn.getAttribute('data-theme-btn') === key;
+    btn.classList.toggle('ring-2', isActive);
+    btn.classList.toggle('ring-white', isActive);
+    btn.classList.toggle('ring-offset-2', isActive);
+    btn.classList.toggle('ring-offset-black', isActive);
+    btn.classList.toggle('opacity-70', !isActive);
+    if (btn.hasAttribute('aria-pressed')) btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+  });
+
+  document.querySelectorAll('.theme-preset-card').forEach(card => {
+    card.style.borderColor = card.getAttribute('data-theme-card') === key ? palette.primary : '';
+  });
+
+  document.querySelectorAll('[data-active-theme-label]').forEach(label => {
+    label.textContent = palette.name;
+  });
+
+  const swatch = document.getElementById('activeThemeLabel');
+  if (swatch) swatch.innerText = palette.name;
+}
+
 function setThemePalette(key, options) {
   const palette = themePalettes[key] || (key === 'custom' ? generatedTheme : null);
   if (!palette) return;
@@ -134,25 +177,55 @@ function setThemePalette(key, options) {
   root.style.setProperty('--theme-vivid', palette.vivid);
   root.style.setProperty('--theme-primary-rgb', palette.primaryRgb);
   root.style.setProperty('--theme-secondary-rgb', palette.secondaryRgb);
+  root.setAttribute('data-theme', key);
 
-  document.querySelectorAll('.theme-swatch-btn').forEach(btn => {
-    const isActive = btn.getAttribute('data-theme-btn') === key;
-    btn.classList.toggle('ring-2', isActive);
-    btn.classList.toggle('ring-white', isActive);
-    btn.classList.toggle('ring-offset-2', isActive);
-    btn.classList.toggle('ring-offset-black', isActive);
-    btn.classList.toggle('opacity-70', !isActive);
-  });
-
-  document.querySelectorAll('.theme-preset-card').forEach(card => {
-    card.style.borderColor = card.getAttribute('data-theme-card') === key ? palette.primary : '';
-  });
-
-  const swatch = document.getElementById('activeThemeLabel');
-  if (swatch) swatch.innerText = palette.name;
-
+  if (!silent) storageSet(THEME_STORAGE_KEY, key);
+  syncThemeIndicators(key, palette);
   window.dispatchEvent(new CustomEvent('sand:themechange', { detail: { key: key, palette: palette } }));
   if (!silent) showToast('Switched theme to ' + palette.name, palette.toastKey || key);
+}
+
+/* Build a palette from a hex seed without requiring any legacy DOM elements. */
+function createSandPalette(hexOverride) {
+  const normalized = normalizeHex(hexOverride);
+  if (!normalized) return null;
+  const { r, g, b } = hexToRgb(normalized);
+  const { h } = rgbToHsl(r, g, b);
+  const primaryRgb = hslToRgb(h, 56, 82);
+  const secondaryRgb = hslToRgb((h + 18) % 360, 38, 68);
+  const deepRgb = hslToRgb(h, 36, 24);
+  const vividRgb = hslToRgb(h, 68, 54);
+  return {
+    name: 'Custom (' + normalized + ')',
+    primary: rgbToHex(primaryRgb.r, primaryRgb.g, primaryRgb.b).toLowerCase(),
+    secondary: rgbToHex(secondaryRgb.r, secondaryRgb.g, secondaryRgb.b).toLowerCase(),
+    deep: rgbToHex(deepRgb.r, deepRgb.g, deepRgb.b).toLowerCase(),
+    vivid: rgbToHex(vividRgb.r, vividRgb.g, vividRgb.b).toLowerCase(),
+    primaryRgb: Math.round(primaryRgb.r) + ', ' + Math.round(primaryRgb.g) + ', ' + Math.round(primaryRgb.b),
+    secondaryRgb: Math.round(secondaryRgb.r) + ', ' + Math.round(secondaryRgb.g) + ', ' + Math.round(secondaryRgb.b),
+    toastKey: 'lavender'
+  };
+}
+
+function applyCustomTheme(hex, options) {
+  const palette = createSandPalette(hex);
+  if (!palette) return null;
+  Object.assign(generatedTheme, palette);
+  themePalettes.custom = Object.assign({}, generatedTheme);
+  storageSet(CUSTOM_THEME_STORAGE_KEY, JSON.stringify(generatedTheme));
+  setThemePalette('custom', options);
+  return generatedTheme;
+}
+
+function applyStoredTheme() {
+  const storedCustom = storageGetJson(CUSTOM_THEME_STORAGE_KEY);
+  if (storedCustom && storedCustom.primary) {
+    Object.assign(generatedTheme, storedCustom);
+    themePalettes.custom = Object.assign({}, generatedTheme);
+  }
+  const storedKey = storageGet(THEME_STORAGE_KEY);
+  const valid = (themePalettes[storedKey] || storedKey === 'custom') ? storedKey : 'petal';
+  setThemePalette(valid, { silent: true });
 }
 
 /* ---------- Clipboard helpers ---------- */
@@ -406,8 +479,18 @@ window.appsData = appsData;
 window.PAGE_LINKS = PAGE_LINKS;
 window.EXAMPLE_LINKS = EXAMPLE_LINKS;
 window.MORE_DEMO_LINKS = MORE_DEMO_LINKS;
+window.applyStoredTheme = applyStoredTheme;
+window.createSandPalette = createSandPalette;
+window.applyCustomTheme = applyCustomTheme;
+window.syncThemeIndicators = syncThemeIndicators;
 Object.defineProperty(window, 'activePaletteKey', {
   configurable: true,
   get: function () { return activePaletteKey; },
   set: function (value) { activePaletteKey = value; }
 });
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', applyStoredTheme, { once: true });
+} else {
+  applyStoredTheme();
+}

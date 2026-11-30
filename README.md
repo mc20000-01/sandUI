@@ -1,7 +1,8 @@
 # sandUI
 
-OLED-dark component system served on `http://localhost:4548`. The main site is a
-Preact SPA with no build step; the original single-file demo is kept as a reference.
+OLED-dark component system served at `https://ui.sdisk.us` (local development:
+`http://localhost:4548`). The main site is a Preact SPA with no build step; the
+original single-file demo is kept as a reference.
 
 ## Run it
 
@@ -27,7 +28,7 @@ default `0.0.0.0`). Change the port with `PORT=4549 ./start.sh`.
 | `/assets/{filename}` | Shared CSS/JS assets and SPA modules |
 | `/api/ideas` | Ideas: GET, POST, PATCH (admin), DELETE |
 | `/api/admin/status` | Admin claim and session status |
-| `/api/admin/login` | Admin login, username `admin`, password `1112` |
+| `/api/admin/login` | Admin login with server-configured credentials |
 | `/api/admin/logout` | End admin session |
 | `/api/admin/ideas` | All ideas from every IP, admin session required |
 | `/api/admin/bans` | Banned IPs: GET list, POST ban, DELETE unban (admin session) |
@@ -38,9 +39,9 @@ default `0.0.0.0`). Change the port with `PORT=4549 ./start.sh`.
 still resolves to shared assets for legacy links.
 
 Main SPA pages: `overview`, `devices`, `apps`, `account`, `primitives`,
-`components`, `elements`, `everything`, `toolkit`, `examples`, `more-demos`,
-`ideas`, `admin`, plus eight `demo-*` screens and five `example-*` focused
-pages. `/demo/full` shows the original monolith as an SPA page;
+`components`, `studio`, `web-elements`, `elements`, `everything`, `toolkit`,
+`examples`, `more-demos`, `ideas`, `idea-toolbars`, `admin`, plus eight `demo-*` screens and five
+`example-*` focused pages. `/demo/full` shows the original monolith as an SPA page;
 `/files/demo.html` serves the raw file.
 
 ### Full components demo
@@ -72,17 +73,56 @@ node scripts/sandui-toolkit.js unban 192.0.2.10
 
 `/demo/elements` shows expanded UI pieces: chips, avatars, presence dots,
 alerts, skeletons, tabs, tooltips, popovers, dialogs, steps and more.
-`/demo/everything` puts one instance of every element on a single page.
+`/demo/everything` puts one instance of every element on a single page with
+search, category filters, grid/list/compact views, copy actions and Studio links.
+
+### Studio
+
+`/demo/studio` is the interactive component workbench. Pick a component, filter
+by category, edit properties, toggle interaction and status states in the state
+laboratory, preview at mobile/tablet/desktop/custom widths, then generate
+Preact/HTM, legacy HTML, CSS or plain-text code. The code panel supports syntax
+highlighting, formatting, wrapping, filenames, validation, copy and download.
+
+### Plain HTML elements
+
+`/demo/web-elements` and `web-elements.html` demonstrate the drop-in runtime in
+`assets/element-runtime.js`. Add the shared assets once, then define components
+directly in HTML:
+
+```html
+<link rel="stylesheet" href="/assets/styles.css">
+<script src="/assets/core.js"></script>
+<script src="/assets/element-runtime.js"></script>
+
+<element data="button" variant="primary" icon="arrow-right">Continue</element>
+<element data="card" title="Drop-in surface" body="No framework needed."></element>
+<element data="progress" value="72" label="Completion" interactive="true"></element>
+<element data="spinner" pattern="comet" size="lg" speed="fast" label="Syncing"></element>
+```
+
+Spinners accept `pattern="ring|orbit|comet|dots|bars|wave|grid|pulse|spiral|flip"`,
+`size="xs|sm|md|lg|xl"` or a pixel number, `speed="slow|normal|fast"` or seconds,
+`reverse="true"` and `color="#hex"`. Loading buttons use the same system via
+`spinner-pattern` and `spinner-speed`. The Preact API is
+`<${Spinner} pattern="orbit" size="lg" speed="fast" />` from `shared.js`, and
+`window.SandElements.spinner(options)` creates the same DOM element on plain pages.
+
+`<sand-button>Continue</sand-button>` and
+`<div data-sand-element="button">Continue</div>` are equivalent. For markup
+inserted later, call `window.SandElements.upgrade(container)`. The SPA workbench
+sanitizes authored markup before rendering it; script tags, event handlers and
+inline styles are removed.
 
 ### User ideas and admin
 
 `/demo/ideas` lets each IP submit up to 5 ideas of 400 characters each.
 Signed-in admins have unlimited ideas and unlimited characters. The first IP
 that successfully submits an idea becomes the recorded admin IP. Open
-`/demo/admin` and sign in with username `admin` and password `1112` from any IP
-to see every idea from every IP. Session cookies are HttpOnly, expire after 8
-hours, and are held in memory only. They are not tied to an IP, so a changing
-address does not log you out.
+`/demo/admin` and sign in with the credentials configured by the server owner
+to see every idea from every IP. Session cookies are HttpOnly, SameSite=Lax,
+expire after 8 hours, and are held in memory only. They are not tied to an IP,
+so a changing address does not log you out.
 
 Ideas have a status shown on both ideas and admin pages:
 
@@ -114,6 +154,38 @@ IP from the ban manager or with
 Add `?raw=1` to a file URL to get `text/plain`, or `?download=1` on `/files/`
 to force a download.
 
+### Environment and security
+
+No password is stored in source or documentation. Set one before starting the server:
+
+```bash
+export SANDUI_ADMIN_USER="your-admin-user"          # optional, default admin
+export SANDUI_ADMIN_PASSWORD="a-long-random-value"  # local development
+# or, preferred for deployment:
+export SANDUI_ADMIN_PASSWORD_SHA256="$(printf '%s' "$SANDUI_ADMIN_PASSWORD" | sha256sum | cut -d' ' -f1)"
+export SANDUI_SECURE_COOKIES=1                      # use with HTTPS
+export SANDUI_TRUST_PROXY="127.0.0.1,::1"           # only if behind a trusted proxy
+node server.js
+```
+
+| Variable | Purpose |
+| --- | --- |
+| `PORT` | Server port, default `4548` |
+| `HOST` | Bind address, default `0.0.0.0` |
+| `SANDUI_ADMIN_USER` | Admin username, default `admin` |
+| `SANDUI_ADMIN_PASSWORD` | Admin password; never committed |
+| `SANDUI_ADMIN_PASSWORD_SHA256` | Preferred 64-hex-character password digest |
+| `SANDUI_SECURE_COOKIES` | Set `1` to add `Secure` to the admin cookie |
+| `SANDUI_TRUST_PROXY` | Comma-separated proxy IPs allowed to set `x-forwarded-for` |
+| `NODE_ENV` | `production` also enables secure cookies |
+| `SANDUI_URL` | Base URL used by the CLI, default `http://localhost:4548` |
+| `SANDUI_ADMIN_PASS` | Legacy CLI alias for `SANDUI_ADMIN_PASSWORD` |
+
+Credentials are verified with constant-time comparison. Failed logins are limited
+to five per IP in 15 minutes. `x-forwarded-for` is ignored unless the socket
+address appears in `SANDUI_TRUST_PROXY`. Set secrets with
+`sudo systemctl edit sandui.service` rather than editing the committed unit.
+
 ### Autostart
 
 `deploy/sandui.service` is a systemd unit with `Restart=always` and
@@ -136,6 +208,9 @@ assets/app-pages/      Preact page modules
   overview.js          Home page
   basic.js             Devices, apps, account, primitives, examples hub, legacy
   components.js        Full components demo
+  studio.js            Interactive inspector, state lab and code generator
+  web-elements.js      Plain HTML element workbench
+  ui-kit.js            Palette, table, combobox, date, upload, tree, split
   elements.js          Expanded element library
   everything.js        One instance of every element
   toolkit.js           Snippet studio, token explorer and route probe
@@ -148,10 +223,11 @@ demo.html              Original single-file demo (kept intact)
 assets/styles.css      All sandUI CSS variables and utility classes
 assets/tailwind.config.js  Tailwind CDN configuration
 assets/core.js         Palettes, data models, toast/copy/palette generator
+assets/element-runtime.js  Drop-in <element> toolkit for plain HTML pages
 assets/shell.js        Shared header/sidebar/footer for legacy pages
 assets/pages/*.js      Per-page interactions for legacy pages
 server.js              Dependency-free static server and APIs
-scripts/               Idea review, demo scaffold and sandUI toolkit CLI
+scripts/               Idea review, demo scaffold, CSS scale checker and sandUI toolkit CLI
 rules.md               Project rules and idea review workflow
 test-routes.sh         Route smoke tests
 ```
@@ -166,3 +242,14 @@ test-routes.sh         Route smoke tests
 6. Link it from at least two sibling pages and a hub page.
 7. Check it with `node --input-type=module --check < your-file.js`.
 8. Verify routes with `node scripts/sandui-toolkit.js routes` or `./test-routes.sh`.
+
+## Checking styles
+
+Run `python3 scripts/check-css-scale.py` before committing changes to CSS,
+legacy HTML or SPA modules. It checks spacing and border-radius declarations,
+inline styles and Tailwind utilities against the scale in `rules.md`, and it
+reports the file and line for every off-scale value. It also requires the
+shared `--sand-space-card` (20px) padding token on container classes such as
+`.sand-card` and `.sand-stat-tile`. The original `demo.html` monolith is
+intentionally skipped. Use `--no-source` to check CSS only, `--no-tailwind`
+to skip utility classes, or `--json` for machine-readable output.

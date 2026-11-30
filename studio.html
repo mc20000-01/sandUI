@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>sandUI Studio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/tailwind.config.js"></script>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="assets/core.js"></script>
+  <script src="assets/element-runtime.js"></script>
+</head>
+<body data-page="studio" class="min-h-screen flex flex-col selection:bg-sand-lavender/30 selection:text-white">
+
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+  <div id="appHeader"></div>
+
+  <div class="flex-1 max-w-[1380px] w-full mx-auto px-4 sm:px-8 py-6 sm:py-8 grid grid-cols-1 md:grid-cols-[240px_1fr] gap-8 lg:gap-12">
+    <aside id="sidebarMenu" class="hidden md:flex flex-col justify-between gap-6"></aside>
+
+    <main class="min-w-0 space-y-9">
+      <section id="studio-intro" class="ui-section space-y-7">
+        <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-[11px] text-sand-muted">
+          <a href="index.html" class="hover:text-white transition">Overview</a><span>/</span>
+          <a href="components.html" class="hover:text-white transition">Build</a><span>/</span>
+          <span class="theme-text-primary">Studio</span>
+        </nav>
+
+        <div class="flex items-start gap-3">
+          <div class="sand-icon-box theme-icon-active w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"><i data-lucide="wand-sparkles" class="w-5 h-5"></i></div>
+          <div class="space-y-2">
+            <div class="text-[10.5px] uppercase tracking-[0.16em] font-mono theme-text-primary">Interactive workbench</div>
+            <h1 class="text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-white">Component Studio</h1>
+            <p class="text-sand-secondary text-[15px] max-w-3xl leading-relaxed">Browse the shared library, tune props, test interactive states at responsive widths and export complete runnable code.</p>
+          </div>
+        </div>
+
+        <div class="sand-card p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div><h2 class="text-sm font-bold text-white">Full interactive version</h2><p class="text-xs text-sand-secondary mt-1">The SPA page includes the inspector, state laboratory, responsive presets and code generator.</p></div>
+          <a href="/demo/studio" class="sand-btn sand-btn--primary theme-bg-primary">Open Studio &rarr;</a>
+        </div>
+      </section>
+
+      <section id="studio-catalog" class="ui-section space-y-4">
+        <div><h2 class="text-lg font-bold text-white">Component catalog</h2><p class="text-xs text-sand-secondary mt-1">The same pieces Studio can generate code for.</p></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+          <div class="sand-card p-5 space-y-3 filterable-item"><div class="text-[11px] uppercase font-mono theme-text-primary">Button</div><button class="sand-btn sand-btn--primary sand-btn--md">Continue <i data-lucide="arrow-right" class="w-4 h-4"></i></button></div>
+          <div class="sand-card p-5 space-y-3 filterable-item"><div class="text-[11px] uppercase font-mono theme-text-primary">Pill button</div><button class="sand-pill-button active">Selected view</button></div>
+          <div class="sand-card p-5 space-y-3 filterable-item"><div class="text-[11px] uppercase font-mono theme-text-primary">Switch</div><button class="sand-switch on has-thumb" role="switch" aria-checked="true" aria-label="Auto sync"><span class="sand-switch-thumb"></span></button></div>
+          <div class="sand-card p-5 space-y-3 filterable-item"><div class="text-[11px] uppercase font-mono theme-text-primary">Progress</div><div class="sand-progress sand-progress--primary sand-progress--md"><div class="flex justify-between text-xs"><span class="text-sand-secondary">Build progress</span><span class="font-mono text-white">68%</span></div><div class="w-full h-2 rounded-full bg-black border border-sand-border overflow-hidden"><div class="h-full rounded-full theme-bg-primary" style="width:68%"></div></div></div></div>
+          <div class="sand-card p-5 space-y-3 filterable-item"><div class="text-[11px] uppercase font-mono theme-text-primary">Spinner pattern</div><element data="spinner" pattern="spiral" size="lg" speed="fast" label="Studio preview"></element></div>
+          <div class="sand-card p-5 space-y-3 filterable-item"><div class="text-[11px] uppercase font-mono theme-text-primary">Status badge</div><span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#bcefd5]/15 text-[#bcefd5]">Implemented</span></div>
+          <div class="sand-card p-5 space-y-3 filterable-item"><div class="text-[11px] uppercase font-mono theme-text-primary">Card</div><div class="p-4 rounded-xl bg-black border border-sand-border text-xs text-sand-secondary">Nested content on the card surface.</div></div>
+        </div>
+      </section>
+
+      <section id="studio-generated" class="ui-section space-y-4">
+        <div><h2 class="text-lg font-bold text-white">Generated example</h2><p class="text-xs text-sand-secondary mt-1">Studio exports Preact / HTM, legacy HTML, CSS or plain text.</p></div>
+        <div class="sand-code-block">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2"><span class="text-[11px] font-mono text-sand-muted">GeneratedButton.jsx</span><span class="text-[10px] uppercase tracking-wide text-sand-muted">Preact / HTM</span></div>
+            <button type="button" class="sand-code-action" data-copy-code><i data-lucide="copy" class="w-3.5 h-3.5"></i>Copy</button>
+          </div>
+          <pre id="studioCode" class="whitespace-pre-wrap font-mono text-[11px] text-sand-secondary leading-relaxed">import { h } from "https://esm.sh/preact@10.26.4";
+import { useState } from "https://esm.sh/preact@10.26.4/hooks";
+import htm from "https://esm.sh/htm@3.1.1";
+import { html, Button, Icon } from "./shared.js";
+
+export default function ButtonExample() {
+  const [disabled, setDisabled] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const handleClick = () =&gt; {
+    window.showToast &amp;&amp; window.showToast("Continue pressed", "mint");
+  };
+
+  return html`
+    &lt;${Button}
+      variant="primary"
+      size="md"
+      icon="arrow-right"
+      disabled=${disabled}
+      loading=${loading}
+      onClick=${handleClick}
+    &gt;Continue&lt;/${Button}&gt;
+  `;
+}</pre>
+        </div>
+      </section>
+
+      <section id="studio-next" class="ui-section">
+        <div class="sand-card p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div><h2 class="text-sm font-bold text-white">Continue building</h2><p class="text-xs text-sand-secondary mt-1">Use the HTML runtime for plain pages or the gallery to inspect every element.</p></div>
+          <div class="flex flex-wrap gap-3 text-xs">
+            <a href="/demo/web-elements" class="theme-text-primary hover:underline">HTML Elements &rarr;</a>
+            <a href="/demo/everything" class="text-sand-secondary hover:text-white">Every Element &rarr;</a>
+            <a href="toolkit.html" class="text-sand-secondary hover:text-white">Toolkit &rarr;</a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="appFooter"></div>
+
+  <script src="assets/shell.js"></script>
+  <script>
+    (function () {
+      var button = document.querySelector('[data-copy-code]');
+      if (!button) return;
+      button.addEventListener('click', function () {
+        var code = document.getElementById('studioCode');
+        var ok = window.safeCopy ? window.safeCopy(code.textContent.trim()) : false;
+        if (window.showToast) window.showToast(ok ? 'Copied generated example' : 'Copy failed. Select the code manually.', ok ? 'mint' : 'magenta');
+      });
+    })();
+  </script>
+</body>
+</html>

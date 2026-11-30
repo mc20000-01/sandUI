@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toolbar Groups — sandUI idea demo</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/tailwind.config.js"></script>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="assets/core.js"></script>
+  <script src="assets/element-runtime.js"></script>
+</head>
+<body data-page="idea-toolbars" class="min-h-screen flex flex-col selection:bg-sand-lavender/30 selection:text-white">
+
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+  <div id="appHeader"></div>
+
+  <div class="flex-1 max-w-[1380px] w-full mx-auto px-4 sm:px-8 py-6 sm:py-8 grid grid-cols-1 md:grid-cols-[240px_1fr] gap-8 lg:gap-12">
+    <aside id="sidebarMenu" class="hidden md:flex flex-col justify-between gap-6"></aside>
+
+    <main class="min-w-0 space-y-8">
+      <section id="idea-toolbars" class="ui-section space-y-6">
+        <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-[11px] text-sand-muted">
+          <a href="ideas.html" class="hover:text-white transition">Ideas</a><span>/</span><span class="theme-text-primary">Toolbar Groups</span>
+        </nav>
+
+        <div class="flex items-start gap-3">
+          <div class="sand-icon-box theme-icon-active w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"><i data-lucide="panel-top" class="w-5 h-5"></i></div>
+          <div class="space-y-2 min-w-0">
+            <div class="text-[10.5px] uppercase tracking-[0.16em] font-mono theme-text-primary">Idea 03 / Demo only</div>
+            <h1 class="text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-white">Toolbar Groups</h1>
+            <p class="text-sand-secondary text-[15px] max-w-3xl leading-relaxed">A local sketch for splitting controls into named toolbar groups. Each group can be enabled, reordered and assigned to the top bar, sidebar, context rail or status bar.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_340px] gap-6">
+          <div class="space-y-5 min-w-0">
+            <div class="sand-card p-5 space-y-5 filterable-item">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div><h2 class="text-base font-bold text-white">Live workspace</h2><p class="text-xs text-sand-secondary mt-1">Switch zones to preview how each group would render in place.</p></div>
+                <element data="badge" accent="true">Demo only</element>
+              </div>
+              <div class="sand-tabs" role="tablist" aria-label="Toolbar zones">
+                <button type="button" role="tab" data-zone-tab="topbar" aria-selected="true" class="sand-tab active">Top bar</button>
+                <button type="button" role="tab" data-zone-tab="sidebar" aria-selected="false" class="sand-tab">Sidebar</button>
+                <button type="button" role="tab" data-zone-tab="context" aria-selected="false" class="sand-tab">Context rail</button>
+                <button type="button" role="tab" data-zone-tab="status" aria-selected="false" class="sand-tab">Status bar</button>
+              </div>
+              <div class="rounded-2xl border border-sand-border bg-black overflow-hidden">
+                <div class="flex items-center gap-2 px-4 py-3 border-b border-sand-border bg-sand-surface">
+                  <span class="w-2 h-2 rounded-full bg-[#efbcd5]"></span><span class="w-2 h-2 rounded-full bg-[#efdfbc]"></span><span class="w-2 h-2 rounded-full bg-[#bcefd5]"></span>
+                  <span class="text-[10px] font-mono text-sand-muted ml-2">toolbar-groups.demo</span>
+                </div>
+                <div class="p-4 sm:p-5"><div id="zonePreview" class="rounded-xl bg-sand-surface border border-sand-border p-4"></div></div>
+              </div>
+            </div>
+
+            <div class="sand-card p-5 space-y-4 filterable-item">
+              <h2 class="text-base font-bold text-white flex items-center gap-2"><i data-lucide="layers-3" class="w-4 h-4 theme-text-primary"></i>Zone map</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="zoneMap"></div>
+            </div>
+
+            <div class="sand-card p-5 space-y-4 filterable-item">
+              <h2 class="text-base font-bold text-white flex items-center gap-2"><i data-lucide="code-2" class="w-4 h-4 theme-text-primary"></i>Generated config</h2>
+              <pre class="bg-black border border-sand-border rounded-xl p-4 overflow-auto text-[11px] leading-relaxed text-sand-secondary"><code id="configOutput"></code></pre>
+            </div>
+          </div>
+
+          <div class="space-y-5 min-w-0">
+            <div class="grid grid-cols-3 gap-3">
+              <element data="stat" label="Groups" value="8" hint="Visible"></element>
+              <element data="stat" label="Tools" value="24" hint="Configured"></element>
+              <element data="stat" label="Zones" value="4" hint="In use"></element>
+            </div>
+
+            <div class="sand-card p-5 space-y-4 filterable-item">
+              <h2 class="text-base font-bold text-white flex items-center gap-2"><i data-lucide="sliders-horizontal" class="w-4 h-4 theme-text-primary"></i><span id="groupHeading">Groups / Top bar</span></h2>
+              <div id="groupList" class="space-y-3"></div>
+            </div>
+
+            <div class="sand-card p-5 space-y-4 filterable-item">
+              <h2 class="text-base font-bold text-white flex items-center gap-2"><i data-lucide="palette" class="w-4 h-4 theme-text-primary"></i>Appearance</h2>
+              <div class="space-y-4">
+                <div class="space-y-2">
+                  <div class="text-[11px] text-sand-muted">Density</div>
+                  <div class="flex flex-wrap gap-2">
+                    <button type="button" data-density="compact" class="sand-pill-button">Compact</button>
+                    <button type="button" data-density="cozy" class="sand-pill-button active">Cozy</button>
+                    <button type="button" data-density="open" class="sand-pill-button">Open</button>
+                  </div>
+                </div>
+                <div class="space-y-2">
+                  <div class="text-[11px] text-sand-muted">Accent</div>
+                  <div class="flex flex-wrap gap-2">
+                    <button type="button" data-accent="petal" title="petal" aria-label="petal accent" class="w-8 h-8 rounded-lg border border-white"><span class="block w-4 h-4 mx-auto rounded-full" style="background-color:#efbcd5"></span></button>
+                    <button type="button" data-accent="mint" title="mint" aria-label="mint accent" class="w-8 h-8 rounded-lg border border-sand-border"><span class="block w-4 h-4 mx-auto rounded-full" style="background-color:#bcefd5"></span></button>
+                    <button type="button" data-accent="sky" title="sky" aria-label="sky accent" class="w-8 h-8 rounded-lg border border-sand-border"><span class="block w-4 h-4 mx-auto rounded-full" style="background-color:#bcd5ef"></span></button>
+                    <button type="button" data-accent="butter" title="butter" aria-label="butter accent" class="w-8 h-8 rounded-lg border border-sand-border"><span class="block w-4 h-4 mx-auto rounded-full" style="background-color:#efdfbc"></span></button>
+                    <button type="button" data-accent="lavender" title="lavender" aria-label="lavender accent" class="w-8 h-8 rounded-lg border border-sand-border"><span class="block w-4 h-4 mx-auto rounded-full" style="background-color:#a27cc4"></span></button>
+                    <button type="button" data-accent="magenta" title="magenta" aria-label="magenta accent" class="w-8 h-8 rounded-lg border border-sand-border"><span class="block w-4 h-4 mx-auto rounded-full" style="background-color:#c22887"></span></button>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-black border border-sand-border">
+                  <span class="text-xs text-sand-secondary">Show tool labels</span>
+                  <button id="showLabels" type="button" class="sand-switch has-thumb on" role="switch" aria-checked="true" aria-label="Show tool labels"><span class="sand-switch-thumb" aria-hidden="true"></span></button>
+                </div>
+              </div>
+            </div>
+
+            <div class="sand-card p-5 space-y-3 filterable-item">
+              <h2 class="text-base font-bold text-white flex items-center gap-2"><i data-lucide="lightbulb" class="w-4 h-4 theme-text-primary"></i>Demo scope</h2>
+              <element data="alert" tone="info" title="Isolated sketch" body="Nothing here changes the global navigation or component library yet."></element>
+              <div class="flex flex-wrap items-center gap-3">
+                <a href="ideas.html" class="text-xs theme-text-primary hover:underline">Back to ideas &rarr;</a>
+                <element data="button" variant="secondary" icon="rotate-ccw" id="resetDemo">Reset demo</element>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="web-elements-next" class="ui-section">
+        <div class="sand-card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div><h2 class="text-sm font-bold text-white">Keep exploring</h2><p class="text-xs text-sand-secondary">See the shared runtime and the full component catalog.</p></div>
+          <div class="flex flex-wrap gap-3 text-xs">
+            <a href="web-elements.html" class="theme-text-primary hover:underline">HTML elements &rarr;</a>
+            <a href="components.html" class="text-sand-secondary hover:text-white">Components &rarr;</a>
+            <a href="everything.html" class="text-sand-secondary hover:text-white">Every element &rarr;</a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="appFooter"></div>
+
+  <script src="assets/shell.js"></script>
+  <script>
+    (function () {
+      var zones = [
+        { id: 'topbar', label: 'Top bar', icon: 'panel-top', hint: 'Global actions' },
+        { id: 'sidebar', label: 'Sidebar', icon: 'panel-left', hint: 'Navigation and filters' },
+        { id: 'context', label: 'Context rail', icon: 'panel-right', hint: 'Selection tools' },
+        { id: 'status', label: 'Status bar', icon: 'panel-bottom', hint: 'Session metadata' }
+      ];
+      var initialGroups = [
+        { id: 'workspace', label: 'Workspace', icon: 'folder-kanban', zone: 'topbar', visible: true, tools: ['New', 'Open', 'Save'] },
+        { id: 'view', label: 'View', icon: 'eye', zone: 'topbar', visible: true, tools: ['Grid', 'List', 'Compact'] },
+        { id: 'navigation', label: 'Navigation', icon: 'compass', zone: 'sidebar', visible: true, tools: ['Overview', 'Devices', 'Apps'] },
+        { id: 'filters', label: 'Filters', icon: 'sliders-horizontal', zone: 'sidebar', visible: true, tools: ['Status', 'Owner', 'Tags'] },
+        { id: 'selection', label: 'Selection', icon: 'mouse-pointer-click', zone: 'context', visible: true, tools: ['Rename', 'Duplicate', 'Archive'] },
+        { id: 'inspect', label: 'Inspect', icon: 'scan-search', zone: 'context', visible: true, tools: ['Details', 'Activity', 'Styles'] },
+        { id: 'health', label: 'Health', icon: 'activity', zone: 'status', visible: true, tools: ['Synced', 'Uptime', 'Latency'] },
+        { id: 'session', label: 'Session', icon: 'user-round', zone: 'status', visible: true, tools: ['Account', 'Palette', 'Shortcuts'] }
+      ];
+      var state = { zone: 'topbar', density: 'cozy', accent: 'petal', showLabels: true };
+      var groups = initialGroups.map(function (group) { return Object.assign({}, group); });
+
+      function zoneLabel(id) {
+        var zone = zones.find(function (item) { return item.id === id; });
+        return zone ? zone.label : id;
+      }
+      function visibleGroups() { return groups.filter(function (group) { return group.visible; }); }
+      function padClass() { return state.density === 'compact' ? 'p-2' : state.density === 'cozy' ? 'p-3' : 'p-4'; }
+      function gapClass() { return state.density === 'compact' ? 'gap-1.5' : state.density === 'cozy' ? 'gap-2.5' : 'gap-3'; }
+
+      function renderPreview() {
+        var zone = zones.find(function (item) { return item.id === state.zone; }) || zones[0];
+        var items = groups.filter(function (group) { return group.zone === zone.id && group.visible; });
+        var body = items.length === 0
+          ? '<div class="p-6 text-center text-[11px] text-sand-muted border border-dashed border-sand-border rounded-xl">No visible groups in ' + zone.label + '. Enable a group or move one here.</div>'
+          : '<div class="grid gap-3 sm:grid-cols-2">' + items.map(function (group) {
+              var tools = group.tools.map(function (tool) {
+                return '<span class="inline-flex items-center gap-2 sand-chip text-[10px]" title="' + tool + '"><span class="w-1.5 h-1.5 rounded-full theme-bg-primary"></span>' + (state.showLabels ? tool : '') + '</span>';
+              }).join('');
+              return '<div class="' + padClass() + ' rounded-xl bg-black border border-sand-border space-y-2"><div class="flex items-center justify-between gap-2"><div class="flex items-center gap-2 min-w-0"><div class="sand-icon-box ' + state.accent + '"><i data-lucide="' + group.icon + '" class="w-3.5 h-3.5"></i></div><span class="text-[11px] font-semibold text-white truncate">' + group.label + '</span></div><i data-lucide="grip-vertical" class="w-3.5 h-3.5 text-sand-muted"></i></div><div class="flex flex-wrap ' + gapClass() + '">' + tools + '</div></div>';
+            }).join('') + '</div>';
+        document.getElementById('zonePreview').innerHTML = '<div class="flex flex-wrap items-center justify-between gap-3 mb-3"><div class="flex items-center gap-2"><i data-lucide="' + zone.icon + '" class="w-4 h-4 theme-text-primary"></i><span class="text-xs font-semibold text-white">' + zone.label + '</span><span class="text-[10px] text-sand-muted">' + zone.hint + '</span></div><span class="text-[10px] font-mono text-sand-muted">' + items.length + ' group' + (items.length === 1 ? '' : 's') + '</span></div>' + body;
+      }
+
+      function renderMap() {
+        document.getElementById('zoneMap').innerHTML = zones.map(function (zone) {
+          var count = groups.filter(function (group) { return group.zone === zone.id && group.visible; }).length;
+          return '<button type="button" data-zone-tab="' + zone.id + '" aria-selected="' + (state.zone === zone.id ? 'true' : 'false') + '" class="flex items-center gap-3 p-3 rounded-xl border text-left transition ' + (state.zone === zone.id ? 'theme-card-gradient border-sand-border-hover' : 'bg-black border-sand-border hover:border-sand-border-hover') + '"><div class="sand-icon-box ' + state.accent + '"><i data-lucide="' + zone.icon + '" class="w-4 h-4"></i></div><div class="flex-1 min-w-0"><div class="text-xs font-semibold text-white">' + zone.label + '</div><div class="text-[10px] text-sand-muted">' + count + ' visible groups</div></div><i data-lucide="chevron-right" class="w-4 h-4 text-sand-muted"></i></button>';
+        }).join('');
+        bindZoneTabs();
+      }
+
+      function renderGroups() {
+        document.getElementById('groupHeading').textContent = 'Groups / ' + zoneLabel(state.zone);
+        var inZone = groups.filter(function (group) { return group.zone === state.zone; });
+        document.getElementById('groupList').innerHTML = inZone.length === 0
+          ? '<div class="p-6 text-center text-[11px] text-sand-muted border border-dashed border-sand-border rounded-xl">No groups assigned here yet.</div>'
+          : inZone.map(function (group) {
+              var options = zones.map(function (zone) { return '<option value="' + zone.id + '"' + (zone.id === group.zone ? ' selected' : '') + '>' + zone.label + '</option>'; }).join('');
+              return '<div class="p-3 rounded-xl bg-black border border-sand-border space-y-3"><div class="flex items-start justify-between gap-3"><div class="flex items-center gap-2 min-w-0"><div class="sand-icon-box ' + state.accent + '"><i data-lucide="' + group.icon + '" class="w-3.5 h-3.5"></i></div><div class="min-w-0"><div class="text-xs font-semibold text-white truncate">' + group.label + '</div><div class="text-[10px] text-sand-muted">' + group.tools.length + ' tools</div></div></div><button type="button" data-toggle-group="' + group.id + '" class="sand-switch has-thumb' + (group.visible ? ' on' : '') + '" role="switch" aria-checked="' + (group.visible ? 'true' : 'false') + '" aria-label="Show ' + group.label + '"><span class="sand-switch-thumb" aria-hidden="true"></span></button></div><div class="flex flex-wrap items-center gap-2"><select aria-label="Zone for ' + group.label + '" data-zone-for="' + group.id + '" class="sand-select text-[11px] flex-1 min-w-[120px]">' + options + '</select><button type="button" title="Move group up" aria-label="Move ' + group.label + ' up" data-move-group="' + group.id + '" data-delta="-1" class="w-8 h-8 inline-flex items-center justify-center rounded-lg bg-black border border-sand-border text-sand-secondary hover:text-white hover:border-sand-border-hover transition cursor-pointer"><i data-lucide="chevron-up" class="w-3.5 h-3.5"></i></button><button type="button" title="Move group down" aria-label="Move ' + group.label + ' down" data-move-group="' + group.id + '" data-delta="1" class="w-8 h-8 inline-flex items-center justify-center rounded-lg bg-black border border-sand-border text-sand-secondary hover:text-white hover:border-sand-border-hover transition cursor-pointer"><i data-lucide="chevron-down" class="w-3.5 h-3.5"></i></button></div></div>';
+            }).join('');
+
+        document.querySelectorAll('[data-toggle-group]').forEach(function (button) {
+          button.addEventListener('click', function () {
+            var group = groups.find(function (item) { return item.id === button.getAttribute('data-toggle-group'); });
+            if (group) group.visible = !group.visible;
+            render();
+          });
+        });
+        document.querySelectorAll('[data-zone-for]').forEach(function (select) {
+          select.addEventListener('change', function () {
+            var group = groups.find(function (item) { return item.id === select.getAttribute('data-zone-for'); });
+            if (group) group.zone = select.value;
+            render();
+          });
+        });
+        document.querySelectorAll('[data-move-group]').forEach(function (button) {
+          button.addEventListener('click', function () {
+            var id = button.getAttribute('data-move-group');
+            var delta = Number(button.getAttribute('data-delta'));
+            var inZone = groups.filter(function (group) { return group.zone === state.zone; });
+            var index = inZone.findIndex(function (group) { return group.id === id; });
+            var target = index + delta;
+            if (index < 0 || target < 0 || target >= inZone.length) return;
+            var ordered = inZone.slice();
+            var moving = ordered.splice(index, 1)[0];
+            ordered.splice(target, 0, moving);
+            var ids = ordered.map(function (group) { return group.id; });
+            groups = groups.map(function (group) {
+              if (group.zone !== state.zone) return group;
+              return ordered[ids.indexOf(group.id)];
+            });
+            render();
+          });
+        });
+      }
+
+      function renderConfig() {
+        var visible = visibleGroups();
+        var config = {
+          density: state.density,
+          accent: state.accent,
+          showLabels: state.showLabels,
+          zones: zones.map(function (zone) {
+            return { id: zone.id, groups: groups.filter(function (group) { return group.zone === zone.id && group.visible; }).map(function (group) { return group.id; }) };
+          })
+        };
+        document.getElementById('configOutput').textContent = JSON.stringify(config, null, 2);
+        var stats = document.querySelectorAll('#idea-toolbars element[data="stat"]');
+        if (stats[0]) stats[0].setAttribute('value', String(visible.length));
+        if (stats[1]) stats[1].setAttribute('value', String(visible.reduce(function (total, group) { return total + group.tools.length; }, 0)));
+        if (stats[2]) stats[2].setAttribute('value', String(new Set(visible.map(function (group) { return group.zone; })).size));
+        window.SandElements.upgrade(document.querySelector('#idea-toolbars'));
+      }
+
+      function render() {
+        renderPreview();
+        renderMap();
+        renderGroups();
+        renderConfig();
+        if (window.lucide && window.lucide.createIcons) window.lucide.createIcons();
+      }
+
+      function bindZoneTabs() {
+        document.querySelectorAll('[data-zone-tab]').forEach(function (button) {
+          button.onclick = function () { state.zone = button.getAttribute('data-zone-tab'); render(); };
+        });
+      }
+
+      document.querySelectorAll('[data-density]').forEach(function (button) {
+        button.addEventListener('click', function () {
+          state.density = button.getAttribute('data-density');
+          document.querySelectorAll('[data-density]').forEach(function (item) { item.classList.toggle('active', item === button); });
+          render();
+        });
+      });
+      document.querySelectorAll('[data-accent]').forEach(function (button) {
+        button.addEventListener('click', function () {
+          state.accent = button.getAttribute('data-accent');
+          document.querySelectorAll('[data-accent]').forEach(function (item) { item.classList.toggle('border-white', item === button); item.classList.toggle('border-sand-border', item !== button); });
+          render();
+        });
+      });
+      document.getElementById('showLabels').addEventListener('click', function (event) {
+        state.showLabels = !state.showLabels;
+        event.currentTarget.classList.toggle('on', state.showLabels);
+        event.currentTarget.setAttribute('aria-checked', state.showLabels ? 'true' : 'false');
+        render();
+      });
+      document.getElementById('resetDemo').addEventListener('click', function () {
+        groups = initialGroups.map(function (group) { return Object.assign({}, group); });
+        state = { zone: 'topbar', density: 'cozy', accent: 'petal', showLabels: true };
+        document.querySelectorAll('[data-density]').forEach(function (item) { item.classList.toggle('active', item.getAttribute('data-density') === 'cozy'); });
+        document.querySelectorAll('[data-accent]').forEach(function (item) { item.classList.toggle('border-white', item.getAttribute('data-accent') === 'petal'); item.classList.toggle('border-sand-border', item.getAttribute('data-accent') !== 'petal'); });
+        var showLabelsButton = document.getElementById('showLabels');
+        showLabelsButton.classList.add('on');
+        showLabelsButton.setAttribute('aria-checked', 'true');
+        render();
+        if (window.showToast) window.showToast('Toolbar demo reset', 'lavender');
+      });
+
+      bindZoneTabs();
+      render();
+    })();
+  </script>
+</body>
+</html>

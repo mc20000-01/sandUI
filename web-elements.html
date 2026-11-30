@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>sandUI HTML Elements</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/tailwind.config.js"></script>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="assets/core.js"></script>
+  <script src="assets/element-runtime.js"></script>
+</head>
+<body data-page="web-elements" class="min-h-screen flex flex-col selection:bg-sand-lavender/30 selection:text-white">
+
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+  <div id="appHeader"></div>
+
+  <div class="flex-1 max-w-[1380px] w-full mx-auto px-4 sm:px-8 py-6 sm:py-8 grid grid-cols-1 md:grid-cols-[240px_1fr] gap-8 lg:gap-12">
+    <aside id="sidebarMenu" class="hidden md:flex flex-col justify-between gap-6"></aside>
+
+    <main class="min-w-0 space-y-9">
+      <section id="web-elements-intro" class="ui-section space-y-8">
+        <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-[11px] text-sand-muted">
+          <a href="index.html" class="hover:text-white transition">Overview</a><span>/</span>
+          <a href="components.html" class="hover:text-white transition">Build</a><span>/</span>
+          <span class="theme-text-primary">HTML Elements</span>
+        </nav>
+
+        <div class="flex items-start gap-3">
+          <div class="sand-icon-box theme-icon-active w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"><i data-lucide="code-xml" class="w-5 h-5"></i></div>
+          <div class="space-y-2">
+            <div class="text-[10.5px] uppercase tracking-[0.16em] font-mono theme-text-primary">Plain HTML toolkit</div>
+            <h1 class="text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-white">HTML Elements</h1>
+            <p class="text-sand-secondary text-[15px] max-w-3xl leading-relaxed">Define interface pieces directly in HTML with <code class="font-mono text-white">&lt;element data="button"&gt;text&lt;/element&gt;</code>. Add one script and the shared runtime turns tags into styled, accessible, interactive sandUI components.</p>
+          </div>
+        </div>
+
+        <div class="sand-card p-5 sm:p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div><h2 class="text-base font-bold text-white">Drop-in setup</h2><p class="text-xs text-sand-secondary mt-1">Works on any static or legacy HTML page.</p></div>
+            <button type="button" id="copySetup" class="sand-btn"><i data-lucide="copy" class="w-3.5 h-3.5"></i>Copy setup</button>
+          </div>
+          <pre id="setupCode" class="sand-code-block whitespace-pre-wrap font-mono text-[11px] text-sand-secondary leading-relaxed p-4 rounded-xl bg-black border border-sand-border overflow-auto">&lt;link rel="stylesheet" href="/assets/styles.css"&gt;
+&lt;script src="/assets/core.js"&gt;&lt;/script&gt;
+&lt;script src="/assets/element-runtime.js"&gt;&lt;/script&gt;
+
+&lt;element data="button" variant="primary" icon="arrow-right"&gt;Continue&lt;/element&gt;
+&lt;element data="card" title="Drop-in surface" body="No framework needed."&gt;&lt;/element&gt;
+&lt;element data="progress" value="72" label="Completion" interactive="true"&gt;&lt;/element&gt;</pre>
+        </div>
+      </section>
+
+      <section id="web-elements-actions" class="ui-section space-y-4">
+        <div><h2 class="text-lg font-bold text-white flex items-center gap-2"><i data-lucide="mouse-pointer-click" class="w-4 h-4 theme-text-primary"></i>Actions</h2><p class="text-xs text-sand-secondary mt-1">Buttons, pills, tabs and triggers backed by local interaction state.</p></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+          <div class="sand-card p-5 space-y-3 filterable-item"><div class="text-[11px] uppercase font-mono theme-text-primary">Button</div><element data="button" variant="primary" icon="arrow-right">Continue</element></div>
+          <div class="sand-card p-5 space-y-3 filterable-item"><div class="text-[11px] uppercase font-mono theme-text-primary">Pill</div><element data="pill" active="true">List view</element></div>
+          <div class="sand-card p-5 space-y-3 filterable-item"><div class="text-[11px] uppercase font-mono theme-text-primary">Tabs</div><element data="tabs" items="Overview,Activity,Settings"></element></div>
+          <div class="sand-card p-5 space-y-3 filterable-item"><div class="text-[11px] uppercase font-mono theme-text-primary">Pagination</div><element data="pagination" page="2" total="4"></element></div>
+          <div class="sand-card p-5 space-y-3 filterable-item"><div class="text-[11px] uppercase font-mono theme-text-primary">Steps</div><element data="steps" current="2"></element></div>
+          <div class="sand-card p-5 space-y-3 filterable-item"><div class="text-[11px] uppercase font-mono theme-text-primary">Toast trigger</div><element data="toast" message="Saved without leaving the page">Show toast</element></div>
+        </div>
+      </section>
+
+      <section id="web-elements-forms" class="ui-section space-y-4">
+        <div><h2 class="text-lg font-bold text-white flex items-center gap-2"><i data-lucide="text-cursor-input" class="w-4 h-4 theme-text-primary"></i>Forms</h2><p class="text-xs text-sand-secondary mt-1">Fields, selectors and value controls with shared styling.</p></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+          <div class="sand-card p-5 space-y-3 filterable-item"><div class="text-[11px] uppercase font-mono theme-text-primary">Text input</div><element data="input" label="Display name" value="sand UI"></element></div>
+          <div class="sand-card p-5 space-y-3 filterable-item"><div class="text-[11px] uppercase font-mono theme-text-primary">Combobox</div><element data="combobox" label="Runtime" options="Preact,React,Vanilla JS,Vue"></element></div>
+          <div class="sand-card p-5 space-y-3 filterable-item"><div class="text-[11px] uppercase font-mono theme-text-primary">Select</div><element data="select" label="Palette" options="Petal,Mint,Sky,Butter" value="Petal"></element></div>
+          <div class="sand-card p-5 space-y-3 filterable-item"><div class="text-[11px] uppercase font-mono theme-text-primary">Switch</div><element data="switch" label="Auto sync" checked="true"></element></div>
+          <div class="sand-card p-5 space-y-3 filterable-item"><div class="text-[11px] uppercase font-mono theme-text-primary">Checkbox</div><element data="checkbox" label="Notify me" checked="true"></element></div>
+          <div class="sand-card p-5 space-y-3 filterable-item"><div class="text-[11px] uppercase font-mono theme-text-primary">Color picker</div><element data="color-picker" value="#efbcd5"></element></div>
+        </div>
+      </section>
+
+      <section id="web-elements-feedback" class="ui-section space-y-4">
+        <div><h2 class="text-lg font-bold text-white flex items-center gap-2"><i data-lucide="bell-ring" class="w-4 h-4 theme-text-primary"></i>Feedback</h2><p class="text-xs text-sand-secondary mt-1">Status, progress and loading states.</p></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+          <div class="sand-card p-5 space-y-3 filterable-item"><div class="text-[11px] uppercase font-mono theme-text-primary">Progress</div><element data="progress" value="74" label="Build progress" interactive="true"></element></div>
+          <div class="sand-card p-5 space-y-3 filterable-item"><div class="text-[11px] uppercase font-mono theme-text-primary">Alert</div><element data="alert" tone="success" title="Theme saved" body="The palette is active everywhere."></element></div>
+          <div class="sand-card p-5 space-y-3 filterable-item"><div class="text-[11px] uppercase font-mono theme-text-primary">Badge and chip</div><div class="flex flex-wrap items-center gap-3"><element data="badge">Implemented</element><element data="chip">Petal</element></div></div>
+          <div class="sand-card p-5 space-y-3 filterable-item"><div class="text-[11px] uppercase font-mono theme-text-primary">Ring</div><element data="ring" value="68"></element></div>
+          <div class="sand-card p-5 space-y-3 filterable-item"><div class="text-[11px] uppercase font-mono theme-text-primary">Spinner</div><element data="spinner" pattern="comet" size="lg" speed="fast" label="Syncing"></element></div>
+          <div class="sand-card p-5 space-y-3 filterable-item"><div class="text-[11px] uppercase font-mono theme-text-primary">Empty state</div><element data="empty" title="No items" body="Nothing to show yet."></element></div>
+        </div>
+      </section>
+
+      <section id="web-elements-data" class="ui-section space-y-4">
+        <div><h2 class="text-lg font-bold text-white flex items-center gap-2"><i data-lucide="table-2" class="w-4 h-4 theme-text-primary"></i>Data and layout</h2><p class="text-xs text-sand-secondary mt-1">Surfaces, metrics, records and structure.</p></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+          <div class="sand-card p-5 space-y-3 filterable-item"><div class="text-[11px] uppercase font-mono theme-text-primary">Card</div><element data="card" title="Reusable surface" body="Every card shares the same radius and spacing." icon="layers"></element></div>
+          <div class="sand-card p-5 space-y-3 filterable-item"><div class="text-[11px] uppercase font-mono theme-text-primary">Stat tile</div><element data="stat" label="Elements" value="48" hint="Ready to drop in"></element></div>
+          <div class="sand-card p-5 space-y-3 filterable-item"><div class="text-[11px] uppercase font-mono theme-text-primary">Data table</div><element data="table" rows="Atlas|online|core,Nova|building|dev"></element></div>
+          <div class="sand-card p-5 space-y-3 filterable-item"><div class="text-[11px] uppercase font-mono theme-text-primary">List row</div><element data="list" title="Mint Kit" body="Component review" meta="Now" initials="MK"></element></div>
+          <div class="sand-card p-5 space-y-3 filterable-item"><div class="text-[11px] uppercase font-mono theme-text-primary">Split panels</div><element data="split-panels" start="Workspace" end="Preview"></element></div>
+          <div class="sand-card p-5 space-y-3 filterable-item"><div class="text-[11px] uppercase font-mono theme-text-primary">Code block</div><element data="code" filename="example.js" code="const value = &quot;sandUI&quot;;"></element></div>
+        </div>
+      </section>
+
+      <section id="web-elements-overlays" class="ui-section space-y-4">
+        <div><h2 class="text-lg font-bold text-white flex items-center gap-2"><i data-lucide="panels-top-left" class="w-4 h-4 theme-text-primary"></i>Overlays</h2><p class="text-xs text-sand-secondary mt-1">Hints, anchored panels, dialogs and uploads.</p></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+          <div class="sand-card p-5 space-y-3 filterable-item"><div class="text-[11px] uppercase font-mono theme-text-primary">Tooltip</div><element data="tooltip" content="Opens on hover or focus.">Target</element></div>
+          <div class="sand-card p-5 space-y-3 filterable-item"><div class="text-[11px] uppercase font-mono theme-text-primary">Popover</div><element data="popover" label="Menu" content="Anchored panel content."></element></div>
+          <div class="sand-card p-5 space-y-3 filterable-item"><div class="text-[11px] uppercase font-mono theme-text-primary">Dialog</div><element data="dialog" title="Dialog surface" body="A reusable modal surface.">Open dialog</element></div>
+          <div class="sand-card p-5 space-y-3 filterable-item"><div class="text-[11px] uppercase font-mono theme-text-primary">Search field</div><element data="search-field" placeholder="Search elements"></element></div>
+          <div class="sand-card p-5 space-y-3 filterable-item"><div class="text-[11px] uppercase font-mono theme-text-primary">File uploader</div><element data="file-uploader" label="Drop files here"></element></div>
+          <div class="sand-card p-5 space-y-3 filterable-item"><div class="text-[11px] uppercase font-mono theme-text-primary">Tree view</div><element data="tree-view" items="assets,components,shared.js,ui-kit.js"></element></div>
+        </div>
+      </section>
+
+      <section id="web-elements-spinners" class="ui-section space-y-4">
+        <div><h2 class="text-lg font-bold text-white flex items-center gap-2"><i data-lucide="loader-circle" class="w-4 h-4 theme-text-primary"></i>Spinner patterns</h2><p class="text-xs text-sand-secondary mt-1">Set <code class="font-mono text-white">pattern</code>, <code class="font-mono text-white">size</code>, <code class="font-mono text-white">speed</code>, <code class="font-mono text-white">reverse</code> and <code class="font-mono text-white">color</code> directly in HTML.</p></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+          <div class="sand-card p-5 flex flex-col items-center gap-3 filterable-item"><element data="spinner" pattern="ring" size="lg" label="Ring"></element><code class="text-[10.5px] font-mono text-sand-muted">ring</code></div>
+          <div class="sand-card p-5 flex flex-col items-center gap-3 filterable-item"><element data="spinner" pattern="orbit" size="lg" label="Orbit"></element><code class="text-[10.5px] font-mono text-sand-muted">orbit</code></div>
+          <div class="sand-card p-5 flex flex-col items-center gap-3 filterable-item"><element data="spinner" pattern="comet" size="lg" speed="fast" label="Comet"></element><code class="text-[10.5px] font-mono text-sand-muted">comet</code></div>
+          <div class="sand-card p-5 flex flex-col items-center gap-3 filterable-item"><element data="spinner" pattern="dots" size="lg" label="Dots"></element><code class="text-[10.5px] font-mono text-sand-muted">dots</code></div>
+          <div class="sand-card p-5 flex flex-col items-center gap-3 filterable-item"><element data="spinner" pattern="bars" size="lg" label="Bars"></element><code class="text-[10.5px] font-mono text-sand-muted">bars</code></div>
+          <div class="sand-card p-5 flex flex-col items-center gap-3 filterable-item"><element data="spinner" pattern="wave" size="lg" label="Wave"></element><code class="text-[10.5px] font-mono text-sand-muted">wave</code></div>
+          <div class="sand-card p-5 flex flex-col items-center gap-3 filterable-item"><element data="spinner" pattern="grid" size="lg" speed="fast" label="Grid"></element><code class="text-[10.5px] font-mono text-sand-muted">grid</code></div>
+          <div class="sand-card p-5 flex flex-col items-center gap-3 filterable-item"><element data="spinner" pattern="pulse" size="lg" label="Pulse"></element><code class="text-[10.5px] font-mono text-sand-muted">pulse</code></div>
+          <div class="sand-card p-5 flex flex-col items-center gap-3 filterable-item"><element data="spinner" pattern="spiral" size="lg" reverse="true" label="Spiral"></element><code class="text-[10.5px] font-mono text-sand-muted">spiral</code></div>
+          <div class="sand-card p-5 flex flex-col items-center gap-3 filterable-item"><element data="spinner" pattern="flip" size="lg" color="#bcefd5" label="Flip"></element><code class="text-[10.5px] font-mono text-sand-muted">flip</code></div>
+        </div>
+      </section>
+
+      <section id="web-elements-next" class="ui-section">
+        <div class="sand-card p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div><h2 class="text-sm font-bold text-white">Need the live editor?</h2><p class="text-xs text-sand-secondary mt-1">The SPA workbench includes searchable catalog, markup editing and copy actions.</p></div>
+          <div class="flex flex-wrap gap-3 text-xs">
+            <a href="/demo/web-elements" class="theme-text-primary hover:underline">Open HTML Elements workbench &rarr;</a>
+            <a href="/demo/studio" class="text-sand-secondary hover:text-white">Component Studio &rarr;</a>
+            <a href="/demo/everything" class="text-sand-secondary hover:text-white">Every Element &rarr;</a>
+            <a href="toolkit.html" class="text-sand-secondary hover:text-white">Toolkit &rarr;</a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="appFooter"></div>
+
+  <script src="assets/shell.js"></script>
+  <script>
+    (function () {
+      var button = document.getElementById('copySetup');
+      if (!button) return;
+      button.addEventListener('click', function () {
+        var code = document.getElementById('setupCode');
+        var ok = window.safeCopy ? window.safeCopy(code.textContent.trim()) : false;
+        if (window.showToast) window.showToast(ok ? 'Copied drop-in setup' : 'Copy failed. Select the code manually.', ok ? 'mint' : 'magenta');
+      });
+    })();
+  </script>
+</body>
+</html>

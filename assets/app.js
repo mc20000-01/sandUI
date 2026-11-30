@@ -1,7 +1,8 @@
 /* sandUI Preact SPA entry point. No build step: htm + Preact from esm.sh. */
 import { h, render } from 'https://esm.sh/preact@10.26.4';
-import { useState, useEffect } from 'https://esm.sh/preact@10.26.4/hooks';
+import { useState, useEffect, useRef } from 'https://esm.sh/preact@10.26.4/hooks';
 import { html, Icon, Link, Button, refreshIcons } from './app-pages/shared.js';
+import { CommandPalette } from './app-pages/ui-kit.js';
 import { OverviewPage } from './app-pages/overview.js';
 import { DevicesPage, AppsPage, AccountPage, PrimitivesPage, ExamplesPage, MoreDemosPage, IdeaDemoPage, LegacyPage } from './app-pages/basic.js';
 import { ComponentsPage } from './app-pages/components.js';
@@ -9,8 +10,11 @@ import { NavigationDemo, DashboardDemo, FilesDemo, SettingsDemo, ProfileDemo, Me
 import { IdeasPage, AdminPage } from './app-pages/ideas-admin.js';
 import { ButtonsExample, CardsExample, FormsExample, DataExample, FeedbackExample } from './app-pages/examples.js';
 import { ToolkitPage } from './app-pages/toolkit.js';
+import { StudioPage } from './app-pages/studio.js';
+import { WebElementsPage } from './app-pages/web-elements.js';
 import { ElementsPage } from './app-pages/elements.js';
 import { EverythingPage } from './app-pages/everything.js';
+import { IdeaToolbarsPage } from './app-pages/idea-toolbars.js';
 
 const ALIASES = {
   home: 'overview',
@@ -24,6 +28,11 @@ const ALIASES = {
   admin: 'admin',
   toolkit: 'toolkit',
   utils: 'toolkit',
+  studio: 'studio',
+  builder: 'studio',
+  'web-elements': 'web-elements',
+  'html-elements': 'web-elements',
+  'custom-elements': 'web-elements',
   elements: 'elements',
   ui: 'elements',
   everything: 'everything',
@@ -31,6 +40,8 @@ const ALIASES = {
   demos: 'more-demos',
   'more-demos': 'more-demos',
   'idea-demo': 'idea-demo',
+  'idea-toolbars': 'idea-toolbars',
+  'toolbar-groups': 'idea-toolbars',
   navigation: 'demo-navigation',
   dashboard: 'demo-dashboard',
   files: 'demo-files',
@@ -55,6 +66,8 @@ const PAGES = {
   components: { label: 'Components', icon: 'blocks', component: ComponentsPage, top: true },
   elements: { label: 'More Elements', icon: 'shapes', component: ElementsPage, top: true },
   toolkit: { label: 'Toolkit', icon: 'wrench', component: ToolkitPage, top: true },
+  studio: { label: 'Studio', icon: 'wand-sparkles', component: StudioPage, top: true },
+  'web-elements': { label: 'HTML Elements', icon: 'code-xml', component: WebElementsPage, top: true },
   everything: { label: 'Every Element', icon: 'layout-grid', component: EverythingPage },
   examples: { label: 'Examples', icon: 'shapes', component: ExamplesPage, top: true },
   'more-demos': { label: 'More Demos', icon: 'gallery-vertical-end', component: MoreDemosPage },
@@ -62,6 +75,7 @@ const PAGES = {
   admin: { label: 'Admin', icon: 'shield-check', component: AdminPage },
   legacy: { label: 'Original Demo', icon: 'file-code', component: LegacyPage },
   'idea-demo': { label: 'Idea Demo', icon: 'lightbulb', component: IdeaDemoPage },
+  'idea-toolbars': { label: 'Toolbar Groups', icon: 'panel-top', component: IdeaToolbarsPage },
   'example-buttons': { label: 'Buttons & Controls', icon: 'mouse-pointer-click', component: ButtonsExample },
   'example-cards': { label: 'Cards & Containers', icon: 'layout-panel-top', component: CardsExample },
   'example-forms': { label: 'Forms & Inputs', icon: 'text-cursor-input', component: FormsExample },
@@ -78,11 +92,11 @@ const PAGES = {
 };
 
 const GROUPS = [
-  { label: 'Build', keys: ['toolkit', 'elements', 'everything', 'primitives', 'components'] },
+  { label: 'Build', keys: ['toolkit', 'studio', 'web-elements', 'elements', 'everything', 'primitives', 'components'] },
   { label: 'Workspace', keys: ['overview', 'devices', 'apps', 'account'] },
   { label: 'Patterns', keys: ['examples', 'example-buttons', 'example-cards', 'example-forms', 'example-data', 'example-feedback'] },
   { label: 'Screens', keys: ['more-demos', 'demo-navigation', 'demo-dashboard', 'demo-files', 'demo-settings', 'demo-profile', 'demo-media', 'demo-chat', 'demo-kanban'] },
-  { label: 'Community', keys: ['ideas', 'admin', 'legacy'] }
+  { label: 'Community', keys: ['ideas', 'idea-toolbars', 'admin', 'legacy'] }
 ];
 
 function routeFromPath() {
@@ -109,6 +123,22 @@ function navigate(to) {
 
 window.sandNavigate = navigate;
 
+function readTheme() {
+  const key = window.activePaletteKey || 'petal';
+  const palettes = window.themePalettes || {};
+  return { key, palette: palettes[key] || palettes.petal || { name: 'Default', primary: '#efbcd5' } };
+}
+
+function useThemeState() {
+  const [theme, setTheme] = useState(readTheme);
+  useEffect(() => {
+    const update = event => setTheme({ key: event.detail.key, palette: event.detail.palette });
+    window.addEventListener('sand:themechange', update);
+    return () => window.removeEventListener('sand:themechange', update);
+  }, []);
+  return theme;
+}
+
 function NotFoundPage({ keyName }) {
   return html`
     <div class="spa-page space-y-8">
@@ -122,34 +152,140 @@ function NotFoundPage({ keyName }) {
   `;
 }
 
-function Header({ route, palette, onPalette }) {
+function Header({ route, theme, onPalette, onOpenMenu, onOpenCommand }) {
   const topKeys = Object.keys(PAGES).filter(key => PAGES[key].top);
+  const paletteKeys = ['petal', 'mint', 'sky', 'butter'];
   return html`
     <header class="sticky top-0 z-40 bg-black/80 backdrop-blur-xl border-b border-sand-border">
-      <div class="max-w-[1380px] w-full mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
-        <a href="/" onClick=${event => { event.preventDefault(); navigate('/'); }} class="flex items-center gap-2.5 flex-shrink-0">
-          <span class="w-9 h-9 rounded-xl theme-bg-primary flex items-center justify-center text-black"><${Icon} name="layers" class="w-5 h-5" /></span>
-          <span class="text-sm font-extrabold tracking-tight text-white">sandUI<span class="theme-text-primary">.</span></span>
-          <span class="hidden sm:inline-flex px-2 py-0.5 rounded-full bg-sand-pill border border-sand-border text-[10px] font-mono text-sand-muted">Preact</span>
-        </a>
+      <div class="max-w-[1380px] w-full mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2 min-w-0">
+          <button
+            type="button"
+            class="md:hidden w-9 h-9 rounded-lg border border-sand-border text-sand-secondary hover:text-white flex items-center justify-center"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            onClick=${onOpenMenu}
+          ><${Icon} name="menu" class="w-5 h-5" /></button>
+          <a href="/" onClick=${event => { event.preventDefault(); navigate('/'); }} class="flex items-center gap-2.5 flex-shrink-0">
+            <span class="w-9 h-9 rounded-xl theme-bg-primary flex items-center justify-center text-black"><${Icon} name="layers" class="w-5 h-5" /></span>
+            <span class="text-sm font-extrabold tracking-tight text-white">sandUI<span class="theme-text-primary">.</span></span>
+            <span class="hidden sm:inline-flex px-2 py-0.5 rounded-full bg-sand-pill border border-sand-border text-[10px] font-mono text-sand-muted">Preact</span>
+          </a>
+        </div>
 
-        <nav class="hidden lg:flex items-center gap-0.5">
+        <nav class="hidden lg:flex items-center gap-0.5 overflow-x-auto" aria-label="Primary navigation">
           ${topKeys.map(key => html`
-            <a key=${key} href=${hrefFor(key)} onClick=${event => { event.preventDefault(); navigate(hrefFor(key)); }} class=${'px-3 py-1.5 rounded-lg text-sm font-medium transition ' + (route === key ? 'bg-sand-pill text-white' : 'text-sand-secondary hover:text-white')}>${PAGES[key].label}</a>
+            <a key=${key} href=${hrefFor(key)} onClick=${event => { event.preventDefault(); navigate(hrefFor(key)); }} aria-current=${route === key ? 'page' : null} class=${'whitespace-nowrap px-2.5 py-1.5 rounded-lg text-[13px] font-medium transition ' + (route === key ? 'bg-sand-pill text-white' : 'text-sand-secondary hover:text-white')}>${PAGES[key].label}</a>
           `)}
         </nav>
 
-        <div class="flex items-center gap-2">
-          <div class="hidden sm:flex items-center gap-1 p-1 rounded-xl bg-sand-surface border border-sand-border">
-            ${['petal', 'mint', 'sky', 'butter'].map(key => html`
-              <button key=${key} title=${key} onClick=${() => onPalette(key)} class=${'w-6 h-6 rounded-lg border transition cursor-pointer ' + (palette === key ? 'border-white scale-110' : 'border-transparent hover:border-sand-borderHover')} style=${'background:' + (window.themePalettes[key] || {}).primary}></button>
-            `)}
+        <div class="flex items-center gap-2 flex-shrink-0">
+          <button
+            type="button"
+            onClick=${onOpenCommand}
+            class="hidden md:flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-sand-surface border border-sand-border text-[11px] text-sand-secondary hover:text-white transition"
+            aria-label="Open command palette"
+          >
+            <${Icon} name="search" class="w-3.5 h-3.5" /><span class="hidden xl:inline">Search</span>
+            <kbd class="hidden xl:inline text-[9px] font-mono text-sand-muted border border-sand-border rounded px-1">Ctrl K</kbd>
+          </button>
+          <div class="hidden sm:flex items-center gap-1 p-1 rounded-xl bg-sand-surface border border-sand-border" role="group" aria-label="Theme palette">
+            ${paletteKeys.map(key => {
+              const item = (window.themePalettes || {})[key] || {};
+              return html`
+                <button
+                  key=${key}
+                  type="button"
+                  title=${item.name || key}
+                  aria-label=${'Use ' + (item.name || key) + ' theme'}
+                  aria-pressed=${theme.key === key ? 'true' : 'false'}
+                  data-theme-btn=${key}
+                  onClick=${() => onPalette(key)}
+                  class=${'w-6 h-6 rounded-lg border transition cursor-pointer ' + (theme.key === key ? 'border-white scale-110' : 'border-transparent hover:border-sand-borderHover')}
+                  style=${'background:' + item.primary}
+                ></button>
+              `;
+            })}
           </div>
           <${Link} to="/demo/ideas" class="hidden sm:inline-flex px-3 py-1.5 rounded-lg text-xs font-semibold theme-bg-primary hover:brightness-105 transition">Ideas</${Link}>
-          <${Link} to="/demo/admin" class="hidden md:inline-flex px-3 py-1.5 rounded-lg text-xs font-semibold bg-sand-surface border border-sand-border text-sand-secondary hover:text-white transition">Admin</${Link}>
+          <${Link} to="/demo/admin" class="hidden lg:inline-flex px-3 py-1.5 rounded-lg text-xs font-semibold bg-sand-surface border border-sand-border text-sand-secondary hover:text-white transition">Admin</${Link}>
         </div>
       </div>
     </header>
+  `;
+}
+
+function MobileDrawer({ open, onClose, route, theme, onPalette }) {
+  const closeRef = useRef(null);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    if (closeRef.current) closeRef.current.focus();
+    const onKey = event => { if (event.key === 'Escape' && onClose) onClose(); };
+    document.addEventListener('keydown', onKey);
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.body.style.overflow = '';
+    };
+  }, [open, onClose]);
+
+  if (!open) return null;
+  const paletteKeys = ['petal', 'mint', 'sky', 'butter', 'custom'];
+
+  return html`
+    <div class="fixed inset-0 z-50 md:hidden" role="presentation">
+      <div class="sand-drawer-backdrop" onClick=${onClose} aria-hidden="true"></div>
+      <aside class="sand-mobile-drawer" role="dialog" aria-modal="true" aria-label="Navigation menu">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2 text-sm font-extrabold text-white"><${Icon} name="layers" class="w-4 h-4 theme-text-primary" />sandUI</div>
+          <button ref=${closeRef} type="button" class="sand-chip-remove" aria-label="Close navigation menu" onClick=${onClose}><${Icon} name="x" class="w-4 h-4" /></button>
+        </div>
+
+        <nav class="sand-drawer-nav" aria-label="Mobile navigation">
+          ${GROUPS.map(group => html`
+            <div key=${group.label} class="sand-drawer-group">
+              <div class="px-3 pb-1 text-[10.5px] uppercase tracking-wide font-mono text-sand-muted">${group.label}</div>
+              ${group.keys.filter(key => PAGES[key]).map(key => html`
+                <a
+                  key=${key}
+                  href=${hrefFor(key)}
+                  class=${'sand-drawer-link ' + (route === key ? 'active' : '')}
+                  aria-current=${route === key ? 'page' : null}
+                  onClick=${event => { event.preventDefault(); if (onClose) onClose(); navigate(hrefFor(key)); }}
+                ><${Icon} name=${PAGES[key].icon} class="w-4 h-4" /><span>${PAGES[key].label}</span></a>
+              `)}
+            </div>
+          `)}
+        </nav>
+
+        <div class="sand-card p-3 space-y-3">
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="text-sand-muted">Active theme</span>
+            <span class="font-semibold theme-text-primary" data-active-theme-label>${theme.palette.name}</span>
+          </div>
+          <div class="sand-theme-selector" role="group" aria-label="Choose theme">
+            ${paletteKeys.map(key => {
+              const item = (window.themePalettes || {})[key] || {};
+              const color = key === 'custom' ? ((window.generatedTheme || {}).primary || theme.palette.primary) : item.primary;
+              return html`
+                <button
+                  key=${key}
+                  type="button"
+                  class="sand-theme-option"
+                  style=${'background:' + color}
+                  title=${item.name || 'Custom theme'}
+                  aria-label=${'Use ' + (item.name || 'custom') + ' theme'}
+                  aria-pressed=${theme.key === key ? 'true' : 'false'}
+                  data-theme-btn=${key}
+                  onClick=${() => onPalette(key)}
+                ></button>
+              `;
+            })}
+          </div>
+        </div>
+      </aside>
+    </div>
   `;
 }
 
@@ -187,7 +323,7 @@ function Sidebar({ route, query, onQuery }) {
 }
 
 function Footer() {
-  const keys = ['overview', 'toolkit', 'everything', 'elements', 'components', 'examples', 'more-demos', 'ideas', 'admin'];
+  const keys = ['overview', 'toolkit', 'studio', 'web-elements', 'everything', 'elements', 'components', 'examples', 'more-demos', 'ideas', 'admin'];
   return html`
     <footer class="max-w-[1380px] w-full mx-auto px-4 sm:px-8 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 text-xs text-sand-secondary">
       <div class="space-y-2">
@@ -203,12 +339,16 @@ function Footer() {
 
 function App() {
   const [route, setRoute] = useState(routeFromPath());
-  const [palette, setPalette] = useState('petal');
   const [query, setQuery] = useState('');
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [commandOpen, setCommandOpen] = useState(false);
+  const theme = useThemeState();
 
   useEffect(() => {
     const update = () => {
       setRoute(routeFromPath());
+      setMenuOpen(false);
+      setCommandOpen(false);
       window.scrollTo({ top: 0, behavior: 'auto' });
     };
     window.addEventListener('popstate', update);
@@ -220,13 +360,45 @@ function App() {
   }, []);
 
   useEffect(() => {
+    const onKey = event => {
+      const target = event.target;
+      const typing = target && /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName);
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        setCommandOpen(open => !open);
+        return;
+      }
+      if (event.key === 'Escape' && commandOpen) setCommandOpen(false);
+      if (event.key === '/' && !typing && !commandOpen && !menuOpen) {
+        event.preventDefault();
+        setCommandOpen(true);
+      }
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [commandOpen, menuOpen]);
+
+  useEffect(() => {
     refreshIcons();
   });
 
   const choosePalette = key => {
     if (window.setThemePalette) window.setThemePalette(key);
-    setPalette(key);
   };
+
+  const commandItems = Object.keys(PAGES).map(key => ({
+    label: PAGES[key].label,
+    description: 'Open the ' + PAGES[key].label + ' page',
+    icon: PAGES[key].icon,
+    href: hrefFor(key),
+    hint: key
+  })).concat(['petal', 'mint', 'sky', 'butter'].map(key => ({
+    label: 'Theme: ' + ((window.themePalettes || {})[key] || {}).name,
+    description: 'Switch the whole interface to this palette',
+    icon: 'palette',
+    hint: 'theme',
+    action: () => choosePalette(key)
+  })));
 
   const page = PAGES[route];
   const PageComponent = page ? page.component : NotFoundPage;
@@ -234,7 +406,21 @@ function App() {
   return html`
     <div class="min-h-screen flex flex-col bg-black text-white">
       <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
-      <${Header} route=${route} palette=${palette} onPalette=${choosePalette} />
+      <${Header}
+        route=${route}
+        theme=${theme}
+        onPalette=${choosePalette}
+        onOpenMenu=${() => setMenuOpen(true)}
+        onOpenCommand=${() => setCommandOpen(true)}
+      />
+      <${MobileDrawer}
+        open=${menuOpen}
+        onClose=${() => setMenuOpen(false)}
+        route=${route}
+        theme=${theme}
+        onPalette=${choosePalette}
+      />
+      <${CommandPalette} open=${commandOpen} onClose=${() => setCommandOpen(false)} items=${commandItems} />
       <div class="flex-1 max-w-[1380px] w-full mx-auto px-4 sm:px-8 py-6 sm:py-8 grid grid-cols-1 md:grid-cols-[240px_1fr] gap-8 lg:gap-12">
         <${Sidebar} route=${route} query=${query} onQuery=${setQuery} />
         <main class="min-w-0">

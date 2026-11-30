@@ -96,6 +96,36 @@
           </div>
         </div>
       </section>
+
+      <section id="shared-runtime" class="ui-section space-y-4">
+        <div><h2 class="text-lg font-bold text-white">Shared HTML elements</h2><p class="text-xs text-sand-secondary mt-1">Rendered in place by assets/element-runtime.js with the same tokens as the SPA.</p></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+          <div class="sand-card p-5 space-y-3 filterable-item">
+            <div class="text-[11px] uppercase font-mono theme-text-primary">Avatar</div>
+            <element data="avatar" label="SU" size="md" presence="true"></element>
+          </div>
+          <div class="sand-card p-5 space-y-3 filterable-item">
+            <div class="text-[11px] uppercase font-mono theme-text-primary">List row</div>
+            <element data="list" title="sandUI team" body="Typing..." meta="Now" initials="SU"></element>
+          </div>
+          <div class="sand-card p-5 space-y-3 filterable-item">
+            <div class="text-[11px] uppercase font-mono theme-text-primary">Input</div>
+            <element data="input" label="Message" placeholder="Write a message"></element>
+          </div>
+          <div class="sand-card p-5 space-y-3 filterable-item">
+            <div class="text-[11px] uppercase font-mono theme-text-primary">Toast</div>
+            <element data="toast" message="Message sent">Send</element>
+          </div>
+          <div class="sand-card p-5 space-y-3 filterable-item">
+            <div class="text-[11px] uppercase font-mono theme-text-primary">Badge</div>
+            <element data="badge" accent="true">New</element>
+          </div>
+          <div class="sand-card p-5 space-y-3 filterable-item">
+            <div class="text-[11px] uppercase font-mono theme-text-primary">Spinner</div>
+            <element data="spinner" pattern="dots" size="lg" label="Sending"></element>
+          </div>
+        </div>
+      </section>
     </main>
   </div>
 
@@ -103,6 +133,7 @@
   <div id="appFooter"></div>
 
   <script src="assets/core.js"></script>
+  <script src="assets/element-runtime.js"></script>
   <script src="assets/shell.js"></script>
   <script src="assets/pages/demos.js"></script>
 </body>

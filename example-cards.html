@@ -179,6 +179,36 @@
           </div>
         </div>
       </section>
+
+      <section id="shared-runtime" class="ui-section space-y-4">
+        <div><h2 class="text-lg font-bold text-white">Shared HTML elements</h2><p class="text-xs text-sand-secondary mt-1">Rendered in place by assets/element-runtime.js with the same tokens as the SPA.</p></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+          <div class="sand-card p-5 space-y-3 filterable-item">
+            <div class="text-[11px] uppercase font-mono theme-text-primary">Card</div>
+            <element data="card" title="Nested surface" body="The same radius and border as every card." icon="layout-panel-top"></element>
+          </div>
+          <div class="sand-card p-5 space-y-3 filterable-item">
+            <div class="text-[11px] uppercase font-mono theme-text-primary">Stat tile</div>
+            <element data="stat" label="Sessions" value="8" hint="Two active"></element>
+          </div>
+          <div class="sand-card p-5 space-y-3 filterable-item">
+            <div class="text-[11px] uppercase font-mono theme-text-primary">File tile</div>
+            <element data="file" label="tokens.css" body="Shared variables"></element>
+          </div>
+          <div class="sand-card p-5 space-y-3 filterable-item">
+            <div class="text-[11px] uppercase font-mono theme-text-primary">List row</div>
+            <element data="list" title="Recent activity" body="Theme updated" meta="Now" initials="RA"></element>
+          </div>
+          <div class="sand-card p-5 space-y-3 filterable-item">
+            <div class="text-[11px] uppercase font-mono theme-text-primary">Empty state</div>
+            <element data="empty" title="No folders" body="Add a folder to get started."></element>
+          </div>
+          <div class="sand-card p-5 space-y-3 filterable-item">
+            <div class="text-[11px] uppercase font-mono theme-text-primary">Badge</div>
+            <element data="badge" accent="true">Surface</element>
+          </div>
+        </div>
+      </section>
     </main>
   </div>
 
@@ -186,6 +216,7 @@
   <div id="appFooter"></div>
 
   <script src="assets/core.js"></script>
+  <script src="assets/element-runtime.js"></script>
   <script src="assets/shell.js"></script>
   <script src="assets/pages/examples.js"></script>
 </body>

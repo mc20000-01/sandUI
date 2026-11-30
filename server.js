@@ -13,7 +13,7 @@
    PATCH /api/ideas?id=...        -> admin sets status: submitted, demo or implemented
    DELETE /api/ideas?id=...       -> remove one of your own ideas
    GET /api/admin/status          -> admin claim and session status
-   POST /api/admin/login          -> log in as admin/1112 from the admin IP
+   POST /api/admin/login          -> log in with env-configured credentials
    POST /api/admin/logout         -> clear the admin session
    GET /api/admin/ideas           -> all ideas, admin session required
    GET /api/admin/bans            -> list banned IPs, admin session required
@@ -92,8 +92,39 @@ const ADMIN_FILE = path.join(DATA_DIR, 'admin.json');
 const IDEA_LIMIT = 5;
 const IDEA_MAX_CHARS = 400;
 const IDEA_STATUSES = ['submitted', 'demo', 'implemented'];
-const ADMIN_USERNAME = 'admin';
-const ADMIN_PASSWORD = '1112';
+const ADMIN_USERNAME = process.env.SANDUI_ADMIN_USER || 'admin';
+const SECURE_COOKIES = process.env.SANDUI_SECURE_COOKIES === '1' || process.env.NODE_ENV === 'production';
+const TRUSTED_PROXIES = new Set(String(process.env.SANDUI_TRUST_PROXY || '')
+  .split(',').map(item => normalizeIp(item)).filter(ip => ip && ip !== 'unknown'));
+
+/* Secrets come from the environment only. Prefer a SHA-256 digest; a plain
+   password is accepted for local development but is never written to disk. */
+function sha256Buffer(value) {
+  return crypto.createHash('sha256').update(String(value), 'utf8').digest();
+}
+
+function envPasswordDigest() {
+  const hash = process.env.SANDUI_ADMIN_PASSWORD_SHA256;
+  if (hash && /^[0-9a-f]{64}$/i.test(hash.trim())) return Buffer.from(hash.trim(), 'hex');
+  const plain = process.env.SANDUI_ADMIN_PASSWORD;
+  return plain ? sha256Buffer(plain) : null;
+}
+
+const ADMIN_PASSWORD_DIGEST = envPasswordDigest();
+
+function constantTimeEqual(left, right) {
+  const a = Buffer.isBuffer(left) ? left : Buffer.from(String(left), 'utf8');
+  const b = Buffer.isBuffer(right) ? right : Buffer.from(String(right), 'utf8');
+  if (a.length !== b.length) return false;
+  return crypto.timingSafeEqual(a, b);
+}
+
+function verifyAdminCredentials(username, password) {
+  if (!ADMIN_PASSWORD_DIGEST) return false;
+  const userOk = constantTimeEqual(String(username || ''), ADMIN_USERNAME);
+  const passOk = constantTimeEqual(sha256Buffer(password || ''), ADMIN_PASSWORD_DIGEST);
+  return userOk && passOk;
+}
 
 function log(message) {
   console.log('[' + new Date().toISOString() + '] ' + message);
@@ -177,9 +208,12 @@ function normalizeIp(raw) {
 }
 
 function clientIp(req) {
+  const socketIp = normalizeIp(req.socket.remoteAddress);
   const forwarded = req.headers['x-forwarded-for'];
-  const raw = forwarded ? String(forwarded).split(',')[0].trim() : req.socket.remoteAddress;
-  return normalizeIp(raw);
+  if (forwarded && TRUSTED_PROXIES.has(socketIp)) {
+    return normalizeIp(String(forwarded).split(',')[0].trim());
+  }
+  return socketIp;
 }
 
 function loadIdeaStore() {
@@ -204,9 +238,33 @@ function saveIdeaStore(store) {
 }
 
 /* The first IP that successfully submits an idea becomes the admin IP.
-   Login is admin/1112 from that IP. Sessions are kept in memory only. */
+   Login uses env-configured credentials from any IP. Sessions are memory only. */
 const ADMIN_SESSION_SECONDS = 8 * 60 * 60;
+const LOGIN_WINDOW_MS = 15 * 60 * 1000;
+const LOGIN_MAX_ATTEMPTS = 5;
 const adminSessions = new Map();
+const loginAttempts = new Map();
+
+function loginAttemptState(ip) {
+  const now = Date.now();
+  const state = loginAttempts.get(ip);
+  if (!state || state.resetAt <= now) return { count: 0, resetAt: now + LOGIN_WINDOW_MS };
+  return state;
+}
+
+function loginIsThrottled(ip) {
+  return loginAttemptState(ip).count >= LOGIN_MAX_ATTEMPTS;
+}
+
+function recordLoginFailure(ip) {
+  const state = loginAttemptState(ip);
+  state.count += 1;
+  loginAttempts.set(ip, state);
+}
+
+function clearLoginFailures(ip) {
+  loginAttempts.delete(ip);
+}
 
 /* ---------- Banned IP addresses ---------- */
 const BANS_FILE = path.join(DATA_DIR, 'bans.json');
@@ -358,16 +416,20 @@ function validAdminSession(req) {
   return session;
 }
 
+function cookieFlags(maxAge) {
+  return '; Path=/; HttpOnly; SameSite=Lax' + (SECURE_COOKIES ? '; Secure' : '') + '; Max-Age=' + maxAge;
+}
+
 function createAdminSession(req) {
   const token = crypto.randomBytes(24).toString('hex');
   adminSessions.set(token, { ip: clientIp(req), expires: Date.now() + ADMIN_SESSION_SECONDS * 1000 });
-  return 'sandui_admin=' + token + '; Path=/; HttpOnly; SameSite=Lax; Max-Age=' + ADMIN_SESSION_SECONDS;
+  return 'sandui_admin=' + token + cookieFlags(ADMIN_SESSION_SECONDS);
 }
 
 function clearAdminSession(req) {
   const token = adminToken(req);
   if (token) adminSessions.delete(token);
-  return 'sandui_admin=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0';
+  return 'sandui_admin=;' + cookieFlags(0);
 }
 
 function allIdeasPayload(store) {
@@ -416,14 +478,21 @@ function handleAdmin(req, res, rest, query) {
         return;
       }
       const value = result.value || {};
-      if (value.username !== ADMIN_USERNAME || value.password !== ADMIN_PASSWORD) {
-        sendJson(res, 401, { ok: false, error: 'Incorrect username or password' });
+      const attemptIp = clientIp(req);
+      if (loginIsThrottled(attemptIp)) {
+        sendJson(res, 429, { ok: false, error: 'Too many login attempts. Try again in 15 minutes.' });
+        return;
+      }
+      if (!ADMIN_PASSWORD_DIGEST || !verifyAdminCredentials(value.username, value.password)) {
+        recordLoginFailure(attemptIp);
+        sendJson(res, 401, { ok: false, error: ADMIN_PASSWORD_DIGEST ? 'Incorrect username or password' : 'Admin login is not configured on this server' });
         return;
       }
       if (!config.ip) {
         sendJson(res, 403, { ok: false, error: 'No admin IP yet. The next IP to submit an idea becomes admin.' });
         return;
       }
+      clearLoginFailures(attemptIp);
       sendJson(res, 200, {
         ok: true,
         username: ADMIN_USERNAME,
@@ -611,7 +680,7 @@ function handleIdeas(req, res, query) {
       const payload = Object.assign({ ok: true, idea: idea }, ideaPayload(req, store));
       payload.adminClaimed = claimed || Boolean(ensureAdminClaim().ip);
       payload.isAdminIp = ensureAdminClaim().ip === ip;
-      if (claimed) payload.adminNotice = 'This IP is now admin. Log in with admin/1112 on the Admin page.';
+      if (claimed) payload.adminNotice = 'This IP is now admin. Sign in on the Admin page with the server-configured credentials.';
       sendJson(res, 201, payload);
     }, unlimited ? 2 * 1024 * 1024 : 16384);
     return;
@@ -857,6 +926,13 @@ server.on('error', err => {
   console.error('Server failed to start:', err.message);
   process.exitCode = 1;
 });
+
+if (!ADMIN_PASSWORD_DIGEST) {
+  log('WARNING: admin login is disabled. Set SANDUI_ADMIN_PASSWORD or SANDUI_ADMIN_PASSWORD_SHA256.');
+}
+if (TRUSTED_PROXIES.size === 0) {
+  log('Proxy note: x-forwarded-for is ignored unless SANDUI_TRUST_PROXY lists trusted addresses.');
+}
 
 ensureAdminClaim();
 

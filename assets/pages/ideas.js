@@ -69,7 +69,7 @@ function renderIdeas(data) {
         : 'You can still submit ' + data.remaining + ' idea' + (data.remaining === 1 ? '' : 's') + ' from this IP address.';
     }
     if (data.isAdminIp) {
-      status.textContent += ' This IP is admin. Open the Admin page and sign in with admin/1112 to see all ideas.';
+      status.textContent += ' This IP is admin. Open the Admin page and sign in with the server-configured credentials to see all ideas.';
     } else if (!data.adminClaimed) {
       status.textContent += ' The next IP to submit an idea becomes admin.';
     }

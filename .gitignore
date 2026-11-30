@@ -2,4 +2,6 @@ server.pid
 server.log
 data/
 node_modules/
+__pycache__/
+*.pyc
 *.tmp

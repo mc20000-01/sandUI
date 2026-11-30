@@ -199,7 +199,41 @@
             <a href="devices.html" class="sand-card sand-card-interactive p-5 space-y-2"><div class="sand-icon-box mint"><i data-lucide="server" class="w-4 h-4"></i></div><div class="text-sm font-semibold text-white">Devices & Nodes</div><p class="text-xs text-sand-secondary">Toggle live node state and forward ports.</p></a>
             <a href="components.html" class="sand-card sand-card-interactive p-5 space-y-2"><div class="sand-icon-box petal"><i data-lucide="blocks" class="w-4 h-4"></i></div><div class="text-sm font-semibold text-white">Component Library</div><p class="text-xs text-sand-secondary">Tabs, gauges, chips and authoring rules.</p></a>
             <a href="primitives.html" class="sand-card sand-card-interactive p-5 space-y-2"><div class="sand-icon-box lavender"><i data-lucide="sliders-horizontal" class="w-4 h-4"></i></div><div class="text-sm font-semibold text-white">UI Primitives</div><p class="text-xs text-sand-secondary">Tokens, radii and ready-made swatches.</p></a>
-            <a href="examples.html" class="sand-card sand-card-interactive p-5 space-y-2"><div class="sand-icon-box sky"><i data-lucide="shapes" class="w-4 h-4"></i></div><div class="text-sm font-semibold text-white">Example Gallery</div><p class="text-xs text-sand-secondary">Five linked pages of working patterns.</p></a>
+            <a href="toolkit.html" class="sand-card sand-card-interactive p-5 space-y-2"><div class="sand-icon-box butter"><i data-lucide="wrench" class="w-4 h-4"></i></div><div class="text-sm font-semibold text-white">Toolkit</div><p class="text-xs text-sand-secondary">Snippets, tokens and route probes.</p></a>
+            <a href="studio.html" class="sand-card sand-card-interactive p-5 space-y-2"><div class="sand-icon-box petal"><i data-lucide="wand-sparkles" class="w-4 h-4"></i></div><div class="text-sm font-semibold text-white">Studio</div><p class="text-xs text-sand-secondary">Inspect props and export runnable code.</p></a>
+            <a href="web-elements.html" class="sand-card sand-card-interactive p-5 space-y-2"><div class="sand-icon-box sky"><i data-lucide="code-xml" class="w-4 h-4"></i></div><div class="text-sm font-semibold text-white">HTML Elements</div><p class="text-xs text-sand-secondary">Drop-in elements with one shared script.</p></a>
+            <a href="everything.html" class="sand-card sand-card-interactive p-5 space-y-2"><div class="sand-icon-box lavender"><i data-lucide="layout-grid" class="w-4 h-4"></i></div><div class="text-sm font-semibold text-white">Every Element</div><p class="text-xs text-sand-secondary">One instance of each core specimen.</p></a>
+            <a href="examples.html" class="sand-card sand-card-interactive p-5 space-y-2"><div class="sand-icon-box mint"><i data-lucide="shapes" class="w-4 h-4"></i></div><div class="text-sm font-semibold text-white">Example Gallery</div><p class="text-xs text-sand-secondary">Five linked pages of working patterns.</p></a>
+          </div>
+        </div>
+      </section>
+
+      <section id="shared-runtime" class="ui-section space-y-4">
+        <div><h2 class="text-lg font-bold text-white">Shared HTML elements</h2><p class="text-xs text-sand-secondary mt-1">Rendered in place by assets/element-runtime.js with the same tokens as the SPA.</p></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+          <div class="sand-card p-5 space-y-3 filterable-item">
+            <div class="text-[11px] uppercase font-mono theme-text-primary">Button</div>
+            <element data="button" variant="primary" icon="arrow-right">Explore</element>
+          </div>
+          <div class="sand-card p-5 space-y-3 filterable-item">
+            <div class="text-[11px] uppercase font-mono theme-text-primary">Badge</div>
+            <element data="badge" accent="true">OLED ready</element>
+          </div>
+          <div class="sand-card p-5 space-y-3 filterable-item">
+            <div class="text-[11px] uppercase font-mono theme-text-primary">Stat tile</div>
+            <element data="stat" label="Palettes" value="4" hint="Switchable accents"></element>
+          </div>
+          <div class="sand-card p-5 space-y-3 filterable-item">
+            <div class="text-[11px] uppercase font-mono theme-text-primary">Progress</div>
+            <element data="progress" value="76" label="Theme coverage"></element>
+          </div>
+          <div class="sand-card p-5 space-y-3 filterable-item">
+            <div class="text-[11px] uppercase font-mono theme-text-primary">Loading</div>
+            <element data="spinner" pattern="ring" size="lg" label="Rendering"></element>
+          </div>
+          <div class="sand-card p-5 space-y-3 filterable-item">
+            <div class="text-[11px] uppercase font-mono theme-text-primary">Toast</div>
+            <element data="toast" message="Shared runtime is active">Show toast</element>
           </div>
         </div>
       </section>
@@ -209,6 +243,7 @@
   <div id="appFooter"></div>
 
   <script src="assets/core.js"></script>
+  <script src="assets/element-runtime.js"></script>
   <script src="assets/shell.js"></script>
   <script src="assets/pages/overview.js"></script>
 </body>

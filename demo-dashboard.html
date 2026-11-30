@@ -123,6 +123,36 @@
           </div>
         </div>
       </section>
+
+      <section id="shared-runtime" class="ui-section space-y-4">
+        <div><h2 class="text-lg font-bold text-white">Shared HTML elements</h2><p class="text-xs text-sand-secondary mt-1">Rendered in place by assets/element-runtime.js with the same tokens as the SPA.</p></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+          <div class="sand-card p-5 space-y-3 filterable-item">
+            <div class="text-[11px] uppercase font-mono theme-text-primary">Stat tile</div>
+            <element data="stat" label="Throughput" value="128" hint="Last 24 hours"></element>
+          </div>
+          <div class="sand-card p-5 space-y-3 filterable-item">
+            <div class="text-[11px] uppercase font-mono theme-text-primary">Progress</div>
+            <element data="progress" value="68" label="Build progress"></element>
+          </div>
+          <div class="sand-card p-5 space-y-3 filterable-item">
+            <div class="text-[11px] uppercase font-mono theme-text-primary">Ring</div>
+            <element data="ring" value="68"></element>
+          </div>
+          <div class="sand-card p-5 space-y-3 filterable-item">
+            <div class="text-[11px] uppercase font-mono theme-text-primary">Spinner</div>
+            <element data="spinner" pattern="grid" size="lg" label="Refreshing metrics"></element>
+          </div>
+          <div class="sand-card p-5 space-y-3 filterable-item">
+            <div class="text-[11px] uppercase font-mono theme-text-primary">List row</div>
+            <element data="list" title="Release 1.4" body="Deployed to edge" meta="Now" initials="R4"></element>
+          </div>
+          <div class="sand-card p-5 space-y-3 filterable-item">
+            <div class="text-[11px] uppercase font-mono theme-text-primary">Button</div>
+            <element data="button" variant="secondary" icon="refresh-cw">Refresh</element>
+          </div>
+        </div>
+      </section>
     </main>
   </div>
 
@@ -130,6 +160,7 @@
   <div id="appFooter"></div>
 
   <script src="assets/core.js"></script>
+  <script src="assets/element-runtime.js"></script>
   <script src="assets/shell.js"></script>
   <script src="assets/pages/demos.js"></script>
 </body>

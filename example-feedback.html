@@ -158,6 +158,36 @@
           </div>
         </div>
       </section>
+
+      <section id="shared-runtime" class="ui-section space-y-4">
+        <div><h2 class="text-lg font-bold text-white">Shared HTML elements</h2><p class="text-xs text-sand-secondary mt-1">Rendered in place by assets/element-runtime.js with the same tokens as the SPA.</p></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+          <div class="sand-card p-5 space-y-3 filterable-item">
+            <div class="text-[11px] uppercase font-mono theme-text-primary">Info alert</div>
+            <element data="alert" tone="info" title="Heads up" body="A short status message."></element>
+          </div>
+          <div class="sand-card p-5 space-y-3 filterable-item">
+            <div class="text-[11px] uppercase font-mono theme-text-primary">Success alert</div>
+            <element data="alert" tone="success" title="Saved" body="Your change is live."></element>
+          </div>
+          <div class="sand-card p-5 space-y-3 filterable-item">
+            <div class="text-[11px] uppercase font-mono theme-text-primary">Skeleton</div>
+            <element data="skeleton"></element>
+          </div>
+          <div class="sand-card p-5 space-y-3 filterable-item">
+            <div class="text-[11px] uppercase font-mono theme-text-primary">Spinner</div>
+            <element data="spinner" pattern="comet" size="lg" speed="fast" label="Syncing"></element>
+          </div>
+          <div class="sand-card p-5 space-y-3 filterable-item">
+            <div class="text-[11px] uppercase font-mono theme-text-primary">Toast</div>
+            <element data="toast" message="Saved without leaving the page">Show toast</element>
+          </div>
+          <div class="sand-card p-5 space-y-3 filterable-item">
+            <div class="text-[11px] uppercase font-mono theme-text-primary">Empty state</div>
+            <element data="empty" title="Nothing here" body="New items appear here."></element>
+          </div>
+        </div>
+      </section>
     </main>
   </div>
 
@@ -165,6 +195,7 @@
   <div id="appFooter"></div>
 
   <script src="assets/core.js"></script>
+  <script src="assets/element-runtime.js"></script>
   <script src="assets/shell.js"></script>
   <script src="assets/pages/examples.js"></script>
 </body>

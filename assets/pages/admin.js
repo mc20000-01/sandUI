@@ -1,7 +1,7 @@
 /* ==========================================================================
    Admin idea review page
    The admin IP is claimed by the first IP that successfully submits an idea.
-   Login is admin/1112 from that IP. All API calls use absolute /api paths so
+   Login uses server-configured credentials. All API calls use absolute /api paths so
    this page works from /, /demo/admin and /files/admin.html.
    ========================================================================== */
 
@@ -46,7 +46,7 @@ function renderAdminStatus(data) {
     if (!data.adminClaimed) {
       hint.textContent = 'No admin IP yet. The next IP to submit an idea becomes admin.';
     } else if (!data.authenticated) {
-      hint.textContent = 'The admin claim belongs to the first idea submitter. Sign in with admin/1112 from any IP to see all ideas.';
+      hint.textContent = 'The admin claim belongs to the first idea submitter. Sign in with the server-configured credentials from any IP to see all ideas.';
     } else {
       hint.textContent = 'Admin session active. All ideas from every IP are listed below.';
     }

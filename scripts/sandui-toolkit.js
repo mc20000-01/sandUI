@@ -9,7 +9,7 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const BASE = (process.env.SANDUI_URL || 'http://localhost:4548').replace(/\/+$/, '');
 const ADMIN_USER = process.env.SANDUI_ADMIN_USER || 'admin';
-const ADMIN_PASS = process.env.SANDUI_ADMIN_PASS || '1112';
+const ADMIN_PASS = process.env.SANDUI_ADMIN_PASSWORD || process.env.SANDUI_ADMIN_PASS || '';
 
 const SNIPPET_KINDS = ['button', 'card', 'input', 'badge', 'switch', 'progress', 'toast', 'avatar', 'chip', 'link', 'alert'];
 
@@ -127,6 +127,9 @@ function printRoutes(results) {
 }
 
 async function adminCookie() {
+  if (!ADMIN_PASS) {
+    throw new Error('Set SANDUI_ADMIN_PASSWORD before running admin commands');
+  }
   const result = await request('/api/admin/login', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -338,9 +341,10 @@ function help() {
   console.log('  new-page <slug> "Title"               Scaffold SPA and legacy page files.');
   console.log('');
   console.log('Environment:');
-  console.log('  SANDUI_URL           Base URL, default http://localhost:4548');
-  console.log('  SANDUI_ADMIN_USER    Admin username, default admin');
-  console.log('  SANDUI_ADMIN_PASS    Admin password, default 1112');
+  console.log('  SANDUI_URL             Base URL, default http://localhost:4548');
+  console.log('  SANDUI_ADMIN_USER      Admin username, default admin');
+  console.log('  SANDUI_ADMIN_PASSWORD  Admin password, required for admin commands');
+  console.log('  SANDUI_ADMIN_PASS      Legacy alias for SANDUI_ADMIN_PASSWORD');
 }
 
 async function main() {

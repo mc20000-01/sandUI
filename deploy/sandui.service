@@ -6,6 +6,12 @@ After=network.target
 Type=simple
 WorkingDirectory=/home/server/sandUI
 Environment=PORT=4548
+# Set secrets with `sudo systemctl edit sandui.service`, not in this file:
+# [Service]
+# Environment=SANDUI_ADMIN_USER=your-admin-user
+# Environment=SANDUI_ADMIN_PASSWORD=your-long-random-password
+# Environment=SANDUI_SECURE_COOKIES=1
+# Environment=SANDUI_TRUST_PROXY=127.0.0.1,::1
 ExecStart=/usr/bin/node /home/server/sandUI/server.js
 Restart=always
 RestartSec=2

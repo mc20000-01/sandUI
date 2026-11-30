@@ -13,6 +13,8 @@ const PRIMARY_NAV = [
   { key: 'components', href: 'components.html', label: 'Components', icon: 'blocks' },
   { key: 'elements', href: 'elements.html', label: 'More Elements', icon: 'shapes', topNav: false },
   { key: 'toolkit', href: 'toolkit.html', label: 'Toolkit', icon: 'wrench', topNav: false },
+  { key: 'studio', href: 'studio.html', label: 'Studio', icon: 'wand-sparkles', topNav: false },
+  { key: 'web-elements', href: 'web-elements.html', label: 'HTML Elements', icon: 'code-xml', topNav: false },
   { key: 'everything', href: 'everything.html', label: 'Every Element', icon: 'layout-grid', topNav: false },
   { key: 'examples', href: 'examples.html', label: 'Examples', icon: 'shapes' },
   { key: 'more-demos', href: 'more-demos.html', label: 'More Demos', icon: 'gallery-vertical-end', topNav: false },
@@ -93,7 +95,9 @@ function renderSidebar(page) {
     components: { text: '12+', theme: true },
     elements: { text: 'New', theme: true },
     everything: { text: 'All', theme: false },
-    toolkit: { text: 'CLI', theme: false }
+    toolkit: { text: 'CLI', theme: false },
+    studio: { text: 'Lab', theme: true },
+    'web-elements': { text: 'HTML', theme: true }
   };
 
   const primaryPills = PRIMARY_NAV.map(item =>
@@ -168,6 +172,8 @@ function renderFooter() {
     { href: 'elements.html', label: 'More Elements' },
     { href: 'everything.html', label: 'Every Element' },
     { href: 'toolkit.html', label: 'Toolkit' },
+    { href: 'studio.html', label: 'Studio' },
+    { href: 'web-elements.html', label: 'HTML Elements' },
     { href: 'examples.html', label: 'Examples' },
     { href: 'more-demos.html', label: 'More Demos' },
     { href: 'ideas.html', label: 'Ideas' },
@@ -235,6 +241,6 @@ function switchSection(sectionId) {
   renderSidebar(page);
   renderFooter();
   renderExampleNav(page);
-  setThemePalette(activePaletteKey, { silent: true });
+  applyStoredTheme();
   sandRefreshIcons();
 })();

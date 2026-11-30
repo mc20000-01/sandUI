@@ -256,7 +256,7 @@ export function AdminPage() {
 
   return html`
     <div class="spa-page space-y-10">
-      <${PageHead} eyebrow="Administration" title="Admin Ideas" description="The first IP to submit an idea earned the admin claim. Sign in with admin and the shared admin password to review ideas, set status and manage banned IP addresses." icon="shield-check" />
+      <${PageHead} eyebrow="Administration" title="Admin Ideas" description="The first IP to submit an idea earned the admin claim. Sign in with the server-configured credentials to review ideas, set status and manage banned IP addresses." icon="shield-check" />
 
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <${Card} class="space-y-2"><div class="text-[11px] text-sand-muted">Admin claim</div><div class="text-sm font-bold font-mono text-white">${status.adminClaimed ? 'Claimed' : 'Not claimed yet'}</div><div class="text-[11px] text-sand-muted break-all">${status.isAdminIp ? 'This IP submitted the idea' : 'Claim belongs to another IP'}</div><//>
@@ -272,7 +272,7 @@ export function AdminPage() {
         ${status.authenticated ? null : html`
           <form onSubmit=${login} class="grid grid-cols-1 sm:grid-cols-[1fr_1fr_auto] gap-3 items-end">
             <label class="block space-y-1.5"><span class="text-[11px] text-sand-muted">Username</span><input value=${username} onInput=${event => setUsername(event.currentTarget.value)} autocomplete="username" class="w-full bg-black border border-sand-border rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-sand-borderHover transition" /></label>
-            <label class="block space-y-1.5"><span class="text-[11px] text-sand-muted">Password</span><input type="password" value=${password} onInput=${event => setPassword(event.currentTarget.value)} placeholder="1112" autocomplete="current-password" class="w-full bg-black border border-sand-border rounded-xl px-3 py-2.5 text-sm text-white placeholder-sand-muted focus:outline-none focus:border-sand-borderHover transition" /></label>
+            <label class="block space-y-1.5"><span class="text-[11px] text-sand-muted">Password</span><input type="password" value=${password} onInput=${event => setPassword(event.currentTarget.value)} placeholder="Server-configured password" autocomplete="current-password" class="w-full bg-black border border-sand-border rounded-xl px-3 py-2.5 text-sm text-white placeholder-sand-muted focus:outline-none focus:border-sand-borderHover transition" /></label>
             <${Button} accent=${true} type="submit">Sign in</${Button}>
           </form>
         `}

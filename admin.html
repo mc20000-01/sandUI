@@ -32,7 +32,7 @@
           </div>
           <h1 class="text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-white">Admin Ideas</h1>
           <p class="text-sand-secondary text-[15px] max-w-2xl leading-relaxed">
-            The first IP to successfully submit an idea becomes the admin IP. Sign in from that IP with admin/1112 to read ideas from every address.
+            The first IP to successfully submit an idea becomes the admin IP. Sign in with the credentials configured by the server owner to read ideas from every address.
           </p>
         </div>
 
@@ -71,7 +71,7 @@
             </label>
             <label class="block space-y-1.5">
               <span class="text-[11px] text-sand-muted">Password</span>
-              <input id="adminPassword" type="password" autocomplete="current-password" placeholder="1112" class="w-full bg-black border border-sand-border rounded-xl px-3 py-2.5 text-sm text-white placeholder-sand-muted focus:outline-none focus:border-sand-borderHover transition" />
+              <input id="adminPassword" type="password" autocomplete="current-password" placeholder="Server-configured password" class="w-full bg-black border border-sand-border rounded-xl px-3 py-2.5 text-sm text-white placeholder-sand-muted focus:outline-none focus:border-sand-borderHover transition" />
             </label>
             <button type="submit" class="px-4 py-2.5 rounded-xl theme-bg-primary text-xs font-semibold hover:brightness-105 transition cursor-pointer">Sign in</button>
           </form>
@@ -127,12 +127,43 @@
           </div>
         </div>
       </section>
+
+      <section id="shared-runtime" class="ui-section space-y-4">
+        <div><h2 class="text-lg font-bold text-white">Shared HTML elements</h2><p class="text-xs text-sand-secondary mt-1">Rendered in place by assets/element-runtime.js with the same tokens as the SPA.</p></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+          <div class="sand-card p-5 space-y-3 filterable-item">
+            <div class="text-[11px] uppercase font-mono theme-text-primary">Stat tile</div>
+            <element data="stat" label="Submissions" value="0" hint="All IP addresses"></element>
+          </div>
+          <div class="sand-card p-5 space-y-3 filterable-item">
+            <div class="text-[11px] uppercase font-mono theme-text-primary">Badge</div>
+            <element data="badge" accent="true">Admin session</element>
+          </div>
+          <div class="sand-card p-5 space-y-3 filterable-item">
+            <div class="text-[11px] uppercase font-mono theme-text-primary">Alert</div>
+            <element data="alert" tone="warning" title="Protected" body="Use the server-configured credentials to sign in."></element>
+          </div>
+          <div class="sand-card p-5 space-y-3 filterable-item">
+            <div class="text-[11px] uppercase font-mono theme-text-primary">Spinner</div>
+            <element data="spinner" pattern="ring" size="lg" label="Checking status"></element>
+          </div>
+          <div class="sand-card p-5 space-y-3 filterable-item">
+            <div class="text-[11px] uppercase font-mono theme-text-primary">Button</div>
+            <element data="button" variant="secondary" icon="refresh-cw">Refresh list</element>
+          </div>
+          <div class="sand-card p-5 space-y-3 filterable-item">
+            <div class="text-[11px] uppercase font-mono theme-text-primary">Dialog</div>
+            <element data="dialog" title="Admin help" body="Credentials are configured on the server.">Help</element>
+          </div>
+        </div>
+      </section>
     </main>
   </div>
 
   <div id="appFooter"></div>
 
   <script src="assets/core.js"></script>
+  <script src="assets/element-runtime.js"></script>
   <script src="assets/shell.js"></script>
   <script src="assets/pages/admin.js"></script>
 </body>
