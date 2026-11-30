@@ -782,7 +782,18 @@ html {
 :focus-visible {
   outline: 2px solid var(--sand-focus-ring);
   outline-offset: 2px;
-  border-radius: var(--sand-radius-sm);
+}
+
+/* Focus must not change a control's shape. */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[role='button']:focus-visible,
+[role='treeitem']:focus-visible,
+[role='separator']:focus-visible {
+  border-radius: inherit;
 }
 
 button:focus:not(:focus-visible),
@@ -1033,6 +1044,7 @@ textarea:focus:not(:focus-visible) {
 .sand-option-row:hover, .sand-option-row.is-highlighted { background: var(--sand-surface-hover); color: #fff; }
 .sand-option-row[aria-disabled='true'] { opacity: 0.4; cursor: not-allowed; }
 .sand-date-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.sand-date-row { display: contents; }
 .sand-date-cell { min-height: 32px; border: 1px solid transparent; border-radius: 8px; background: transparent; color: var(--sand-text-secondary); font-size: 11px; cursor: pointer; }
 .sand-date-cell:hover { background: var(--sand-surface-hover); color: #fff; }
 .sand-date-cell.is-selected { background: var(--theme-primary); color: #14121a; }

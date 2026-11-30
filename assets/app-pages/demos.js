@@ -93,7 +93,11 @@ export function DashboardDemo() {
       </div>
       <${Card} class="space-y-3">
         <${SectionTitle} title="Recent activity" hint="A compact feed of module events." icon="history" />
-        ${['Mesh sync complete', 'Palette switched to Mint', 'sandBeam sent 1.4 GB'].map((item, index) => html`<div key=${item} class="flex items-center gap-3 p-3 rounded-xl bg-black border border-sand-border"><div class="sand-icon-box ${['mint', 'petal', 'sky'][index]} w-8 h-8 rounded-lg flex items-center justify-center"><${Icon} name="activity" class="w-4 h-4" /></div><span class="text-xs text-sand-secondary">${item}</span></div>`)}
+        ${[
+          { text: 'Mesh sync complete', avatar: 'https://picsum.photos/200?random=401', alt: 'Operator avatar for mesh sync event' },
+          { text: 'Palette switched to Mint', avatar: 'https://picsum.photos/200?random=402', alt: 'Operator avatar for palette event' },
+          { text: 'sandBeam sent 1.4 GB', avatar: 'https://picsum.photos/200?random=403', alt: 'Operator avatar for transfer event' }
+        ].map(item => html`<div key=${item.text} class="flex items-center gap-3 p-3 rounded-xl bg-black border border-sand-border"><img src=${item.avatar} alt=${item.alt} loading="lazy" width="32" height="32" class="w-8 h-8 rounded-lg object-cover border border-sand-border flex-shrink-0" /><span class="text-xs text-sand-secondary">${item.text}</span></div>`)}
       <//>
     </${DemoShell}>
   `;
@@ -164,7 +168,7 @@ export function ProfileDemo() {
   return html`
     <${DemoShell} eyebrow="Demo 05" title="Profile" description="Profile header, avatar, stats, badges and tabs." icon="user-round" current="demo-profile">
       <${Card} class="flex flex-col sm:flex-row sm:items-center gap-5">
-        <div class="w-24 h-24 rounded-3xl theme-bg-primary flex items-center justify-center text-black flex-shrink-0"><${Icon} name="user-round" class="w-11 h-11" /></div>
+        <img src="https://picsum.photos/200?random=201" alt="sandUser profile photo" loading="lazy" width="96" height="96" class="w-24 h-24 rounded-3xl object-cover border border-sand-border flex-shrink-0" />
         <div class="space-y-3 min-w-0">
           <div><h2 class="text-2xl font-bold text-white">sandUser</h2><p class="text-xs text-sand-secondary">Origin node operator / joined 2026</p></div>
           <div class="flex flex-wrap gap-2"><span class="px-2.5 py-1 rounded-full bg-[#bcefd5]/15 text-[#bcefd5] text-[11px] font-semibold">Verified</span><span class="px-2.5 py-1 rounded-full bg-sand-pill border border-sand-border text-[11px] font-semibold text-sand-secondary">Early user</span></div>
@@ -186,18 +190,24 @@ export function ProfileDemo() {
 export function MediaDemo() {
   const [filter, setFilter] = useState('all');
   const [favorites, setFavorites] = useState([]);
-  const colors = ['#efbcd5', '#bcefd5', '#bcd5ef', '#efdfbc', '#be97c6', '#8661c1'];
-  const tiles = colors.map((color, index) => ({ name: 'Frame ' + (index + 1), color, tag: index % 3 === 0 ? 'nature' : index % 3 === 1 ? 'city' : 'abstract' }));
+  const tiles = [
+    { name: 'Frame 1', tag: 'nature', src: 'https://picsum.photos/400/400?random=101', alt: 'Misty forest landscape' },
+    { name: 'Frame 2', tag: 'city', src: 'https://picsum.photos/400/400?random=102', alt: 'City skyline at dusk' },
+    { name: 'Frame 3', tag: 'abstract', src: 'https://picsum.photos/400/400?random=103', alt: 'Abstract light pattern' },
+    { name: 'Frame 4', tag: 'nature', src: 'https://picsum.photos/400/400?random=104', alt: 'Mountain lake reflection' },
+    { name: 'Frame 5', tag: 'city', src: 'https://picsum.photos/400/400?random=105', alt: 'Street architecture detail' },
+    { name: 'Frame 6', tag: 'abstract', src: 'https://picsum.photos/400/400?random=106', alt: 'Colorful textured surface' }
+  ];
   const visible = tiles.filter(tile => filter === 'all' || tile.tag === filter);
   const toggle = name => setFavorites(prev => prev.includes(name) ? prev.filter(item => item !== name) : prev.concat(name));
   return html`
-    <${DemoShell} eyebrow="Demo 06" title="Media Grid" description="Pastel image placeholders with favorite toggles and filter chips." icon="images" current="demo-media">
+    <${DemoShell} eyebrow="Demo 06" title="Media Grid" description="Picsum image placeholders with favorite toggles and filter chips." icon="images" current="demo-media">
       <div class="flex flex-wrap gap-2">${['all', 'nature', 'city', 'abstract'].map(key => html`<${PillButton} key=${key} active=${filter === key} onClick=${() => setFilter(key)}>${key}<//>`)}</div>
       <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-        ${visible.map((tile, index) => html`
+        ${visible.map(tile => html`
           <button key=${tile.name} onClick=${() => toggle(tile.name)} class="space-y-2 text-left cursor-pointer">
-            <div class="relative aspect-square rounded-2xl border border-sand-border overflow-hidden" style=${'background:linear-gradient(145deg,' + tile.color + ',#0c0c0e)' }>
-              <${Icon} name="image" class="w-6 h-6 absolute inset-0 m-auto text-black/60" />
+            <div class="relative aspect-square rounded-2xl border border-sand-border overflow-hidden bg-black">
+              <img src=${tile.src} alt=${tile.alt} loading="lazy" width="400" height="400" class="w-full h-full object-cover" />
               <span class=${'absolute top-2 right-2 w-7 h-7 rounded-lg flex items-center justify-center ' + (favorites.includes(tile.name) ? 'theme-bg-primary text-black' : 'bg-black/50 text-white')}><${Icon} name="star" class="w-3.5 h-3.5" /></span>
             </div>
             <div class="text-[11px] font-semibold text-white">${tile.name}</div>
@@ -205,7 +215,7 @@ export function MediaDemo() {
           </button>
         `)}
       </div>
-      <${Card} class="text-xs text-sand-secondary">${favorites.length} favorites selected. Click a tile to toggle its state.<//>
+      <${Card} class="text-xs text-sand-secondary">${favorites.length} favorites selected. Click a tile to toggle its state. Sample images load from picsum.photos.<//>
     </${DemoShell}>
   `;
 }
@@ -228,7 +238,7 @@ export function ChatDemo() {
     <${DemoShell} eyebrow="Demo 07" title="Messaging" description="Incoming and outgoing bubbles with a working composer." icon="message-square" current="demo-chat">
       <${Card} class="space-y-4">
         <div class="flex items-center gap-3 pb-4 border-b border-sand-border">
-          <div class="sand-icon-box mint w-10 h-10 rounded-xl flex items-center justify-center"><${Icon} name="user-round" class="w-5 h-5" /></div>
+          <img src="https://picsum.photos/200?random=301" alt="originOS operator avatar" loading="lazy" width="40" height="40" class="w-10 h-10 rounded-xl object-cover border border-sand-border" />
           <div><div class="text-sm font-semibold text-white">originOS operator</div><div class="text-[11px] text-sand-muted">Online now</div></div>
         </div>
         <div class="space-y-3 min-h-[260px]">

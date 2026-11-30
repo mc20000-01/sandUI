@@ -194,7 +194,7 @@ export function DataExample() {
       <${Card} class="space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div><h2 class="text-sm font-bold text-white">Node table</h2><p class="text-[11px] text-sand-secondary">Filter by node, region or status.</p></div>
-          <input value=${query} onInput=${event => setQuery(event.currentTarget.value)} placeholder="Filter rows..." class="w-full sm:w-56 bg-black border border-sand-border rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-sand-muted focus:outline-none focus:border-sand-borderHover transition" />
+          <input value=${query} onInput=${event => setQuery(event.currentTarget.value)} placeholder="Filter rows..." aria-label="Filter example rows" class="w-full sm:w-56 bg-black border border-sand-border rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-sand-muted focus:outline-none focus:border-sand-borderHover transition" />
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-left text-xs">

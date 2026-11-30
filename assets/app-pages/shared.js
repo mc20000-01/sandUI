@@ -4,6 +4,7 @@
 import { h } from 'https://esm.sh/preact@10.26.4';
 import { useEffect, useRef } from 'https://esm.sh/preact@10.26.4/hooks';
 import htm from 'https://esm.sh/htm@3.1.1';
+import { useDialogFocus } from './overlay.js';
 
 const htmlBound = htm.bind(h);
 
@@ -29,8 +30,19 @@ export function html(strings, ...values) {
 
 export function refreshIcons() {
   if (window.lucide && typeof window.lucide.createIcons === 'function') {
-    window.lucide.createIcons();
+    try { window.lucide.createIcons(); }
+    catch (err) { console.warn('Icon refresh failed', err); }
   }
+}
+
+let idCounter = 0;
+export function useId(prefix = 'sand') {
+  const ref = useRef(null);
+  if (!ref.current) {
+    idCounter += 1;
+    ref.current = prefix + '-' + idCounter;
+  }
+  return ref.current;
 }
 
 export function useIcons(deps) {
@@ -431,6 +443,7 @@ export function Tooltip({ content, children, label = 'More information' }) {
 }
 
 export function Tabs({ items, value, onChange, label = 'Tabs', class: cls = '' }) {
+  const uid = useId('sand-tabs');
   const list = Array.isArray(items) ? items : [];
   const select = index => {
     const item = list[(index + list.length) % list.length];
@@ -454,9 +467,9 @@ export function Tabs({ items, value, onChange, label = 'Tabs', class: cls = '' }
             key=${itemValue + index}
             type="button"
             role="tab"
-            id=${item.id || ('tab-' + String(itemValue).replace(/[^a-z0-9-]/gi, '-').toLowerCase())}
+            id=${item.id || (uid + '-' + index)}
             aria-selected=${active ? 'true' : 'false'}
-            aria-controls=${item.panelId || null}
+            aria-controls=${item.panelId || (uid + '-panel-' + index)}
             tabindex=${active ? '0' : '-1'}
             data-tab-index=${index}
             onKeyDown=${handleKey}
@@ -470,54 +483,25 @@ export function Tabs({ items, value, onChange, label = 'Tabs', class: cls = '' }
 }
 
 export function Modal({ open, onClose, title, description, children, footer, size = 'md' }) {
-  const dialogRef = useRef(null);
-  const restoreRef = useRef(null);
-
-  useEffect(() => {
-    if (!open) return undefined;
-    restoreRef.current = document.activeElement;
-    const dialog = dialogRef.current;
-    const focusables = dialog ? dialog.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])') : [];
-    if (focusables.length) focusables[0].focus();
-    else if (dialog) dialog.focus();
-
-    const onKey = event => {
-      if (event.key === 'Escape') {
-        event.preventDefault();
-        onClose && onClose();
-        return;
-      }
-      if (event.key !== 'Tab' || !dialog) return;
-      const items = Array.prototype.slice.call(dialog.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'));
-      if (!items.length) return;
-      const first = items[0];
-      const last = items[items.length - 1];
-      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
-      if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
-    };
-    document.addEventListener('keydown', onKey);
-    return () => {
-      document.removeEventListener('keydown', onKey);
-      if (restoreRef.current && typeof restoreRef.current.focus === 'function') restoreRef.current.focus();
-    };
-  }, [open, onClose]);
+  const backdropRef = useRef(null);
+  const uid = useId('sand-modal');
+  useDialogFocus(open, backdropRef, onClose);
 
   if (!open) return null;
   return html`
-    <div class="sand-modal-backdrop" onMouseDown=${event => { if (event.target === event.currentTarget) onClose && onClose(); }}>
+    <div ref=${backdropRef} class="sand-modal-backdrop" onMouseDown=${event => { if (event.target === event.currentTarget) onClose && onClose(); }}>
       <div
-        ref=${dialogRef}
         role="dialog"
         aria-modal="true"
-        aria-labelledby="sand-modal-title"
-        aria-describedby=${description ? 'sand-modal-description' : null}
+        aria-labelledby=${uid + '-title'}
+        aria-describedby=${description ? uid + '-description' : null}
         tabindex="-1"
         class=${'sand-card sand-modal sand-modal--' + size}
       >
         <div class="flex items-start justify-between gap-3">
           <div class="space-y-1">
-            <h2 id="sand-modal-title" class="text-lg font-bold text-white">${title}</h2>
-            ${description ? html`<p id="sand-modal-description" class="text-xs text-sand-secondary">${description}</p>` : null}
+            <h2 id=${uid + '-title'} class="text-lg font-bold text-white">${title}</h2>
+            ${description ? html`<p id=${uid + '-description'} class="text-xs text-sand-secondary">${description}</p>` : null}
           </div>
           <button type="button" class="sand-chip-remove" aria-label="Close dialog" onClick=${onClose}>x</button>
         </div>

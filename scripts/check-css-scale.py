@@ -62,7 +62,7 @@ TAILWIND_RADIUS = {
     '2xl': 16, '3xl': 24, 'full': 999,
 }
 
-DECLARATION_RE = re.compile(r'([-\w]+)\s*:\s*([^;]+)')
+DECLARATION_RE = re.compile(r'([-\w]+)\s*:\s*([^;{},]+)')
 NUMBER_RE = re.compile(r'(-?\d+(?:\.\d+)?)(px|rem|em|%)?')
 DYNAMIC_RE = re.compile(r'\b(?:var|calc|env|clamp|min|max)\s*\(', re.I)
 COMMENT_RE = re.compile(r'/\*.*?\*/', re.S)
@@ -76,9 +76,9 @@ def strip_comments(text):
 
 
 def normalize_prop(prop):
-    prop = prop.strip().lower()
-    prop = re.sub(r'([a-z])([A-Z])', r'\1-\2', prop)
-    return prop
+    prop = prop.strip()
+    prop = re.sub(r'([a-z0-9])([A-Z])', r'\1-\2', prop)
+    return prop.lower()
 
 
 def nearest(scale, value):
@@ -99,42 +99,41 @@ def check_declaration(prop, raw_value, path, line, source, violations):
     if not is_radius and prop not in SPACING_PROPS:
         return
     scale = RADIUS_SCALE if is_radius else SPACING_SCALE
+    kind = 'radius' if is_radius else 'spacing'
     for match in NUMBER_RE.finditer(value):
         number = float(match.group(1))
         unit = match.group(2)
         token = match.group(0)
         if unit == '%':
             if is_radius:
-                if int(number) not in RADIUS_PERCENT_OK:
-                    violations.append({
-                        'file': path, 'line': line, 'property': prop, 'value': token,
-                        'kind': 'radius', 'suggest': next((str(v) + '%' for v in (50, 100, 0)), '50%'),
-                    })
-            elif number != 0:
-                if prop not in {'top', 'right', 'bottom', 'left', 'inset', 'inset-x', 'inset-y'}:
-                    violations.append({
-                        'file': path, 'line': line, 'property': prop, 'value': token,
-                        'kind': 'spacing', 'suggest': str(nearest(scale, number)) + 'px',
-                    })
+                if number not in RADIUS_PERCENT_OK:
+                    violations.append(make_violation(path, line, prop, token, kind,
+                                                     str(nearest([0, 50, 100], number)) + '%', source))
+            elif number != 0 and prop not in {'top', 'right', 'bottom', 'left', 'inset', 'inset-x', 'inset-y'}:
+                violations.append(make_violation(path, line, prop, token, kind,
+                                                 str(nearest(scale, number)) + 'px', source))
             continue
         if unit in {'rem', 'em'}:
             number *= 16
-            token = str(int(number)) + 'px'
+            token = str(int(number)) + 'px' if abs(number - round(number)) < 1e-9 else str(number) + 'px'
         if number < 0 and prop not in NEGATIVE_OK:
-            violations.append({
-                'file': path, 'line': line, 'property': prop, 'value': match.group(0),
-                'kind': 'radius' if is_radius else 'spacing',
-                'suggest': str(nearest(scale, number)) + 'px',
-            })
+            violations.append(make_violation(path, line, prop, match.group(0), kind,
+                                             str(nearest(scale, number)) + 'px', source))
             continue
-        rounded = round(abs(number))
-        if rounded not in scale:
-            violations.append({
-                'file': path, 'line': line, 'property': prop, 'value': match.group(0),
-                'kind': 'radius' if is_radius else 'spacing',
-                'suggest': str(nearest(scale, number)) + 'px',
-                'source': source,
-            })
+        absolute = abs(number)
+        # A fractional pixel value is off-scale even when rounding lands on a
+        # token; e.g. 4.4px must not silently pass as 4px.
+        if abs(absolute - round(absolute)) >= 1e-9 or round(absolute) not in scale:
+            violations.append(make_violation(path, line, prop, match.group(0), kind,
+                                             str(nearest(scale, absolute)) + 'px', source))
+
+
+def make_violation(path, line, prop, value, kind, suggest, source):
+    return {
+        'file': str(path), 'line': int(line), 'property': str(prop),
+        'value': str(value), 'kind': str(kind), 'suggest': str(suggest),
+        'source': str(source or ''),
+    }
 
 
 def container_padding_ok(value):
@@ -156,12 +155,9 @@ def check_container_padding(text, path, violations):
                 continue
             padding = declarations.get('padding')
             if padding is None or not container_padding_ok(padding):
-                violations.append({
-                    'file': path, 'line': line_at(text, match.start()),
-                    'property': base, 'value': padding or 'missing',
-                    'kind': 'container', 'suggest': CONTAINER_TOKEN,
-                    'source': 'container-padding',
-                })
+                violations.append(make_violation(path, line_at(text, match.start()), base,
+                                                 padding or 'missing', 'container',
+                                                 CONTAINER_TOKEN, 'container-padding'))
 
 
 def check_text(text, path, violations, scan_tailwind=True, is_css=False):
@@ -186,13 +182,28 @@ def check_text(text, path, violations, scan_tailwind=True, is_css=False):
             if suffix.startswith(('-t', '-r', '-b', '-l')):
                 suffix = re.sub(r'^(-[trbl])+', '', suffix)
             key = suffix.lstrip('-')
-            if key in TAILWIND_RADIUS and TAILWIND_RADIUS[key] not in RADIUS_SCALE:
-                violations.append({
-                    'file': path, 'line': line, 'property': token,
-                    'value': key or 'default', 'kind': 'radius',
-                    'suggest': str(nearest(RADIUS_SCALE, TAILWIND_RADIUS[key])) + 'px',
-                    'source': 'tailwind',
-                })
+            if key.startswith('[') and key.endswith(']'):
+                key = key[1:-1]
+            radius = None
+            percent = False
+            if key in TAILWIND_RADIUS:
+                radius = TAILWIND_RADIUS[key]
+            elif re.fullmatch(r'(?:\d+(?:\.\d+)?(?:px|rem|%)|full)', key):
+                if key == 'full':
+                    radius = 999
+                elif key.endswith('%'):
+                    radius = float(key[:-1])
+                    percent = True
+                elif key.endswith('rem'):
+                    radius = float(key[:-3]) * 16
+                else:
+                    radius = float(key[:-2])
+            if radius is not None:
+                allowed = [0, 50, 100] if percent else RADIUS_SCALE
+                suggest = str(nearest(allowed, radius)) + ('%' if percent else 'px')
+                if abs(radius - round(radius)) >= 1e-9 or round(radius) not in allowed:
+                    violations.append(make_violation(path, line, token, key or 'default', 'radius',
+                                                     suggest, 'tailwind'))
             continue
         matched_prefix = next((prefix for prefix in TAILWIND_SPACING_PREFIXES if base.startswith(prefix + '-')), None)
         if not matched_prefix:
@@ -200,21 +211,16 @@ def check_text(text, path, violations, scan_tailwind=True, is_css=False):
         key = base[len(matched_prefix) + 1:]
         if key.startswith('[') and key.endswith(']'):
             key = key[1:-1]
-            if not re.fullmatch(r'-?\d+(?:\.\d+)?px', key):
+            if not re.fullmatch(r'-?\d+(?:\.\d+)?(?:px|rem)', key):
                 continue
-            value = abs(float(key[:-2]))
+            value = abs(float(key[:-2])) * (16 if key.endswith('rem') else 1)
         elif key in TAILWIND_SPACING:
             value = TAILWIND_SPACING[key]
         else:
             continue
-        rounded = round(value)
-        if rounded not in SPACING_SCALE:
-            violations.append({
-                'file': path, 'line': line, 'property': token,
-                'value': key, 'kind': 'spacing',
-                'suggest': str(nearest(SPACING_SCALE, rounded)) + 'px',
-                'source': 'tailwind',
-            })
+        if abs(value - round(value)) >= 1e-9 or round(value) not in SPACING_SCALE:
+            violations.append(make_violation(path, line, token, key, 'spacing',
+                                             str(nearest(SPACING_SCALE, value)) + 'px', 'tailwind'))
 
 
 def collect_files(root, include_source):
@@ -235,25 +241,53 @@ def main():
     args = parser.parse_args()
 
     root = Path(__file__).resolve().parent.parent
-    paths = [Path(item) for item in args.paths] if args.paths else collect_files(root, not args.no_source)
     violations = []
-    for path in paths:
-        if not path.exists():
+
+    def relative(path):
+        try:
+            resolved = path.resolve()
+            if resolved.is_relative_to(root):
+                return resolved.relative_to(root).as_posix()
+        except (OSError, ValueError):
+            pass
+        return path.as_posix()
+
+    if args.paths:
+        selected = []
+        for item in args.paths:
+            path = Path(item)
+            if not path.exists():
+                violations.append(make_violation(relative(path), 0, item, 'missing', 'path',
+                                                 'existing file or directory', 'input'))
+                continue
+            if path.is_dir():
+                selected.extend(collect_files(path, not args.no_source))
+            else:
+                selected.append(path)
+    else:
+        selected = collect_files(root, not args.no_source)
+
+    for path in sorted(set(selected), key=lambda item: item.as_posix()):
+        try:
+            text = path.read_text(encoding='utf-8')
+        except (OSError, UnicodeError) as err:
+            violations.append(make_violation(relative(path), 0, str(err), 'unreadable', 'read',
+                                             'a readable UTF-8 file', 'input'))
             continue
-        text = path.read_text(encoding='utf-8')
-        rel = path.relative_to(root).as_posix() if path.is_absolute() and root in path.parents else str(path)
-        check_text(text, rel, violations, scan_tailwind=not args.no_tailwind, is_css=path.suffix == '.css')
+        check_text(text, relative(path), violations, scan_tailwind=not args.no_tailwind,
+                   is_css=path.suffix == '.css')
 
     unique = []
     seen = set()
-    for item in violations:
-        key = (item['file'], item['line'], item['property'], item['value'])
+    for item in sorted(violations, key=lambda item: (item['file'], item['line'], item['kind'],
+                                                     item['property'], item['value'], item['source'])):
+        key = (item['file'], item['line'], item['property'], item['value'], item['kind'], item['source'])
         if key not in seen:
             seen.add(key)
             unique.append(item)
 
     if args.json:
-        print(json.dumps(unique, indent=2))
+        print(json.dumps(unique, indent=2, sort_keys=True))
         return 1 if unique else 0
 
     if not unique:

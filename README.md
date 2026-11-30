@@ -84,6 +84,22 @@ laboratory, preview at mobile/tablet/desktop/custom widths, then generate
 Preact/HTM, legacy HTML, CSS or plain-text code. The code panel supports syntax
 highlighting, formatting, wrapping, filenames, validation, copy and download.
 
+### Picsum placeholder imagery
+
+Use picsum only for sample imagery where the UI needs a photo, avatar, thumbnail
+or gallery placeholder. Do not replace Lucide icons or decorative CSS with
+images.
+
+- URL shape: `https://picsum.photos/{width}/{height}` or square
+  `https://picsum.photos/{width}`.
+- Add a stable variant when needed: `https://picsum.photos/640/360?random=101`.
+- Prefer explicit sizes that fit the layout, such as `640/360` for video/media
+  thumbnails, `400/300` or `400/400` for gallery cards, and `200` for square
+  avatars.
+- Keep image tags accessible with meaningful `alt` text, or `alt=""` only for a
+  purely decorative thumbnail adjacent to a text label. Use `loading="lazy"`
+  where sensible and avoid inline styles that break the CSS scale checker.
+
 ### Plain HTML elements
 
 `/demo/web-elements` and `web-elements.html` demonstrate the drop-in runtime in
@@ -121,8 +137,8 @@ Signed-in admins have unlimited ideas and unlimited characters. The first IP
 that successfully submits an idea becomes the recorded admin IP. Open
 `/demo/admin` and sign in with the credentials configured by the server owner
 to see every idea from every IP. Session cookies are HttpOnly, SameSite=Lax,
-expire after 8 hours, and are held in memory only. They are not tied to an IP,
-so a changing address does not log you out.
+expire after 8 hours, and are held in memory only. Sessions are bound to the
+client IP; a changing address ends the session.
 
 Ideas have a status shown on both ideas and admin pages:
 
@@ -141,9 +157,11 @@ ignored by git.
 ### IP bans
 
 The admin page has a ban manager. A banned IP gets HTTP 403 for every route,
-including pages, assets, files and APIs, so it never sees the GUI. The check
-covers both the socket address and `x-forwarded-for`, so header spoofing cannot
-bypass a socket-level ban.
+including pages, assets, files and APIs, so it never sees the GUI. The ban
+check covers both the socket address and `x-forwarded-for` candidates.
+`x-forwarded-for` is honored only from addresses listed in
+`SANDUI_TRUST_PROXY`; otherwise the socket IP is used. The socket IP remains a
+ban candidate even when a trusted proxy supplies forwarded addresses.
 
 Repeated-word spam ideas are auto-banned at submission time. For example,
 "Diamonds Diamonds Diamonds" is rejected and its IP is banned automatically.
@@ -156,15 +174,19 @@ to force a download.
 
 ### Environment and security
 
-No password is stored in source or documentation. Set one before starting the server:
+Admin credentials are env-only. Never hardcode a password in source, docs,
+service files or pages. Set one before starting the server:
 
 ```bash
 export SANDUI_ADMIN_USER="your-admin-user"          # optional, default admin
 export SANDUI_ADMIN_PASSWORD="a-long-random-value"  # local development
 # or, preferred for deployment:
 export SANDUI_ADMIN_PASSWORD_SHA256="$(printf '%s' "$SANDUI_ADMIN_PASSWORD" | sha256sum | cut -d' ' -f1)"
+# or, for scrypt:
+export SANDUI_ADMIN_PASSWORD_SCRYPT="scrypt$N$r$p$saltHex$digestHex"
 export SANDUI_SECURE_COOKIES=1                      # use with HTTPS
 export SANDUI_TRUST_PROXY="127.0.0.1,::1"           # only if behind a trusted proxy
+export SANDUI_DATA_DIR="./data"                     # optional, isolates ideas/admin/bans
 node server.js
 ```
 
@@ -172,18 +194,37 @@ node server.js
 | --- | --- |
 | `PORT` | Server port, default `4548` |
 | `HOST` | Bind address, default `0.0.0.0` |
+| `SANDUI_DATA_DIR` | Data directory for ideas/admin/bans, default `./data` |
 | `SANDUI_ADMIN_USER` | Admin username, default `admin` |
 | `SANDUI_ADMIN_PASSWORD` | Admin password; never committed |
 | `SANDUI_ADMIN_PASSWORD_SHA256` | Preferred 64-hex-character password digest |
+| `SANDUI_ADMIN_PASSWORD_SCRYPT` | Scrypt password digest |
 | `SANDUI_SECURE_COOKIES` | Set `1` to add `Secure` to the admin cookie |
 | `SANDUI_TRUST_PROXY` | Comma-separated proxy IPs allowed to set `x-forwarded-for` |
 | `NODE_ENV` | `production` also enables secure cookies |
 | `SANDUI_URL` | Base URL used by the CLI, default `http://localhost:4548` |
 | `SANDUI_ADMIN_PASS` | Legacy CLI alias for `SANDUI_ADMIN_PASSWORD` |
 
+Current server security behavior:
+
+- Admin credentials are env-only (`SANDUI_ADMIN_USER`, `SANDUI_ADMIN_PASSWORD`,
+  `SANDUI_ADMIN_PASSWORD_SHA256`, `SANDUI_ADMIN_PASSWORD_SCRYPT`).
+- Admin sessions are bound to the client IP and expire after 8 hours; a changing
+  address ends the session.
+- `x-forwarded-for` is honored only from trusted proxy addresses listed in
+  `SANDUI_TRUST_PROXY`; otherwise the socket IP is used. The socket IP remains a
+  ban candidate.
+- Private files/data/dotfiles/logs/pid files are denied by the file resolver.
+- No wildcard CORS. Same-origin checks protect mutating routes.
+- JSON content type is required for POST/PATCH writes. DELETE may omit it for
+  CLI compatibility.
+- Unsupported methods return 405 with an `Allow` header.
+- Oversized bodies return 413.
+- `/health` returns a small JSON status and uptime payload and does not expose
+  `root` or filesystem paths.
+
 Credentials are verified with constant-time comparison. Failed logins are limited
-to five per IP in 15 minutes. `x-forwarded-for` is ignored unless the socket
-address appears in `SANDUI_TRUST_PROXY`. Set secrets with
+to five per IP in 15 minutes. Set secrets with
 `sudo systemctl edit sandui.service` rather than editing the committed unit.
 
 ### Autostart
@@ -243,6 +284,13 @@ test-routes.sh         Route smoke tests
 7. Check it with `node --input-type=module --check < your-file.js`.
 8. Verify routes with `node scripts/sandui-toolkit.js routes` or `./test-routes.sh`.
 
+### Fractional rating
+
+The rating element supports fractional selection through `splits`. `splits`
+means selectable pieces per star, so a 5-star rating can use whole, half or
+quarter stars. The Every Element gallery offers 1, 2 and 4 pieces; the plain
+HTML runtime accepts the same `splits` attribute and clamps it to 1-10 pieces.
+
 ## Checking styles
 
 Run `python3 scripts/check-css-scale.py` before committing changes to CSS,
@@ -253,3 +301,27 @@ shared `--sand-space-card` (20px) padding token on container classes such as
 `.sand-card` and `.sand-stat-tile`. The original `demo.html` monolith is
 intentionally skipped. Use `--no-source` to check CSS only, `--no-tailwind`
 to skip utility classes, or `--json` for machine-readable output.
+
+## Local test commands
+
+Run automated checks against isolated data. Never point tests at production data.
+
+```bash
+for f in server.js assets/*.js assets/app-pages/*.js assets/pages/*.js scripts/*.js; do node --input-type=module --check < "$f"; done
+
+python3 -m py_compile scripts/ascii-preview.py scripts/check-css-scale.py
+python3 scripts/check-css-scale.py
+python3 scripts/check-css-scale.py --json
+node --test tests/*.test.mjs
+SANDUI_URL="http://localhost:4548" node scripts/sandui-toolkit.js routes
+SANDUI_URL="http://localhost:4548" node scripts/sandui-toolkit.js doctor
+SANDUI_DATA_DIR=/tmp/sandui-test-data PORT=0 ./test-routes.sh
+SELF_TEST=1 SANDUI_DATA_DIR=/tmp/sandui-test-data PORT=0 ./test-routes.sh
+```
+
+`scripts/sandui-toolkit.js` defaults to `http://localhost:4548`; set
+`SANDUI_URL` when checking a different isolated port. `./test-routes.sh` can
+start an isolated server when `BASE` is unset and port 4548 is free; set `BASE`
+explicitly if another server is already listening there. Use `SANDUI_DATA_DIR`
+to keep route smoke data separate from production. `SELF_TEST=1` also runs the
+Python CSS scale checker and `tests/*.test.mjs` after the route checks.

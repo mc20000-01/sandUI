@@ -2,6 +2,7 @@
 import { h, render } from 'https://esm.sh/preact@10.26.4';
 import { useState, useEffect, useRef } from 'https://esm.sh/preact@10.26.4/hooks';
 import { html, Icon, Link, Button, refreshIcons } from './app-pages/shared.js';
+import { useDialogFocus } from './app-pages/overlay.js';
 import { CommandPalette } from './app-pages/ui-kit.js';
 import { OverviewPage } from './app-pages/overview.js';
 import { DevicesPage, AppsPage, AccountPage, PrimitivesPage, ExamplesPage, MoreDemosPage, IdeaDemoPage, LegacyPage } from './app-pages/basic.js';
@@ -115,7 +116,8 @@ function hrefFor(key) {
 
 function navigate(to) {
   const target = to || '/';
-  if (window.location.pathname + window.location.hash !== target) {
+  const current = window.location.pathname + window.location.search + window.location.hash;
+  if (current !== target) {
     window.history.pushState({}, '', target);
   }
   window.dispatchEvent(new CustomEvent('sandui:navigate'));
@@ -152,7 +154,7 @@ function NotFoundPage({ keyName }) {
   `;
 }
 
-function Header({ route, theme, onPalette, onOpenMenu, onOpenCommand }) {
+function Header({ route, theme, menuOpen, commandOpen, onPalette, onOpenMenu, onOpenCommand }) {
   const topKeys = Object.keys(PAGES).filter(key => PAGES[key].top);
   const paletteKeys = ['petal', 'mint', 'sky', 'butter'];
   return html`
@@ -163,7 +165,8 @@ function Header({ route, theme, onPalette, onOpenMenu, onOpenCommand }) {
             type="button"
             class="md:hidden w-9 h-9 rounded-lg border border-sand-border text-sand-secondary hover:text-white flex items-center justify-center"
             aria-label="Open navigation menu"
-            aria-expanded="false"
+            aria-expanded=${menuOpen ? 'true' : 'false'}
+            aria-controls="sand-mobile-navigation"
             onClick=${onOpenMenu}
           ><${Icon} name="menu" class="w-5 h-5" /></button>
           <a href="/" onClick=${event => { event.preventDefault(); navigate('/'); }} class="flex items-center gap-2.5 flex-shrink-0">
@@ -185,6 +188,8 @@ function Header({ route, theme, onPalette, onOpenMenu, onOpenCommand }) {
             onClick=${onOpenCommand}
             class="hidden md:flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-sand-surface border border-sand-border text-[11px] text-sand-secondary hover:text-white transition"
             aria-label="Open command palette"
+            aria-expanded=${commandOpen ? 'true' : 'false'}
+            aria-haspopup="dialog"
           >
             <${Icon} name="search" class="w-3.5 h-3.5" /><span class="hidden xl:inline">Search</span>
             <kbd class="hidden xl:inline text-[9px] font-mono text-sand-muted border border-sand-border rounded px-1">Ctrl K</kbd>
@@ -216,33 +221,22 @@ function Header({ route, theme, onPalette, onOpenMenu, onOpenCommand }) {
 }
 
 function MobileDrawer({ open, onClose, route, theme, onPalette }) {
-  const closeRef = useRef(null);
-
-  useEffect(() => {
-    if (!open) return undefined;
-    if (closeRef.current) closeRef.current.focus();
-    const onKey = event => { if (event.key === 'Escape' && onClose) onClose(); };
-    document.addEventListener('keydown', onKey);
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.removeEventListener('keydown', onKey);
-      document.body.style.overflow = '';
-    };
-  }, [open, onClose]);
+  const rootRef = useRef(null);
+  useDialogFocus(open, rootRef, onClose);
 
   if (!open) return null;
   const paletteKeys = ['petal', 'mint', 'sky', 'butter', 'custom'];
 
   return html`
-    <div class="fixed inset-0 z-50 md:hidden" role="presentation">
+    <div ref=${rootRef} class="fixed inset-0 z-50 md:hidden" role="presentation">
       <div class="sand-drawer-backdrop" onClick=${onClose} aria-hidden="true"></div>
-      <aside class="sand-mobile-drawer" role="dialog" aria-modal="true" aria-label="Navigation menu">
+      <aside class="sand-mobile-drawer" role="dialog" aria-modal="true" aria-label="Navigation menu" tabindex="-1">
         <div class="flex items-center justify-between gap-3">
           <div class="flex items-center gap-2 text-sm font-extrabold text-white"><${Icon} name="layers" class="w-4 h-4 theme-text-primary" />sandUI</div>
-          <button ref=${closeRef} type="button" class="sand-chip-remove" aria-label="Close navigation menu" onClick=${onClose}><${Icon} name="x" class="w-4 h-4" /></button>
+          <button type="button" class="sand-chip-remove" aria-label="Close navigation menu" onClick=${onClose}><${Icon} name="x" class="w-4 h-4" /></button>
         </div>
 
-        <nav class="sand-drawer-nav" aria-label="Mobile navigation">
+        <nav id="sand-mobile-navigation" class="sand-drawer-nav" aria-label="Mobile navigation">
           ${GROUPS.map(group => html`
             <div key=${group.label} class="sand-drawer-group">
               <div class="px-3 pb-1 text-[10.5px] uppercase tracking-wide font-mono text-sand-muted">${group.label}</div>
@@ -342,6 +336,7 @@ function App() {
   const [query, setQuery] = useState('');
   const [menuOpen, setMenuOpen] = useState(false);
   const [commandOpen, setCommandOpen] = useState(false);
+  const mainRef = useRef(null);
   const theme = useThemeState();
 
   useEffect(() => {
@@ -350,6 +345,7 @@ function App() {
       setMenuOpen(false);
       setCommandOpen(false);
       window.scrollTo({ top: 0, behavior: 'auto' });
+      window.setTimeout(() => mainRef.current && mainRef.current.focus(), 0);
     };
     window.addEventListener('popstate', update);
     window.addEventListener('sandui:navigate', update);
@@ -405,10 +401,12 @@ function App() {
 
   return html`
     <div class="min-h-screen flex flex-col bg-black text-white">
-      <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+      <div id="toastContainer" role="status" aria-live="polite" aria-atomic="false" class="fixed bottom-5 right-5 z-[70] flex flex-col gap-2 pointer-events-none"></div>
       <${Header}
         route=${route}
         theme=${theme}
+        menuOpen=${menuOpen}
+        commandOpen=${commandOpen}
         onPalette=${choosePalette}
         onOpenMenu=${() => setMenuOpen(true)}
         onOpenCommand=${() => setCommandOpen(true)}
@@ -423,7 +421,7 @@ function App() {
       <${CommandPalette} open=${commandOpen} onClose=${() => setCommandOpen(false)} items=${commandItems} />
       <div class="flex-1 max-w-[1380px] w-full mx-auto px-4 sm:px-8 py-6 sm:py-8 grid grid-cols-1 md:grid-cols-[240px_1fr] gap-8 lg:gap-12">
         <${Sidebar} route=${route} query=${query} onQuery=${setQuery} />
-        <main class="min-w-0">
+        <main ref=${mainRef} tabindex="-1" class="min-w-0">
           <${PageComponent} key=${route} keyName=${route} />
         </main>
       </div>

@@ -71,7 +71,7 @@ export function ComponentsPage() {
           <div class="flex flex-wrap gap-2 text-[11px] text-sand-muted">
             ${['buttons', 'inputs', 'data', 'feedback', 'navigation', 'cards', 'overlays'].map(id => html`<a key=${id} href=${'#' + id} class="px-2.5 py-1 rounded-lg bg-sand-surface border border-sand-border hover:text-white transition">${id}</a>`)}
           </div>
-          <input value=${query} onInput=${event => setQuery(event.currentTarget.value)} placeholder="Filter components..." class="w-full sm:w-64 bg-black border border-sand-border rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-sand-muted focus:outline-none focus:border-sand-borderHover transition" />
+          <input value=${query} onInput=${event => setQuery(event.currentTarget.value)} placeholder="Filter components..." aria-label="Filter components" class="w-full sm:w-64 bg-black border border-sand-border rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-sand-muted focus:outline-none focus:border-sand-borderHover transition" />
         </div>
       </section>
 
@@ -88,7 +88,7 @@ export function ComponentsPage() {
           ${demo('button-icon', 'Icon buttons', 'icons', html`
             <div class="flex flex-wrap gap-2">
               ${['plus', 'pencil', 'trash-2', 'download', 'settings-2'].map(icon => html`
-                <button key=${icon} onClick=${() => toast(icon + ' pressed', 'mint')} class="w-9 h-9 rounded-xl bg-black border border-sand-border hover:border-sand-borderHover flex items-center justify-center text-sand-secondary hover:text-white transition cursor-pointer"><${Icon} name=${icon} class="w-4 h-4" /></button>
+                <button key=${icon} onClick=${() => toast(icon + ' pressed', 'mint')} aria-label=${icon + ' icon button'} class="w-9 h-9 rounded-xl bg-black border border-sand-border hover:border-sand-borderHover flex items-center justify-center text-sand-secondary hover:text-white transition cursor-pointer"><${Icon} name=${icon} class="w-4 h-4" /></button>
               `)}
             </div>
           `)}
@@ -142,7 +142,7 @@ export function ComponentsPage() {
           ${demo('input-range', 'Range slider', 'value', html`
             <div class="space-y-3">
               <div class="flex justify-between text-xs"><span class="text-sand-secondary">Worker threads</span><span class="font-mono text-white">${rangeValue} cores</span></div>
-              <input type="range" min="1" max="32" value=${rangeValue} onInput=${event => setRangeValue(Number(event.currentTarget.value))} class="w-full accent-[#efbcd5] cursor-pointer" />
+              <input type="range" min="1" max="32" value=${rangeValue} onInput=${event => setRangeValue(Number(event.currentTarget.value))} aria-label="Slider value" class="w-full accent-[#efbcd5] cursor-pointer" />
               <${Progress} value=${Math.round(rangeValue / 32 * 100)} label="Capacity" />
             </div>
           `)}
@@ -169,7 +169,7 @@ export function ComponentsPage() {
             <${Card} class="space-y-4">
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div class="text-xs font-semibold text-white">Data table</div>
-                <input value=${tableQuery} onInput=${event => setTableQuery(event.currentTarget.value)} placeholder="Filter rows..." class="w-full sm:w-48 bg-black border border-sand-border rounded-lg px-3 py-2 text-xs text-white placeholder-sand-muted focus:outline-none focus:border-sand-borderHover transition" />
+                <input value=${tableQuery} onInput=${event => setTableQuery(event.currentTarget.value)} placeholder="Filter rows..." aria-label="Filter table rows" class="w-full sm:w-48 bg-black border border-sand-border rounded-lg px-3 py-2 text-xs text-white placeholder-sand-muted focus:outline-none focus:border-sand-borderHover transition" />
               </div>
               <div class="overflow-x-auto">
                 <table class="w-full text-left text-xs">
@@ -197,7 +197,13 @@ export function ComponentsPage() {
             ${visible('Avatar stack') ? html`
               <${DemoCard} title="Avatar stack" tag="people">
                 <div class="flex -space-x-2">
-                  ${['petal', 'mint', 'sky', 'butter', 'lavender'].map((accent, index) => html`<div key=${accent} class=${'w-9 h-9 rounded-full border-2 border-black flex items-center justify-center text-[10px] font-bold text-black sand-icon-box ' + accent}>U${index + 1}</div>`)}
+                  ${[
+                    { src: 'https://picsum.photos/200?random=501', alt: 'Team member 1 avatar' },
+                    { src: 'https://picsum.photos/200?random=502', alt: 'Team member 2 avatar' },
+                    { src: 'https://picsum.photos/200?random=503', alt: 'Team member 3 avatar' },
+                    { src: 'https://picsum.photos/200?random=504', alt: 'Team member 4 avatar' },
+                    { src: 'https://picsum.photos/200?random=505', alt: 'Team member 5 avatar' }
+                  ].map(avatar => html`<img key=${avatar.src} src=${avatar.src} alt=${avatar.alt} loading="lazy" width="36" height="36" class="w-9 h-9 rounded-full border-2 border-black object-cover" />`)}
                 </div>
               <//>
             ` : null}
@@ -243,11 +249,11 @@ export function ComponentsPage() {
           `)}
           ${demo('nav-stepper', 'Stepper', 'flow', html`
             <div class="flex items-center justify-between gap-2">
-              <button onClick=${() => setStep(Math.max(1, step - 1))} class="w-8 h-8 rounded-lg bg-black border border-sand-border flex items-center justify-center cursor-pointer"><${Icon} name="minus" class="w-4 h-4" /></button>
+              <button onClick=${() => setStep(Math.max(1, step - 1))} aria-label="Previous step" class="w-8 h-8 rounded-lg bg-black border border-sand-border flex items-center justify-center cursor-pointer"><${Icon} name="minus" class="w-4 h-4" /></button>
               <div class="flex items-center gap-2">
                 ${[1, 2, 3, 4].map(value => html`<span key=${value} class=${'w-7 h-7 rounded-full flex items-center justify-center text-[11px] font-mono ' + (value <= step ? 'theme-bg-primary text-black' : 'bg-sand-surface text-sand-muted')}>${value}</span>`)}
               </div>
-              <button onClick=${() => setStep(Math.min(4, step + 1))} class="w-8 h-8 rounded-lg bg-black border border-sand-border flex items-center justify-center cursor-pointer"><${Icon} name="plus" class="w-4 h-4" /></button>
+              <button onClick=${() => setStep(Math.min(4, step + 1))} aria-label="Next step" class="w-8 h-8 rounded-lg bg-black border border-sand-border flex items-center justify-center cursor-pointer"><${Icon} name="plus" class="w-4 h-4" /></button>
             </div>
           `)}
           ${demo('nav-pagination', 'Pagination', 'pages', html`
@@ -302,7 +308,7 @@ export function ComponentsPage() {
           `)}
           ${demo('overlay-tooltip', 'Tooltip', 'hint', html`
             <div class="group relative inline-flex">
-              <button class="w-9 h-9 rounded-xl bg-black border border-sand-border flex items-center justify-center cursor-pointer"><${Icon} name="circle-help" class="w-4 h-4 text-sand-secondary" /></button>
+              <button aria-label="Show help" class="w-9 h-9 rounded-xl bg-black border border-sand-border flex items-center justify-center cursor-pointer"><${Icon} name="circle-help" class="w-4 h-4 text-sand-secondary" /></button>
               <span class="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap px-2.5 py-1 rounded-lg bg-sand-surface border border-sand-border text-[10px] text-white opacity-0 group-hover:opacity-100 transition">Helpful hint</span>
             </div>
           `)}

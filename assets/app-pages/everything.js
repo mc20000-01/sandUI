@@ -1,15 +1,19 @@
 /* Every Element gallery: one instance of each building block, with search,
    filters, three view modes, direct jump links and copy/Studio actions. */
-import { useState } from 'https://esm.sh/preact@10.26.4/hooks';
+import { useState, useRef } from 'https://esm.sh/preact@10.26.4/hooks';
 import {
   html, Icon, Link, Button, PillButton, Card, PageHead, SectionTitle,
   StatTile, StatusBadge, Switch, Progress, Spinner, SPINNER_PATTERNS,
-  CodeBlock, EmptyState, useIcons
+  CodeBlock, EmptyState, useIcons, useId
 } from './shared.js';
+import { useDialogFocus } from './overlay.js';
+import { Rating } from './ui-kit.js';
 
 function toast(message, accent) {
   if (window.showToast) window.showToast(message, accent || 'mint');
 }
+
+const formatRating = value => String(Number(Number(value).toFixed(2)));
 
 function SpecimenCard({ item, view, onCopy }) {
   const compact = view === 'compact';
@@ -53,10 +57,15 @@ export function EverythingPage() {
   const [tab, setTab] = useState('Overview');
   const [popover, setPopover] = useState(false);
   const [modal, setModal] = useState(false);
+  const dialogRef = useRef(null);
+  const dialogId = useId('sand-gallery-dialog');
+  useDialogFocus(modal, dialogRef, () => setModal(false));
   const [query, setQuery] = useState('');
   const [range, setRange] = useState(72);
   const [checked, setChecked] = useState(true);
   const [rating, setRating] = useState(4);
+  const [ratingSplits, setRatingSplits] = useState(2);
+  const ratingSplitsId = useId('sand-rating-splits');
   const [page, setPage] = useState(2);
   const [expanded, setExpanded] = useState(false);
   const [category, setCategory] = useState('All');
@@ -314,10 +323,37 @@ export function EverythingPage() {
       render: () => html`<div class="flex items-center gap-2 text-xs text-sand-secondary"><span class="sand-notification-dot"></span>New activity</div>`
     },
     {
-      id: 'rating', name: 'Rating', category: 'Actions', icon: 'star', studio: 'button', props: 'value, max',
-      note: 'Star selection with live feedback.',
-      code: '<${Icon} name="star" class="theme-text-primary" />',
-      render: () => html`<div class="flex gap-1">${[1, 2, 3, 4, 5].map(value => html`<button key=${value} type="button" title=${'Rate ' + value} aria-label=${'Rate ' + value} onClick=${() => { setRating(value); toast('Rated ' + value, 'butter'); }}><${Icon} name="star" class=${'w-4 h-4 ' + (value <= rating ? 'theme-text-primary' : 'text-sand-muted')} /></button>`)}</div>`
+      id: 'rating', name: 'Rating', category: 'Actions', icon: 'star', studio: 'button', props: 'value, max, splits',
+      note: 'Star selection with live feedback and selectable split steps.',
+      code: () => '<${Rating} value={' + formatRating(rating) + '} max={5} splits={' + ratingSplits + '} onChange={setRating} />',
+      render: () => html`
+        <div class="w-full max-w-sm space-y-2">
+          <${Rating}
+            value=${rating}
+            max=${5}
+            splits=${ratingSplits}
+            label="Rating"
+            onChange=${next => { setRating(next); toast('Rated ' + formatRating(next), 'butter'); }}
+          />
+          <div class="flex flex-wrap items-center gap-2 text-[10px] text-sand-secondary">
+            <label for=${ratingSplitsId}>Star splits</label>
+            <select
+              id=${ratingSplitsId}
+              value=${ratingSplits}
+              class="bg-black border border-sand-border rounded-lg px-2 py-1 text-[10px] text-white"
+              onChange=${event => {
+                const parts = Number(event.currentTarget.value);
+                setRatingSplits(parts);
+                setRating(Math.round(rating * parts) / parts);
+              }}
+            >
+              <option value="1">Whole</option>
+              <option value="2">Halves</option>
+              <option value="4">Quarters</option>
+            </select>
+          </div>
+        </div>
+      `
     },
     {
       id: 'accordion', name: 'Accordion', category: 'Actions', icon: 'chevrons-up-down', studio: 'card', props: 'open, title',
@@ -362,7 +398,8 @@ export function EverythingPage() {
   useIcons([query, category, view, pill, toggle, tab, popover, modal, checked, rating, page, expanded, filtered.length]);
 
   const copyItem = item => {
-    const ok = window.safeCopy ? window.safeCopy(item.code) : false;
+    const code = typeof item.code === 'function' ? item.code() : item.code;
+    const ok = window.safeCopy ? window.safeCopy(code) : false;
     toast(ok ? 'Copied ' + item.name + ' snippet' : 'Copy failed. Select the snippet in Studio instead.', ok ? 'mint' : 'magenta');
   };
 
@@ -418,9 +455,9 @@ export function EverythingPage() {
       </div>
 
       ${modal ? html`
-        <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4" onMouseDown=${() => setModal(false)} role="presentation">
-          <div class="sand-card p-6 w-full max-w-md space-y-4" role="dialog" aria-modal="true" aria-labelledby="gallery-dialog-title" onMouseDown=${event => event.stopPropagation()}>
-            <h2 id="gallery-dialog-title" class="text-lg font-bold text-white">Dialog surface</h2>
+        <div ref=${dialogRef} class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4" onMouseDown=${() => setModal(false)} role="presentation">
+          <div class="sand-card p-6 w-full max-w-md space-y-4" role="dialog" aria-modal="true" aria-labelledby=${dialogId + '-title'} tabindex="-1" onMouseDown=${event => event.stopPropagation()}>
+            <h2 id=${dialogId + '-title'} class="text-lg font-bold text-white">Dialog surface</h2>
             <p class="text-xs text-sand-secondary">One modal instance, closed with a button, Escape or the backdrop.</p>
             <div class="flex justify-end gap-2"><${Button} onClick=${() => setModal(false)}>Cancel</${Button}><${Button} variant="primary" onClick=${() => { setModal(false); toast('Dialog confirmed'); }}>Confirm</${Button}></div>
           </div>

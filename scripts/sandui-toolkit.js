@@ -98,7 +98,8 @@ async function checkRoutes() {
     { path: '/api/ideas', expected: 200 },
     { path: '/api/admin/status', expected: 200 },
     { path: '/api/admin/bans', expected: 401 },
-    { path: '/api/admin/ideas', expected: 401 }
+    // 403 means no admin IP has been claimed; 401 means no valid session.
+    { path: '/api/admin/ideas', expected: [401, 403] }
   ];
   pageKeys().forEach(key => checks.push({ path: '/demo/' + key, expected: 200 }));
   moduleFiles().forEach(name => checks.push({ path: '/assets/app-pages/' + name, expected: 200 }));
@@ -106,9 +107,10 @@ async function checkRoutes() {
 
   const results = [];
   for (const check of checks) {
+    const expected = Array.isArray(check.expected) ? check.expected : [check.expected];
     try {
       const { response } = await request(check.path);
-      results.push(Object.assign({}, check, { status: response.status, ok: response.status === check.expected }));
+      results.push(Object.assign({}, check, { status: response.status, ok: expected.includes(response.status) }));
     } catch (err) {
       results.push(Object.assign({}, check, { status: 0, ok: false, error: err.message }));
     }
@@ -119,7 +121,8 @@ async function checkRoutes() {
 function printRoutes(results) {
   results.forEach(item => {
     const flag = item.ok ? 'ok  ' : 'FAIL';
-    console.log(flag + ' ' + String(item.status).padEnd(4) + ' ' + item.path + ' (expected ' + item.expected + ')');
+    const expected = Array.isArray(item.expected) ? item.expected.join(' or ') : item.expected;
+    console.log(flag + ' ' + String(item.status).padEnd(4) + ' ' + item.path + ' (expected ' + expected + ')');
   });
   const failures = results.filter(item => !item.ok).length;
   console.log(failures ? failures + ' route(s) failed.' : 'All ' + results.length + ' routes passed.');

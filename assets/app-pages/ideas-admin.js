@@ -4,8 +4,8 @@ import { html, Icon, Card, Button, StatusBadge, Link, PageHead, EmptyState, useI
 
 async function api(method, url, body) {
   const options = { method, credentials: 'same-origin', headers: { Accept: 'application/json' } };
+  if (method !== 'GET' && method !== 'HEAD') options.headers['Content-Type'] = 'application/json';
   if (body !== undefined) {
-    options.headers['Content-Type'] = 'application/json';
     options.body = JSON.stringify(body);
   }
   const response = await fetch(url, options);

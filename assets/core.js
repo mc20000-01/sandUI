@@ -231,17 +231,20 @@ function applyStoredTheme() {
 /* ---------- Clipboard helpers ---------- */
 function safeCopy(text) {
   const textarea = document.createElement('textarea');
-  textarea.value = text;
+  textarea.value = String(text == null ? '' : text);
+  textarea.setAttribute('readonly', '');
   textarea.style.position = 'fixed';
   textarea.style.opacity = '0';
   document.body.appendChild(textarea);
   textarea.select();
+  let ok = false;
   try {
-    document.execCommand('copy');
+    ok = document.execCommand('copy');
   } catch (err) {
     console.error('Copy failed', err);
   }
   document.body.removeChild(textarea);
+  return ok;
 }
 
 function copyHex(hex) {
@@ -268,7 +271,13 @@ function showToast(message, accent) {
 
   const toast = document.createElement('div');
   toast.className = 'pointer-events-auto bg-[#0c0c0e] border border-[#26262e] text-white px-4 py-2.5 rounded-xl text-xs font-medium flex items-center gap-2.5 transition-all duration-200 translate-y-2 opacity-0';
-  toast.innerHTML = '<span class="w-2 h-2 rounded-full flex-shrink-0" style="background:' + dotColor + ';"></span><span>' + message + '</span>';
+  const dot = document.createElement('span');
+  dot.className = 'w-2 h-2 rounded-full flex-shrink-0';
+  dot.style.background = /^#[0-9a-f]{6}$/i.test(String(dotColor)) ? dotColor : '#efbcd5';
+  const text = document.createElement('span');
+  text.textContent = String(message == null ? '' : message);
+  toast.appendChild(dot);
+  toast.appendChild(text);
   container.appendChild(toast);
 
   requestAnimationFrame(() => {
@@ -483,6 +492,8 @@ window.applyStoredTheme = applyStoredTheme;
 window.createSandPalette = createSandPalette;
 window.applyCustomTheme = applyCustomTheme;
 window.syncThemeIndicators = syncThemeIndicators;
+window.showToast = showToast;
+window.safeCopy = safeCopy;
 Object.defineProperty(window, 'activePaletteKey', {
   configurable: true,
   get: function () { return activePaletteKey; },

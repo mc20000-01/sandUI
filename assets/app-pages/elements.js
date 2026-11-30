@@ -1,11 +1,12 @@
 /* Extended sandUI element library with interactive examples and copyable classes. */
 import { h } from 'https://esm.sh/preact@10.26.4';
-import { useState } from 'https://esm.sh/preact@10.26.4/hooks';
+import { useState, useRef } from 'https://esm.sh/preact@10.26.4/hooks';
 import {
   html, Icon, Link, Button, Card, PageHead, SectionTitle, CodeBlock,
   EmptyState, StatTile, Switch, Progress, StatusBadge, Spinner,
-  SPINNER_PATTERNS, useIcons
+  SPINNER_PATTERNS, useIcons, useId
 } from './shared.js';
+import { useDialogFocus } from './overlay.js';
 
 const INITIAL_CHIPS = ['Petal', 'Mint', 'Sky', 'Butter'];
 const INITIAL_ALERTS = [
@@ -58,6 +59,9 @@ export function ElementsPage() {
   const [showSkeleton, setShowSkeleton] = useState(false);
   const [popover, setPopover] = useState(false);
   const [modal, setModal] = useState(false);
+  const dialogRef = useRef(null);
+  const dialogId = useId('sand-element-dialog');
+  useDialogFocus(modal, dialogRef, () => setModal(false));
   const [page, setPage] = useState(2);
   const [favorite, setFavorite] = useState(false);
 
@@ -133,7 +137,7 @@ export function ElementsPage() {
             `)}
           </div>
           <div class="flex gap-2">
-            <input value=${chipText} onInput=${event => setChipText(event.currentTarget.value)} placeholder="New chip label" class="flex-1 bg-black border border-sand-border rounded-xl px-3 py-2.5 text-xs text-white placeholder-sand-muted focus:outline-none focus:border-sand-borderHover" />
+            <input value=${chipText} onInput=${event => setChipText(event.currentTarget.value)} placeholder="New chip label" aria-label="New chip label" class="flex-1 bg-black border border-sand-border rounded-xl px-3 py-2.5 text-xs text-white placeholder-sand-muted focus:outline-none focus:border-sand-borderHover" />
             <${Button} onClick=${addChip}>Add chip</${Button}>
           </div>
           <div class="sand-divider"></div>
@@ -322,14 +326,14 @@ export function ElementsPage() {
       </section>
 
       ${modal ? html`
-        <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4" onClick=${() => setModal(false)}>
-          <div class="sand-card p-6 w-full max-w-md space-y-4" onClick=${event => event.stopPropagation()}>
+        <div ref=${dialogRef} class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4" onClick=${() => setModal(false)}>
+          <div class="sand-card p-6 w-full max-w-md space-y-4" role="dialog" aria-modal="true" aria-labelledby=${dialogId + '-title'} tabindex="-1" onClick=${event => event.stopPropagation()}>
             <div class="flex items-start justify-between gap-3">
               <div class="sand-icon-box theme-icon-active"><${Icon} name="sparkles" class="w-4 h-4" /></div>
               <button class="sand-chip-remove" title="Close dialog" onClick=${() => setModal(false)}>x</button>
             </div>
             <div class="space-y-1.5">
-              <h2 class="text-lg font-bold text-white">Element preview</h2>
+              <h2 id=${dialogId + '-title'} class="text-lg font-bold text-white">Element preview</h2>
               <p class="text-xs text-sand-secondary">This dialog uses the shared card surface and a plain close control.</p>
             </div>
             <div class="flex items-center justify-between p-3 rounded-xl bg-black border border-sand-border">

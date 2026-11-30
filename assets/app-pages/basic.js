@@ -139,7 +139,7 @@ export function AccountPage() {
       <section class="ui-section grid grid-cols-1 lg:grid-cols-[300px_1fr] gap-5">
         <div class="space-y-5">
           <${Card} class="space-y-4 text-center">
-            <div class="w-20 h-20 rounded-2xl theme-bg-primary mx-auto flex items-center justify-center text-black"><${Icon} name="user-round" class="w-9 h-9" /></div>
+            <img src="https://picsum.photos/200?random=601" alt="sandUser profile photo" loading="lazy" width="80" height="80" class="w-20 h-20 rounded-2xl object-cover border border-sand-border mx-auto" />
             <div>
               <div class="text-base font-bold text-white">sandUser</div>
               <div class="text-xs text-sand-secondary">Origin node operator</div>

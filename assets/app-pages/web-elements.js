@@ -5,10 +5,11 @@ import {
   html, Icon, Link, Button, PillButton, Card, PageHead, SectionTitle,
   CodeBlock, EmptyState, useIcons, refreshIcons, SPINNER_PATTERNS
 } from './shared.js';
+import { sanitizeNode, sanitizeFragment, escapeText } from '../element-sanitizer.js';
 
 const el = (type, attrs, text) => {
-  const pairs = Object.keys(attrs || {}).map(key => ' ' + key + '="' + attrs[key] + '"').join('');
-  return '<element data="' + type + '"' + pairs + '>' + (text || '') + '</element>';
+  const pairs = Object.keys(attrs || {}).map(key => ' ' + key + '="' + escapeText(attrs[key]) + '"').join('');
+  return '<element data="' + type + '"' + pairs + '>' + escapeText(text || '') + '</element>';
 };
 
 const PRESETS = [
@@ -122,7 +123,7 @@ const CATALOG = [
   { name: 'Tabs', type: 'tabs', category: 'Actions', note: 'Keyboard-accessible tab strip with a live panel.', markup: el('tabs', { items: 'Overview,Activity,Settings' }, '') },
   { name: 'Pagination', type: 'pagination', category: 'Actions', note: 'Previous and next controls with disabled end states.', markup: el('pagination', { page: '2', total: '4' }, '') },
   { name: 'Steps', type: 'steps', category: 'Actions', note: 'Ordered progress through a short workflow.', markup: el('steps', { current: '2' }, '') },
-  { name: 'Rating', type: 'rating', category: 'Actions', note: 'Star selection with live accent feedback.', markup: el('rating', { value: '4' }, '') },
+  { name: 'Rating', type: 'rating', category: 'Actions', note: 'Star selection with split steps and live accent feedback.', markup: el('rating', { value: '3.5', splits: '2', label: 'Rating' }, '') },
   { name: 'Toast trigger', type: 'toast', category: 'Actions', note: 'Non-blocking notice through the shared toast host.', markup: el('toast', { message: 'Saved without leaving the page' }, 'Show toast') },
 
   { name: 'Text input', type: 'input', category: 'Forms', note: 'Single-line field with label and placeholder.', markup: el('input', { label: 'Display name', value: 'sand UI' }, '') },
@@ -216,72 +217,60 @@ const SETUP_CODE = [
   '<script>window.SandElements.upgrade(document.getElementById("feed"));</script>'
 ].join('\n');
 
-const SAFE_TAGS = new Set([
-  'div', 'span', 'p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'section', 'article',
-  'ul', 'ol', 'li', 'br', 'hr', 'strong', 'em', 'code', 'small', 'label', 'button',
-  'nav', 'header', 'footer', 'main', 'aside'
-]);
-
-const SAFE_ATTRS = new Set([
-  'class', 'title', 'role', 'id', 'tabindex', 'aria-label', 'aria-expanded',
-  'aria-checked', 'aria-pressed', 'aria-valuenow', 'aria-valuemin', 'aria-valuemax',
-  'data', 'data-sand-element', 'variant', 'size', 'icon', 'label', 'body', 'value',
-  'options', 'checked', 'active', 'disabled', 'loading', 'placeholder', 'tone',
-  'rows', 'maxlength', 'type', 'color', 'content', 'items', 'page', 'total',
-  'current', 'start', 'end', 'filename', 'code', 'initials', 'meta', 'accent',
-  'message', 'multiple', 'presence', 'interactive', 'min', 'max', 'href', 'keys',
-  'pattern', 'speed', 'reverse', 'spinner-pattern', 'spinner-speed'
-]);
-
-function sanitizeNode(node) {
-  if (node.nodeType === 3) return document.createTextNode(node.nodeValue || '');
-  if (node.nodeType !== 1) return null;
-  const tag = node.tagName.toLowerCase();
-  const custom = tag === 'element' || tag === 'sand-element' || tag.indexOf('sand-') === 0;
-  if (!custom && !SAFE_TAGS.has(tag)) return null;
-  const clone = document.createElement(tag);
-  Array.prototype.forEach.call(node.attributes || [], attribute => {
-    const name = attribute.name.toLowerCase();
-    if (name.indexOf('on') === 0 || name === 'style' || name === 'srcdoc') return;
-    if (!SAFE_ATTRS.has(name) && name.indexOf('aria-') !== 0 && name.indexOf('data-') !== 0) return;
-    clone.setAttribute(name, attribute.value);
-  });
-  Array.prototype.forEach.call(node.childNodes || [], child => {
-    const safe = sanitizeNode(child);
-    if (safe) clone.appendChild(safe);
-  });
-  return clone;
-}
+const DOM_API = {
+  createElement: tag => document.createElement(tag),
+  createTextNode: text => document.createTextNode(text),
+  createDocumentFragment: () => document.createDocumentFragment()
+};
 
 function renderMarkup(container, source) {
   if (!container) return;
   container.replaceChildren();
   const parsed = new DOMParser().parseFromString(String(source || ''), 'text/html');
-  Array.prototype.forEach.call(parsed.body.childNodes, node => {
-    const safe = sanitizeNode(node);
-    if (safe) container.appendChild(safe);
-  });
+  const fragment = sanitizeFragment(parsed.body.childNodes, DOM_API);
+  container.appendChild(fragment);
   if (window.SandElements && typeof window.SandElements.upgrade === 'function') {
     window.SandElements.upgrade(container);
   }
   refreshIcons();
 }
 
+let runtimeLoad = null;
 function loadRuntime(done) {
   if (window.SandElements) {
     done();
     return;
   }
-  let script = document.getElementById('sand-element-runtime-loader');
-  if (!script) {
-    script = document.createElement('script');
-    script.id = 'sand-element-runtime-loader';
-    script.src = '/assets/element-runtime.js';
-    script.addEventListener('load', done, { once: true });
-    document.head.appendChild(script);
-  } else {
-    script.addEventListener('load', done, { once: true });
+  if (!runtimeLoad) {
+    runtimeLoad = new Promise((resolve, reject) => {
+      let script = document.getElementById('sand-element-runtime-loader');
+      if (script && script.dataset.sanduiFailed === '1') {
+        script.remove();
+        script = null;
+      }
+      if (!script) {
+        script = document.createElement('script');
+        script.id = 'sand-element-runtime-loader';
+        script.src = '/assets/element-runtime.js';
+        document.head.appendChild(script);
+      }
+      script.addEventListener('load', () => {
+        if (window.SandElements) resolve();
+        else {
+          script.dataset.sanduiFailed = '1';
+          reject(new Error('Runtime loaded without SandElements'));
+        }
+      }, { once: true });
+      script.addEventListener('error', () => {
+        script.dataset.sanduiFailed = '1';
+        reject(new Error('Runtime script failed to load'));
+      }, { once: true });
+    });
   }
+  runtimeLoad.then(done, err => {
+    runtimeLoad = null;
+    toast('Element runtime could not be loaded: ' + err.message, 'magenta');
+  });
 }
 
 function toast(message, accent) {

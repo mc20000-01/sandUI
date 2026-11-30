@@ -60,7 +60,7 @@ These rules apply to every file in this repository.
 36. The first IP that successfully submits an idea is claimed as the admin IP and stored in `data/admin.json`. If the file is missing, the server re-derives the claim from the earliest stored idea.
 37. Login uses the username in `SANDUI_ADMIN_USER` (default `admin`) and the password digest in `SANDUI_ADMIN_PASSWORD` or `SANDUI_ADMIN_PASSWORD_SHA256`. Never hardcode a password in source, docs, service files or pages. Login works from any IP once the admin claim exists; the claimed IP records who earned admin but does not lock the login to that address.
 38. A valid admin session bypasses both idea limits: unlimited ideas and unlimited characters per submission. The request body cap is raised to 2 MB for admins.
-39. Admin sessions use an HttpOnly cookie `sandui_admin`, expire after 8 hours, and are held in memory only. Sessions are not bound to an IP so a changing address does not log the admin out.
+39. Admin sessions use an HttpOnly cookie `sandui_admin`, expire after 8 hours, and are held in memory only. Sessions are bound to the client IP; a changing address ends the session.
 40. Admin API routes are `GET /api/admin/status`, `POST /api/admin/login`, `POST /api/admin/logout`, `GET /api/admin/ideas` and the `/api/admin/bans` routes.
 41. The admin page is reachable at `/demo/admin`. Render all idea text as text, never as HTML.
 
@@ -68,7 +68,7 @@ These rules apply to every file in this repository.
 
 42. Bans are stored in `data/bans.json` with IP, reason, timestamp and source (`manual` or `auto`).
 43. A banned IP receives HTTP 403 for every route: pages, assets, files, APIs and health. The block happens before any route handling, so the GUI is never served.
-44. The ban check looks at both the socket address and `x-forwarded-for`, so spoofing the header cannot bypass a socket-level ban.
+44. `x-forwarded-for` is honored only from addresses listed in `SANDUI_TRUST_PROXY`. The ban check covers both the socket address and forwarded candidates, and the socket IP remains a ban candidate even when trusted proxy headers are present.
 45. Repeated-word spam ideas are auto-banned. A submission with three or more of the same word making up most of the text triggers the ban, and the idea is rejected without being stored. Short ideas of fewer than three words are never auto-banned.
 46. Admin routes are `GET /api/admin/bans`, `POST /api/admin/bans` with `{ip, reason}`, and `DELETE /api/admin/bans?ip=...`. All require an admin session.
 47. The admin page has a ban manager with add and unban controls. Show bans to admins only.
@@ -110,13 +110,20 @@ These rules apply to every file in this repository.
 71. Every new runtime type needs a catalog entry, visual QA, theme support, keyboard access and a raw HTML mirror example.
 72. Spinners expose ten named patterns through a `pattern` prop/attribute. Size, speed, reverse and color stay configurable in Preact, Studio, the HTML runtime and the raw mirrors.
 73. Shared cards carry their own padding so galleries do not squeeze content. StatTiles use equal vertical and horizontal padding with no forced min-height; gallery previews keep a generous minimum area in all view modes.
+74. Use picsum only for sample imagery placeholders: `https://picsum.photos/{width}/{height}` or square `https://picsum.photos/{width}`. Prefer explicit sizes that fit the layout, keep meaningful `alt` text (or `alt=""` only for decorative thumbnails adjacent to a text label), use `loading="lazy"` where sensible, and avoid inline styles that break the CSS scale checker. Do not replace Lucide icons or decorative CSS with images.
+75. Fractional ratings use `splits` to define selectable pieces per star. Only safe numeric values `1`, `2`, or `4` are accepted; sanitizer/runtime validation must reject unsafe or non-numeric values. The plain HTML runtime `splits` attribute and Every Element selector must stay in sync with the Preact component.
 
 ## Spacing and radius scale
 
-74. Spacing values for padding, margin, gap, inset and offsets use 0, 1, 2, 3, 4, 6, 8, 10, 12, 14, 16, 18, 20, 24, 28, 32, 36, 40, 44, 48, 56, 64, 72, 80 or 96 px. Negative values are allowed only for resets and offsets.
-75. Radius values use 0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 24, 999 px or 50%/100%. Keep nested corners concentric: outer card radius must be at least as large as the inner box radius.
-76. Prefer `var(--sand-space-*)` and `var(--sand-radius-*)` when a token exists. Run `python3 scripts/check-css-scale.py` before committing; it checks CSS declarations, inline styles and Tailwind utilities, and it intentionally skips `demo.html`.
-77. Elements that wrap other elements use `--sand-space-card` (20px) for their base padding, matching `StatTile`. The checker requires that token on `.sand-card`, `.sand-stat-tile` and `.sand-gallery-card`; compact variants may override it deliberately.
+76. Spacing values for padding, margin, gap, inset and offsets use 0, 1, 2, 3, 4, 6, 8, 10, 12, 14, 16, 18, 20, 24, 28, 32, 36, 40, 44, 48, 56, 64, 72, 80 or 96 px. Negative values are allowed only for resets and offsets.
+77. Radius values use 0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 24, 999 px or 50%/100%. Keep nested corners concentric: outer card radius must be at least as large as the inner box radius.
+78. Prefer `var(--sand-space-*)` and `var(--sand-radius-*)` when a token exists. Run `python3 scripts/check-css-scale.py` before committing; it checks CSS declarations, inline styles and Tailwind utilities, and it intentionally skips `demo.html`.
+79. Elements that wrap other elements use `--sand-space-card` (20px) for their base padding, matching `StatTile`. The checker requires that token on `.sand-card`, `.sand-stat-tile` and `.sand-gallery-card`; compact variants may override it deliberately.
+
+## Testing
+
+80. Run automated checks before reporting changes: JS syntax checks for edited JS files; `python3 -m py_compile scripts/check-css-scale.py && python3 scripts/check-css-scale.py`; `python3 scripts/check-css-scale.py --json` when machine-readable output is useful; `node --test tests/*.test.mjs`; `node scripts/sandui-toolkit.js routes`; `node scripts/sandui-toolkit.js doctor`; and `./test-routes.sh` against an isolated server.
+81. Tests and smoke checks must use isolated `SANDUI_DATA_DIR` and never touch production data. Do not contact external production hosts during automated checks.
 
 ## Reviewed ideas
 

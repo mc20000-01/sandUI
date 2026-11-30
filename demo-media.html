@@ -12,7 +12,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="assets/tailwind.config.js"></script>
   <link rel="stylesheet" href="assets/styles.css">
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
 </head>
 <body data-page="demo-media" class="min-h-screen flex flex-col selection:bg-sand-lavender/30 selection:text-white">
 
@@ -51,51 +51,51 @@
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             <article data-media-card data-media-category="nature" class="sand-card overflow-hidden filterable-item">
-              <div class="h-40 relative flex items-center justify-center" style="background:linear-gradient(135deg,#2b473b,#bcefd5);">
-                <i data-lucide="mountain" class="w-10 h-10 text-white/80"></i>
-                <button onclick="toggleMediaFavorite(this)" data-media-label="Mint Hills" aria-pressed="false" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/30 border border-white/10 text-white/70 flex items-center justify-center cursor-pointer transition"><i data-lucide="heart" class="w-4 h-4" fill="none"></i></button>
+              <div class="relative">
+                <img src="https://picsum.photos/640/360?random=101" alt="Misty forest landscape" loading="lazy" width="640" height="360" class="w-full h-40 object-cover">
+                <button onclick="toggleMediaFavorite(this)" data-media-label="Mint Hills" aria-pressed="false" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/40 border border-white/10 text-white/80 flex items-center justify-center cursor-pointer transition"><i data-lucide="heart" class="w-4 h-4" fill="none"></i></button>
               </div>
-              <div class="p-4"><div class="text-sm font-semibold text-white">Mint Hills</div><div class="text-[11px] text-sand-secondary">Nature &middot; 2400 x 1600</div></div>
+              <div class="p-4"><div class="text-sm font-semibold text-white">Mint Hills</div><div class="text-[11px] text-sand-secondary">Nature &middot; picsum.photos sample</div></div>
             </article>
 
             <article data-media-card data-media-category="ui" class="sand-card overflow-hidden filterable-item">
-              <div class="h-40 relative flex items-center justify-center" style="background:linear-gradient(135deg,#324254,#bcd5ef);">
-                <i data-lucide="layout-template" class="w-10 h-10 text-white/80"></i>
-                <button onclick="toggleMediaFavorite(this)" data-media-label="Sky Layout" aria-pressed="false" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/30 border border-white/10 text-white/70 flex items-center justify-center cursor-pointer transition"><i data-lucide="heart" class="w-4 h-4" fill="none"></i></button>
+              <div class="relative">
+                <img src="https://picsum.photos/640/360?random=102" alt="City skyline at dusk" loading="lazy" width="640" height="360" class="w-full h-40 object-cover">
+                <button onclick="toggleMediaFavorite(this)" data-media-label="Sky Layout" aria-pressed="false" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/40 border border-white/10 text-white/80 flex items-center justify-center cursor-pointer transition"><i data-lucide="heart" class="w-4 h-4" fill="none"></i></button>
               </div>
-              <div class="p-4"><div class="text-sm font-semibold text-white">Sky Layout</div><div class="text-[11px] text-sand-secondary">UI &middot; 1920 x 1080</div></div>
+              <div class="p-4"><div class="text-sm font-semibold text-white">Sky Layout</div><div class="text-[11px] text-sand-secondary">UI &middot; picsum.photos sample</div></div>
             </article>
 
             <article data-media-card data-media-category="brand" class="sand-card overflow-hidden filterable-item">
-              <div class="h-40 relative flex items-center justify-center" style="background:linear-gradient(135deg,#4b4536,#efdfbc);">
-                <i data-lucide="badge-percent" class="w-10 h-10 text-white/80"></i>
-                <button onclick="toggleMediaFavorite(this)" data-media-label="Butter Poster" aria-pressed="false" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/30 border border-white/10 text-white/70 flex items-center justify-center cursor-pointer transition"><i data-lucide="heart" class="w-4 h-4" fill="none"></i></button>
+              <div class="relative">
+                <img src="https://picsum.photos/640/360?random=103" alt="Abstract light pattern" loading="lazy" width="640" height="360" class="w-full h-40 object-cover">
+                <button onclick="toggleMediaFavorite(this)" data-media-label="Butter Poster" aria-pressed="false" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/40 border border-white/10 text-white/80 flex items-center justify-center cursor-pointer transition"><i data-lucide="heart" class="w-4 h-4" fill="none"></i></button>
               </div>
-              <div class="p-4"><div class="text-sm font-semibold text-white">Butter Poster</div><div class="text-[11px] text-sand-secondary">Brand &middot; 1600 x 2000</div></div>
+              <div class="p-4"><div class="text-sm font-semibold text-white">Butter Poster</div><div class="text-[11px] text-sand-secondary">Brand &middot; picsum.photos sample</div></div>
             </article>
 
             <article data-media-card data-media-category="nature" class="sand-card overflow-hidden filterable-item">
-              <div class="h-40 relative flex items-center justify-center" style="background:linear-gradient(135deg,#2e294e,#be97c6);">
-                <i data-lucide="moon-star" class="w-10 h-10 text-white/80"></i>
-                <button onclick="toggleMediaFavorite(this)" data-media-label="Lilac Night" aria-pressed="false" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/30 border border-white/10 text-white/70 flex items-center justify-center cursor-pointer transition"><i data-lucide="heart" class="w-4 h-4" fill="none"></i></button>
+              <div class="relative">
+                <img src="https://picsum.photos/640/360?random=104" alt="Mountain lake reflection" loading="lazy" width="640" height="360" class="w-full h-40 object-cover">
+                <button onclick="toggleMediaFavorite(this)" data-media-label="Lilac Night" aria-pressed="false" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/40 border border-white/10 text-white/80 flex items-center justify-center cursor-pointer transition"><i data-lucide="heart" class="w-4 h-4" fill="none"></i></button>
               </div>
-              <div class="p-4"><div class="text-sm font-semibold text-white">Lilac Night</div><div class="text-[11px] text-sand-secondary">Nature &middot; 2400 x 1600</div></div>
+              <div class="p-4"><div class="text-sm font-semibold text-white">Lilac Night</div><div class="text-[11px] text-sand-secondary">Nature &middot; picsum.photos sample</div></div>
             </article>
 
             <article data-media-card data-media-category="ui" class="sand-card overflow-hidden filterable-item">
-              <div class="h-40 relative flex items-center justify-center" style="background:linear-gradient(135deg,#4b3b52,#efbcd5);">
-                <i data-lucide="panels-top-left" class="w-10 h-10 text-white/80"></i>
-                <button onclick="toggleMediaFavorite(this)" data-media-label="Petal Dashboard" aria-pressed="false" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/30 border border-white/10 text-white/70 flex items-center justify-center cursor-pointer transition"><i data-lucide="heart" class="w-4 h-4" fill="none"></i></button>
+              <div class="relative">
+                <img src="https://picsum.photos/640/360?random=105" alt="Street architecture detail" loading="lazy" width="640" height="360" class="w-full h-40 object-cover">
+                <button onclick="toggleMediaFavorite(this)" data-media-label="Petal Dashboard" aria-pressed="false" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/40 border border-white/10 text-white/80 flex items-center justify-center cursor-pointer transition"><i data-lucide="heart" class="w-4 h-4" fill="none"></i></button>
               </div>
-              <div class="p-4"><div class="text-sm font-semibold text-white">Petal Dashboard</div><div class="text-[11px] text-sand-secondary">UI &middot; 1920 x 1200</div></div>
+              <div class="p-4"><div class="text-sm font-semibold text-white">Petal Dashboard</div><div class="text-[11px] text-sand-secondary">UI &middot; picsum.photos sample</div></div>
             </article>
 
             <article data-media-card data-media-category="brand" class="sand-card overflow-hidden filterable-item">
-              <div class="h-40 relative flex items-center justify-center" style="background:linear-gradient(135deg,#4b5267,#d7aace);">
-                <i data-lucide="sparkle" class="w-10 h-10 text-white/80"></i>
-                <button onclick="toggleMediaFavorite(this)" data-media-label="Orchid Campaign" aria-pressed="false" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/30 border border-white/10 text-white/70 flex items-center justify-center cursor-pointer transition"><i data-lucide="heart" class="w-4 h-4" fill="none"></i></button>
+              <div class="relative">
+                <img src="https://picsum.photos/640/360?random=106" alt="Colorful textured surface" loading="lazy" width="640" height="360" class="w-full h-40 object-cover">
+                <button onclick="toggleMediaFavorite(this)" data-media-label="Orchid Campaign" aria-pressed="false" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/40 border border-white/10 text-white/80 flex items-center justify-center cursor-pointer transition"><i data-lucide="heart" class="w-4 h-4" fill="none"></i></button>
               </div>
-              <div class="p-4"><div class="text-sm font-semibold text-white">Orchid Campaign</div><div class="text-[11px] text-sand-secondary">Brand &middot; 1800 x 1800</div></div>
+              <div class="p-4"><div class="text-sm font-semibold text-white">Orchid Campaign</div><div class="text-[11px] text-sand-secondary">Brand &middot; picsum.photos sample</div></div>
             </article>
           </div>
         </div>
