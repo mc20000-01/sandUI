@@ -32,12 +32,12 @@ function updateIdeaCount() {
   const length = input.value.length;
   if (ideaState.unlimited) {
     counter.textContent = length + ' characters (unlimited)';
-    counter.className = 'text-[11px] font-mono text-sand-muted';
+    counter.className = 'text-[13px] font-mono text-sand-muted';
   } else {
     counter.textContent = length + ' / ' + ideaState.maxChars + ' characters';
     counter.className = length > ideaState.maxChars
-      ? 'text-[11px] font-mono text-[#c22887]'
-      : 'text-[11px] font-mono text-sand-muted';
+      ? 'text-[13px] font-mono text-[#c22887]'
+      : 'text-[13px] font-mono text-sand-muted';
   }
   const submit = document.getElementById('ideaSubmitBtn');
   if (submit) submit.disabled = length === 0 || (!ideaState.unlimited && ideaState.remaining <= 0);
@@ -81,7 +81,7 @@ function renderIdeas(data) {
 
   if (!data.ideas.length) {
     const empty = document.createElement('div');
-    empty.className = 'py-8 text-center text-xs text-sand-muted';
+    empty.className = 'py-8 text-center text-[13px] text-sand-muted';
     empty.textContent = 'No ideas from this IP address yet. Submit the first one above.';
     list.appendChild(empty);
   }
@@ -94,7 +94,7 @@ function renderIdeas(data) {
     body.className = 'min-w-0 space-y-1';
 
     const title = document.createElement('div');
-    title.className = 'text-xs font-semibold text-white';
+    title.className = 'text-[13px] font-semibold text-white';
     title.textContent = 'Idea ' + (index + 1);
 
     const text = document.createElement('p');
@@ -102,7 +102,7 @@ function renderIdeas(data) {
     text.textContent = idea.text;
 
     const meta = document.createElement('div');
-    meta.className = 'text-[10.5px] font-mono text-sand-muted';
+    meta.className = 'text-[13px] font-mono text-sand-muted';
     meta.textContent = idea.chars + ' chars / ' + formatIdeaDate(idea.createdAt);
 
     body.appendChild(title);
@@ -114,13 +114,13 @@ function renderIdeas(data) {
 
     const demo = document.createElement('a');
     demo.href = '/ideas/id' + encodeURIComponent(idea.id);
-    demo.className = 'text-[11px] theme-text-primary hover:underline';
+    demo.className = 'text-[13px] theme-text-primary hover:underline';
     demo.textContent = 'Open idea page \u2192';
     actions.appendChild(demo);
 
     const remove = document.createElement('button');
     remove.type = 'button';
-    remove.className = 'px-2.5 py-1.5 rounded-lg bg-sand-surface border border-sand-border text-[11px] font-semibold text-sand-secondary hover:text-white hover:border-sand-borderHover transition cursor-pointer flex-shrink-0';
+    remove.className = 'px-2.5 py-1.5 rounded-lg bg-sand-surface border border-sand-border text-[13px] font-semibold text-sand-secondary hover:text-white hover:border-sand-borderHover transition cursor-pointer flex-shrink-0';
     remove.textContent = 'Remove';
     remove.setAttribute('aria-label', 'Remove idea ' + (index + 1));
     remove.onclick = () => deleteIdea(idea.id);

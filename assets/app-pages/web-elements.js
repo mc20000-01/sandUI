@@ -352,7 +352,7 @@ export function WebElementsPage() {
               ></textarea>
             </label>
             <div class="flex flex-wrap items-center justify-between gap-3">
-              <span class="text-[11px] text-sand-muted">${markup.length} characters · untrusted tags are removed before render</span>
+              <span class="text-[13px] text-sand-muted">${markup.length} characters · untrusted tags are removed before render</span>
               <div class="flex flex-wrap gap-2">
                 <${Button} size="sm" onClick=${() => { setMarkup(PRESETS[0].markup); setPreset('Starter'); }}>Reset</${Button}>
                 <${Button} size="sm" onClick=${() => copy(markup, 'HTML markup')}><${Icon} name="copy" class="w-3.5 h-3.5" />Copy HTML</${Button}>
@@ -365,7 +365,7 @@ export function WebElementsPage() {
             <div class="sand-element-preview-stage">
               <div ref=${previewRef} class="sand-element-preview-content"></div>
             </div>
-            <div class="flex flex-wrap items-center justify-between gap-3 text-[11px] text-sand-secondary">
+            <div class="flex flex-wrap items-center justify-between gap-3 text-[13px] text-sand-secondary">
               <span>Runtime: <code class="font-mono text-white">${window.SandElements ? window.SandElements.types.length + ' types' : 'loading...'}</code></span>
               <span>Keyboard, pointer and theme states are active.</span>
             </div>
@@ -386,7 +386,7 @@ export function WebElementsPage() {
               ${categories.map(item => html`<${PillButton} key=${item} active=${category === item} onClick=${() => setCategory(item)}>${item}</${PillButton}>`)}
             </div>
           </div>
-          <p class="text-[11px] text-sand-secondary"><span class="font-mono text-white">${visible.length}</span> of ${CATALOG.length} canonical types. Aliases are listed in the Usage section.</p>
+          <p class="text-[13px] text-sand-secondary"><span class="font-mono text-white">${visible.length}</span> of ${CATALOG.length} canonical types. Aliases are listed in the Usage section.</p>
         </${Card}>
 
         ${visible.length === 0 ? html`<${Card}><${EmptyState} title="No elements found" description="Try a different name or category." icon="search-x" /></${Card}>` : null}
@@ -396,14 +396,14 @@ export function WebElementsPage() {
             <${Card} key=${item.type} class="sand-element-catalog-card space-y-3 p-4">
               <div class="flex items-start justify-between gap-3">
                 <div class="min-w-0 space-y-1">
-                  <div class="flex items-center gap-2"><${Icon} name="code-xml" class="w-3.5 h-3.5 theme-text-primary" /><span class="text-xs font-bold text-white">${item.name}</span></div>
-                  <p class="text-[11px] text-sand-secondary leading-relaxed">${item.note}</p>
+                  <div class="flex items-center gap-2"><${Icon} name="code-xml" class="w-3.5 h-3.5 theme-text-primary" /><span class="text-[13px] font-bold text-white">${item.name}</span></div>
+                  <p class="text-[13px] text-sand-secondary leading-relaxed">${item.note}</p>
                 </div>
-                <span class="text-[9.5px] uppercase tracking-wide font-mono text-sand-muted flex-shrink-0">${item.category}</span>
+                <span class="text-[13px] uppercase tracking-wide font-mono text-sand-muted flex-shrink-0">${item.category}</span>
               </div>
               <div class="sand-element-catalog-preview" dangerouslySetInnerHTML=${{ __html: item.markup }}></div>
               <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-sand-border/70">
-                <code class="text-[10px] font-mono text-sand-muted">&lt;element data="${item.type}"&gt;</code>
+                <code class="text-[13px] font-mono text-sand-muted">&lt;element data="${item.type}"&gt;</code>
                 <div class="flex gap-2">
                   <button type="button" class="sand-code-action" onClick=${() => { setMarkup(item.markup); setPreset('Custom'); setTab('Playground'); toast('Loaded ' + item.name, 'sky'); }}>Open</button>
                   <button type="button" class="sand-code-action" onClick=${() => copy(item.markup, item.name + ' markup')}><${Icon} name="copy" class="w-3 h-3" />Copy</button>
@@ -423,7 +423,7 @@ export function WebElementsPage() {
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <${Card} class="space-y-3 p-5">
             <${SectionTitle} title="Three equivalent forms" hint="Use whichever fits your markup style." icon="braces" />
-            <div class="space-y-3 text-xs text-sand-secondary">
+            <div class="space-y-3 text-[13px] text-sand-secondary">
               <div class="p-3 rounded-xl bg-black border border-sand-border"><code class="font-mono text-white">&lt;element data="button"&gt;Continue&lt;/element&gt;</code></div>
               <div class="p-3 rounded-xl bg-black border border-sand-border"><code class="font-mono text-white">&lt;sand-button&gt;Continue&lt;/sand-button&gt;</code></div>
               <div class="p-3 rounded-xl bg-black border border-sand-border"><code class="font-mono text-white">&lt;div data-sand-element="button"&gt;Continue&lt;/div&gt;</code></div>
@@ -432,7 +432,7 @@ export function WebElementsPage() {
 
           <${Card} class="space-y-3 p-5">
             <${SectionTitle} title="Runtime API" hint="Small surface for dynamic content." icon="terminal" />
-            <div class="space-y-2 text-xs text-sand-secondary">
+            <div class="space-y-2 text-[13px] text-sand-secondary">
               <div><code class="font-mono text-white">SandElements.upgrade(root)</code> — upgrade new markup in a container.</div>
               <div><code class="font-mono text-white">SandElements.render(node)</code> — upgrade one element.</div>
               <div><code class="font-mono text-white">SandElements.types</code> — sorted list of registered type names.</div>
@@ -459,19 +459,19 @@ export function WebElementsPage() {
               language="html"
             />
           </div>
-          <p class="text-[11px] text-sand-secondary">Patterns: ${SPINNER_PATTERNS.map(item => item.label).join(', ')}. Size accepts xs/sm/md/lg/xl or a pixel number; speed accepts slow/normal/fast or seconds.</p>
+          <p class="text-[13px] text-sand-secondary">Patterns: ${SPINNER_PATTERNS.map(item => item.label).join(', ')}. Size accepts xs/sm/md/lg/xl or a pixel number; speed accepts slow/normal/fast or seconds.</p>
         </${Card}>
 
         <${Card} class="space-y-4 p-5">
           <${SectionTitle} title="Supported aliases" hint="Every alias resolves to the same renderer and styles." icon="shuffle" />
           <div class="sand-alias-grid">
-            ${ALIASES.map(pair => html`<div key=${pair[0]} class="flex items-center justify-between gap-3 p-2.5 rounded-lg bg-black border border-sand-border text-[11px]"><code class="font-mono text-white">${pair[0]}</code><span class="text-sand-muted">&rarr;</span><code class="font-mono theme-text-primary">${pair[1]}</code></div>`)}
+            ${ALIASES.map(pair => html`<div key=${pair[0]} class="flex items-center justify-between gap-3 p-2.5 rounded-lg bg-black border border-sand-border text-[13px]"><code class="font-mono text-white">${pair[0]}</code><span class="text-sand-muted">&rarr;</span><code class="font-mono theme-text-primary">${pair[1]}</code></div>`)}
           </div>
         </${Card}>
 
         <${Card} class="space-y-3 p-5">
           <${SectionTitle} title="Related pages" icon="arrow-up-right" />
-          <div class="flex flex-wrap gap-4 text-xs">
+          <div class="flex flex-wrap gap-4 text-[13px]">
             <${Link} to="/demo/studio">Component Studio &rarr;</${Link}>
             <${Link} to="/demo/everything">Every Element gallery &rarr;</${Link}>
             <${Link} to="/demo/toolkit">Developer Toolkit &rarr;</${Link}>

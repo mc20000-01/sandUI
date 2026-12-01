@@ -28,7 +28,7 @@ function renderAppShelf() {
       '</div>' +
       '<div class="sand-app-label text-center">' +
         '<div class="text-[13px] font-semibold text-white">' + app.name + '</div>' +
-        '<div class="text-[11px] text-sand-secondary capitalize">' + app.category + '</div>' +
+        '<div class="text-[13px] text-sand-secondary capitalize">' + app.category + '</div>' +
       '</div>';
     container.appendChild(tile);
   });
@@ -58,9 +58,9 @@ function selectShelfApp(app, tile) {
 function filterShelfCategory(cat, btn) {
   currentAppCategory = cat;
   document.querySelectorAll('.shelf-cat-btn').forEach(b => {
-    b.className = 'shelf-cat-btn px-3 py-1.5 rounded-lg text-xs font-medium text-sand-secondary hover:text-white bg-sand-surface transition cursor-pointer';
+    b.className = 'shelf-cat-btn px-3 py-1.5 rounded-lg text-[13px] font-medium text-sand-secondary hover:text-white bg-sand-surface transition cursor-pointer';
   });
-  if (btn) btn.className = 'shelf-cat-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-sand-pill text-white transition cursor-pointer';
+  if (btn) btn.className = 'shelf-cat-btn px-3 py-1.5 rounded-lg text-[13px] font-medium bg-sand-pill text-white transition cursor-pointer';
   renderAppShelf();
 }
 

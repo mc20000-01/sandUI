@@ -35,7 +35,7 @@ function topNavLink(item, active) {
 
 function sidePill(item, active, badge) {
   const cls = 'sand-pill' + (active ? ' active' : '');
-  const trailing = badge ? '<span class="text-[11px] ' + (badge.theme ? 'theme-text-primary' : 'text-sand-muted') + '">' + badge.text + '</span>' : '';
+  const trailing = badge ? '<span class="text-[13px] ' + (badge.theme ? 'theme-text-primary' : 'text-sand-muted') + '">' + badge.text + '</span>' : '';
   return '<a href="' + item.href + '" class="' + cls + '">' +
     '<span class="flex items-center gap-2.5"><i data-lucide="' + item.icon + '" class="w-4 h-4"></i> ' + item.label + '</span>' +
     trailing + '</a>';
@@ -60,7 +60,7 @@ function renderHeader(page) {
         '<a href="index.html" class="flex items-center gap-2.5 font-bold text-[17px] tracking-tight text-white">' +
           '<div class="w-7 h-7 rounded-lg bg-sand-elevated border border-sand-borderHover flex items-center justify-center text-sand-lavender"><i data-lucide="layers" class="w-4 h-4"></i></div>' +
           '<span>sandUI</span>' +
-          '<span class="text-[11px] font-mono font-medium px-2 py-0.5 rounded-full bg-sand-pill text-sand-secondary border border-sand-border">v1.0.0</span>' +
+          '<span class="text-[13px] font-mono font-medium px-2 py-0.5 rounded-full bg-sand-pill text-sand-secondary border border-sand-border">v1.0.0</span>' +
         '</a>' +
         '<nav class="hidden xl:flex items-center gap-0.5">' +
           PRIMARY_NAV.filter(item => item.topNav !== false).map(item => topNavLink(item, item.key === page)).join('') +
@@ -68,9 +68,9 @@ function renderHeader(page) {
       '</div>' +
       '<div class="flex items-center gap-3">' +
         '<div class="flex items-center gap-1.5 bg-sand-surface border border-sand-border rounded-full px-2.5 py-1.5" title="Switch active UI color palette">' +
-          '<span class="text-[11px] text-sand-muted hidden lg:inline mr-1">Theme</span>' + themeButtons +
+          '<span class="text-[13px] text-sand-muted hidden lg:inline mr-1">Theme</span>' + themeButtons +
         '</div>' +
-        '<button onclick="copyToolkitSnippet()" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold theme-bg-primary hover:brightness-105 transition cursor-pointer">' +
+        '<button onclick="copyToolkitSnippet()" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-[13px] font-semibold theme-bg-primary hover:brightness-105 transition cursor-pointer">' +
           '<i data-lucide="sparkles" class="w-3.5 h-3.5"></i><span>Copy Tokens</span>' +
         '</button>' +
         '<button onclick="showToast(\'All caught up! 0 unread alerts.\')" class="p-2 rounded-lg text-sand-secondary hover:text-white hover:bg-sand-surface transition relative cursor-pointer" title="Notifications">' +
@@ -79,7 +79,7 @@ function renderHeader(page) {
         '<button onclick="toggleMobileSidebar()" class="md:hidden p-2 rounded-lg text-sand-secondary hover:text-white hover:bg-sand-surface transition" title="Menu">' +
           '<i data-lucide="menu" class="w-5 h-5"></i>' +
         '</button>' +
-        '<a href="account.html" class="w-8 h-8 rounded-full theme-bg-primary font-bold text-xs flex items-center justify-center select-none cursor-pointer" title="SanDisk (@SanDisk)">SD</a>' +
+        '<a href="account.html" class="w-8 h-8 rounded-full theme-bg-primary font-bold text-[13px] flex items-center justify-center select-none cursor-pointer" title="SanDisk (@SanDisk)">SD</a>' +
       '</div>' +
     '</header>';
 }
@@ -111,7 +111,7 @@ function renderSidebar(page) {
   ).join('');
 
   const nodePills = devicesData.slice(0, 4).map(dev =>
-    '<a href="devices.html#node-' + dev.id + '" class="sand-pill text-xs">' +
+    '<a href="devices.html#node-' + dev.id + '" class="sand-pill text-[13px]">' +
       '<span class="flex items-center gap-2.5"><i data-lucide="monitor" class="w-3.5 h-3.5"></i> ' +
         dev.name.toLowerCase().replace('os', 'OS') + '-' + ['alpha', 'beta', 'edge', 'vault'][dev.id] + '</span>' +
       '<span id="side-dot-' + dev.id + '" class="w-2 h-2 rounded-full ' + (dev.online ? 'theme-dot-primary' : 'bg-sand-muted') + '"></span>' +
@@ -123,23 +123,23 @@ function renderSidebar(page) {
       '<div class="space-y-3">' +
         '<div class="relative">' +
           '<i data-lucide="search" class="w-3.5 h-3.5 text-sand-muted absolute left-3 top-1/2 -translate-y-1/2"></i>' +
-          '<input id="globalSearch" type="text" placeholder="Search this page..." onkeyup="handleGlobalFilter(this.value)" class="w-full bg-sand-surface border border-sand-border rounded-lg py-2 pl-9 pr-3 text-[13px] text-white placeholder-sand-muted focus:outline-none focus:border-sand-borderHover transition" />' +
+          '<input id="globalSearch" type="text" placeholder="Search this page..." onkeyup="handleGlobalFilter(this.value)" class="w-full bg-sand-surface border border-sand-border rounded-lg py-2 pl-9 pr-3 text-[13px] text-white placeholder-sand-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--theme-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-black focus:border-sand-borderHover transition" />' +
         '</div>' +
         '<div class="px-3 py-2 rounded-xl bg-sand-surface border border-sand-border flex items-center justify-between">' +
-          '<span class="text-[11px] text-sand-muted">Active palette</span>' +
-          '<span id="activeThemeLabel" class="text-[11px] font-semibold theme-text-primary">Petal & Orchid</span>' +
+          '<span class="text-[13px] text-sand-muted">Active palette</span>' +
+          '<span id="activeThemeLabel" class="text-[13px] font-semibold theme-text-primary">Petal & Orchid</span>' +
         '</div>' +
       '</div>' +
       '<div class="space-y-1">' +
-        '<div class="px-3 pb-1.5 text-[11.5px] font-medium text-sand-muted">Views & Templates</div>' +
+        '<div class="px-3 pb-1.5 text-[13px] font-medium text-sand-muted">Views & Templates</div>' +
         primaryPills +
       '</div>' +
       '<div class="space-y-1">' +
-        '<div class="px-3 pb-1.5 text-[11.5px] font-medium text-sand-muted">Example Pages</div>' +
+        '<div class="px-3 pb-1.5 text-[13px] font-medium text-sand-muted">Example Pages</div>' +
         examplePills +
       '</div>' +
       '<div class="space-y-1">' +
-        '<div class="px-3 pb-1.5 text-[11.5px] font-medium text-sand-muted">More Demos</div>' +
+        '<div class="px-3 pb-1.5 text-[13px] font-medium text-sand-muted">More Demos</div>' +
         MORE_DEMO_LINKS.map(item =>
           '<a href="' + item.href + '" class="sand-pill' + (item.key === page ? ' active' : '') + '">' +
             '<span class="flex items-center gap-2.5"><i data-lucide="' + item.icon + '" class="w-4 h-4"></i> ' + item.label + '</span>' +
@@ -147,14 +147,14 @@ function renderSidebar(page) {
         ).join('') +
       '</div>' +
       '<div class="space-y-1">' +
-        '<div class="px-3 pb-1.5 text-[11.5px] font-medium text-sand-muted">Connected Nodes</div>' +
+        '<div class="px-3 pb-1.5 text-[13px] font-medium text-sand-muted">Connected Nodes</div>' +
         nodePills +
       '</div>' +
     '</div>' +
     '<a href="account.html" class="sand-card p-3 flex items-center justify-between">' +
       '<div class="flex items-center gap-2.5">' +
-        '<div class="w-8 h-8 rounded-full theme-bg-primary font-bold text-xs flex items-center justify-center">SD</div>' +
-        '<div><div class="text-xs font-semibold text-white leading-tight">SanDisk</div><div class="text-[11px] text-sand-secondary">Settings and plan</div></div>' +
+        '<div class="w-8 h-8 rounded-full theme-bg-primary font-bold text-[13px] flex items-center justify-center">SD</div>' +
+        '<div><div class="text-[13px] font-semibold text-white leading-tight">SanDisk</div><div class="text-[13px] text-sand-secondary">Settings and plan</div></div>' +
       '</div>' +
       '<i data-lucide="settings" class="w-4 h-4 text-sand-secondary"></i>' +
     '</a>';
@@ -181,7 +181,7 @@ function renderFooter() {
   ];
   mount.innerHTML =
     '<div class="sand-spectrum-line mt-12"></div>' +
-    '<footer class="max-w-[1380px] w-full mx-auto px-4 sm:px-8 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 text-xs text-sand-secondary">' +
+    '<footer class="max-w-[1380px] w-full mx-auto px-4 sm:px-8 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 text-[13px] text-sand-secondary">' +
       '<div class="space-y-2">' +
         '<div class="flex items-center gap-2 font-bold text-white text-sm"><i data-lucide="layers" class="w-4 h-4 theme-text-primary"></i><span>sandUI</span></div>' +
         '<p class="text-sand-muted">&copy; 2026 sandUI. Built for true black OLED displays.</p>' +
@@ -203,11 +203,11 @@ function renderExampleNav(page) {
     '<div class="sand-card p-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">' +
       '<a href="' + prev.href + '" class="flex items-center gap-3 p-2.5 rounded-xl hover:bg-sand-surface transition min-w-0">' +
         '<i data-lucide="arrow-left" class="w-4 h-4 text-sand-muted flex-shrink-0"></i>' +
-        '<span class="min-w-0"><span class="block text-[10.5px] text-sand-muted uppercase tracking-wide">Previous example</span><span class="block text-xs font-semibold text-white truncate">' + prev.label + '</span></span>' +
+        '<span class="min-w-0"><span class="block text-[13px] text-sand-muted uppercase tracking-wide">Previous example</span><span class="block text-[13px] font-semibold text-white truncate">' + prev.label + '</span></span>' +
       '</a>' +
-      '<a href="examples.html" class="px-3.5 py-2 rounded-lg bg-sand-surface border border-sand-border text-xs font-semibold text-sand-secondary hover:text-white hover:border-sand-borderHover transition text-center">All examples</a>' +
+      '<a href="examples.html" class="px-3.5 py-2 rounded-lg bg-sand-surface border border-sand-border text-[13px] font-semibold text-sand-secondary hover:text-white hover:border-sand-borderHover transition text-center">All examples</a>' +
       '<a href="' + next.href + '" class="flex items-center justify-end gap-3 p-2.5 rounded-xl hover:bg-sand-surface transition min-w-0">' +
-        '<span class="min-w-0 text-right"><span class="block text-[10.5px] text-sand-muted uppercase tracking-wide">Next example</span><span class="block text-xs font-semibold text-white truncate">' + next.label + '</span></span>' +
+        '<span class="min-w-0 text-right"><span class="block text-[13px] text-sand-muted uppercase tracking-wide">Next example</span><span class="block text-[13px] font-semibold text-white truncate">' + next.label + '</span></span>' +
         '<i data-lucide="arrow-right" class="w-4 h-4 text-sand-muted flex-shrink-0"></i>' +
       '</a>' +
     '</div>';

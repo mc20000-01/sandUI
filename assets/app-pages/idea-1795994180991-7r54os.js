@@ -181,13 +181,13 @@ export function Idea1795994180991Page() {
           <div class="sand-icon-box butter w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0"><${Icon} name="info" class="w-4 h-4" /></div>
           <div class="min-w-0 space-y-1">
             <div class="text-sm font-bold text-white">Demo page only</div>
-            <p class="text-xs text-sand-secondary leading-relaxed">
+            <p class="text-[13px] text-sand-secondary leading-relaxed">
               This concept uses hard-coded local data and never calls an API or writes stored ideas. The real admin page, shared UI, navigation and global styles are unchanged.
             </p>
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <span class="text-[10px] font-mono text-sand-muted">route: /ideas/id1795994180991-7r54os</span>
+          <span class="text-[13px] font-mono text-sand-muted">route: /ideas/id1795994180991-7r54os</span>
           <${Button} size="sm" icon="rotate-ccw" onClick=${resetDemo}>Reset demo</${Button}>
         </div>
       <//>
@@ -222,11 +222,11 @@ export function Idea1795994180991Page() {
                   onInput=${event => setQuery(event.currentTarget.value)}
                   placeholder="Search text, IP or id"
                   aria-label="Search the demo idea queue"
-                  class="w-full bg-black border border-sand-border rounded-xl pl-9 pr-3 py-2.5 text-xs text-white placeholder-sand-muted focus:outline-none focus:border-sand-borderHover transition"
+                  class="w-full bg-black border border-sand-border rounded-xl pl-9 pr-3 py-2.5 text-[13px] text-white placeholder-sand-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--theme-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-black focus:border-sand-borderHover transition"
                 />
               </label>
             </div>
-            <div class="text-[10.5px] font-mono text-sand-muted">showing ${visibleIdeas.length} of ${ideas.length} local ideas</div>
+            <div class="text-[13px] font-mono text-sand-muted">showing ${visibleIdeas.length} of ${ideas.length} local ideas</div>
             ${visibleIdeas.length === 0
               ? html`<${EmptyState} title="No matching ideas" description="Try another status filter or search term." icon="search" />`
               : html`
@@ -235,12 +235,12 @@ export function Idea1795994180991Page() {
                     <div key=${idea.id} class="p-4 rounded-xl bg-black border border-sand-border space-y-3">
                       <div class="flex flex-wrap items-start justify-between gap-2">
                         <div class="min-w-0 space-y-1">
-                          <div class="text-[10.5px] font-mono text-sand-muted break-all">${idea.id}</div>
+                          <div class="text-[13px] font-mono text-sand-muted break-all">${idea.id}</div>
                           <p class="text-[13px] text-white leading-relaxed whitespace-pre-wrap break-words">${idea.text}</p>
                         </div>
                         <${StatusBadge} status=${idea.status} />
                       </div>
-                      <div class="text-[10.5px] font-mono text-sand-muted break-all">${idea.ip} / ${idea.chars} chars / ${when(idea.createdAt)}</div>
+                      <div class="text-[13px] font-mono text-sand-muted break-all">${idea.ip} / ${idea.chars} chars / ${when(idea.createdAt)}</div>
                       <div class="flex flex-wrap gap-2">
                         ${ACTIONS.map(action => html`
                           <button
@@ -250,7 +250,7 @@ export function Idea1795994180991Page() {
                             aria-label=${action.label + ' ' + idea.id}
                             aria-pressed=${idea.status === action.value ? 'true' : 'false'}
                             onClick=${() => changeStatus(idea, action.value)}
-                            class=${'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-[10.5px] font-semibold transition cursor-pointer ' + (idea.status === action.value ? 'theme-chip border-transparent' : 'bg-black border-sand-border text-sand-secondary hover:text-white hover:border-sand-borderHover')}
+                            class=${'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-[13px] font-semibold transition cursor-pointer ' + (idea.status === action.value ? 'theme-chip border-transparent' : 'bg-black border-sand-border text-sand-secondary hover:text-white hover:border-sand-borderHover')}
                           >
                             <${Icon} name=${action.icon} class="w-3.5 h-3.5" />
                             ${action.label}
@@ -267,30 +267,30 @@ export function Idea1795994180991Page() {
             <${SectionTitle} title="Ban reason form" hint="Adds an entry to a page-local list. Nothing is banned for real." icon="ban" />
             <form onSubmit=${addBan} class="grid grid-cols-1 sm:grid-cols-[1fr_1fr_auto] gap-3 items-end">
               <label class="block space-y-1.5">
-                <span class="text-[11px] text-sand-muted">IP address</span>
+                <span class="text-[13px] text-sand-muted">IP address</span>
                 <input
                   value=${banIp}
                   onInput=${event => setBanIp(event.currentTarget.value)}
                   placeholder="192.0.2.10"
                   aria-label="Demo IP address"
-                  class="w-full bg-black border border-sand-border rounded-xl px-3 py-2.5 text-sm text-white placeholder-sand-muted focus:outline-none focus:border-sand-borderHover transition"
+                  class="w-full bg-black border border-sand-border rounded-xl px-3 py-2.5 text-sm text-white placeholder-sand-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--theme-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-black focus:border-sand-borderHover transition"
                 />
               </label>
               <label class="block space-y-1.5">
-                <span class="text-[11px] text-sand-muted">Reason</span>
+                <span class="text-[13px] text-sand-muted">Reason</span>
                 <input
                   value=${banReason}
                   onInput=${event => setBanReason(event.currentTarget.value)}
                   placeholder="Spam submissions"
                   aria-label="Demo ban reason"
-                  class="w-full bg-black border border-sand-border rounded-xl px-3 py-2.5 text-sm text-white placeholder-sand-muted focus:outline-none focus:border-sand-borderHover transition"
+                  class="w-full bg-black border border-sand-border rounded-xl px-3 py-2.5 text-sm text-white placeholder-sand-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--theme-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-black focus:border-sand-borderHover transition"
                 />
               </label>
               <${Button} accent=${true} type="submit" icon="check">Add ban</${Button}>
             </form>
             <div class="flex flex-wrap items-center gap-2">
-              <span class="text-[10px] font-mono px-2.5 py-1 rounded-full bg-sand-pill border border-sand-border text-sand-secondary">${bans.length} local ban${bans.length === 1 ? '' : 's'}</span>
-              <span class="text-[10.5px] text-sand-muted">source: demo form</span>
+              <span class="text-[13px] font-mono px-2.5 py-1 rounded-full bg-sand-pill border border-sand-border text-sand-secondary">${bans.length} local ban${bans.length === 1 ? '' : 's'}</span>
+              <span class="text-[13px] text-sand-muted">source: demo form</span>
             </div>
             ${bans.length === 0
               ? html`<${EmptyState} title="No local bans" description="Add a reason above to see it listed here." icon="ban" />`
@@ -299,11 +299,11 @@ export function Idea1795994180991Page() {
                   ${bans.map(ban => html`
                     <div key=${ban.id} class="p-4 rounded-xl bg-black border border-sand-border space-y-2">
                       <div class="flex flex-wrap items-center justify-between gap-2">
-                        <span class="text-xs font-bold font-mono text-white break-all">${ban.ip}</span>
-                        <span class="px-2.5 py-1 rounded-full bg-sand-pill border border-sand-border text-[10px] font-mono text-sand-secondary">${ban.source}</span>
+                        <span class="text-[13px] font-bold font-mono text-white break-all">${ban.ip}</span>
+                        <span class="px-2.5 py-1 rounded-full bg-sand-pill border border-sand-border text-[13px] font-mono text-sand-secondary">${ban.source}</span>
                       </div>
-                      <p class="text-[12px] text-sand-secondary leading-relaxed break-words">${ban.reason}</p>
-                      <div class="text-[10.5px] font-mono text-sand-muted">${when(ban.createdAt)}</div>
+                      <p class="text-[13px] text-sand-secondary leading-relaxed break-words">${ban.reason}</p>
+                      <div class="text-[13px] font-mono text-sand-muted">${when(ban.createdAt)}</div>
                     </div>
                   `)}
                 </div>
@@ -317,18 +317,18 @@ export function Idea1795994180991Page() {
             <div class="space-y-3">
               <div class="p-3 rounded-xl bg-black border border-sand-border space-y-2">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="text-[11px] text-sand-muted">Signed in as</span>
-                  <span class="text-xs font-semibold text-white">${session.user}</span>
+                  <span class="text-[13px] text-sand-muted">Signed in as</span>
+                  <span class="text-[13px] font-semibold text-white">${session.user}</span>
                 </div>
                 <div class="flex items-center justify-between gap-2">
-                  <span class="text-[11px] text-sand-muted">Role</span>
-                  <span class="text-xs text-sand-secondary">${session.role}</span>
+                  <span class="text-[13px] text-sand-muted">Role</span>
+                  <span class="text-[13px] text-sand-secondary">${session.role}</span>
                 </div>
                 <div class="space-y-1">
-                  <div class="text-[11px] text-sand-muted">Token</div>
-                  <div class="text-[10.5px] font-mono text-white break-all">${session.token}</div>
+                  <div class="text-[13px] text-sand-muted">Token</div>
+                  <div class="text-[13px] font-mono text-white break-all">${session.token}</div>
                 </div>
-                <div class="text-[10.5px] font-mono text-sand-muted">since ${when(session.since)}</div>
+                <div class="text-[13px] font-mono text-sand-muted">since ${when(session.since)}</div>
               </div>
               <${Button} icon="refresh-cw" onClick=${refreshSession}>Rotate token</${Button}>
             </div>
@@ -344,11 +344,11 @@ export function Idea1795994180991Page() {
                     <div class="flex items-start gap-2">
                       <span class=${'w-2 h-2 rounded-full flex-shrink-0 mt-1.5 ' + (DOTS[item.tone] || DOTS.neutral)} aria-hidden="true"></span>
                       <div class="min-w-0 space-y-1">
-                        <div class=${'inline-flex px-2 py-0.5 rounded-full text-[10px] font-semibold ' + (TONES[item.tone] || TONES.neutral)}>${item.action}</div>
-                        <p class="text-[11px] text-sand-secondary leading-relaxed break-words">${item.detail}</p>
+                        <div class=${'inline-flex px-2 py-0.5 rounded-full text-[13px] font-semibold ' + (TONES[item.tone] || TONES.neutral)}>${item.action}</div>
+                        <p class="text-[13px] text-sand-secondary leading-relaxed break-words">${item.detail}</p>
                       </div>
                     </div>
-                    <div class="text-[10px] font-mono text-sand-muted">${when(item.time)}</div>
+                    <div class="text-[13px] font-mono text-sand-muted">${when(item.time)}</div>
                   </div>
                 `)}
             </div>
@@ -356,7 +356,7 @@ export function Idea1795994180991Page() {
 
           <${Card} class="p-5 space-y-3">
             <${SectionTitle} title="Scope" hint="What this page deliberately does not touch." icon="shield-check" />
-            <div class="space-y-2 text-[11px] text-sand-secondary leading-relaxed">
+            <div class="space-y-2 text-[13px] text-sand-secondary leading-relaxed">
               <div class="flex items-start gap-2"><${Icon} name="check" class="w-3.5 h-3.5 mt-0.5 theme-text-primary flex-shrink-0" /><span>No requests to ideas, admin or ban endpoints.</span></div>
               <div class="flex items-start gap-2"><${Icon} name="check" class="w-3.5 h-3.5 mt-0.5 theme-text-primary flex-shrink-0" /><span>No changes to shared navigation, styles or the real admin page.</span></div>
               <div class="flex items-start gap-2"><${Icon} name="chevron-right" class="w-3.5 h-3.5 mt-0.5 theme-text-primary flex-shrink-0" /><span>Refresh resets this view only; leave and return to start over.</span></div>

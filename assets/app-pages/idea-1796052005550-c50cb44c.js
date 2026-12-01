@@ -244,7 +244,7 @@ function VerdictBadge({ status }) {
   };
   const preset = presets[status] || presets.unchecked;
   return html`
-    <span class=${'inline-flex flex-shrink-0 items-center gap-1 rounded-full px-2 py-1 text-[10px] font-semibold ' + preset.cls}>
+    <span class=${'inline-flex flex-shrink-0 items-center gap-1 rounded-full px-2 py-1 text-[13px] font-semibold ' + preset.cls}>
       <${Icon} name=${preset.icon} class="w-3 h-3" />${preset.label}
     </span>
   `;
@@ -327,8 +327,8 @@ export function Idea1796052005550Page() {
           <span class="sand-icon-box lavender w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0"><${Icon} name="info" class="w-4 h-4" /></span>
           <div class="min-w-0 space-y-2">
             <div class="text-sm font-bold text-white">Page-only demo</div>
-            <p class="text-xs leading-relaxed text-sand-secondary">Color Math & Rule Checker is implemented only in this file. Shared Studio/checker code, navigation and global styles are unchanged.</p>
-            <code class="block break-all font-mono text-[11px] text-sand-muted">${PAGE_ROUTE}</code>
+            <p class="text-[13px] leading-relaxed text-sand-secondary">Color Math & Rule Checker is implemented only in this file. Shared Studio/checker code, navigation and global styles are unchanged.</p>
+            <code class="block break-all font-mono text-[13px] text-sand-muted">${PAGE_ROUTE}</code>
           </div>
         </div>
       <//>
@@ -345,19 +345,19 @@ export function Idea1796052005550Page() {
             <input id="idea-base-picker" type="color" class="w-full h-10 rounded-lg bg-transparent border border-sand-border cursor-pointer" value=${pickerValue} onInput=${event => applyBase(event.currentTarget.value)} />
           </label>
         </div>
-        <div class=${'flex items-start gap-2 text-[11px] ' + (inputError ? 'text-[#efbcd5]' : 'text-sand-muted')}>
+        <div class=${'flex items-start gap-2 text-[13px] ' + (inputError ? 'text-[#efbcd5]' : 'text-sand-muted')}>
           <${Icon} name=${inputError ? 'triangle-alert' : 'check'} class="w-3.5 h-3.5 flex-shrink-0 mt-0.5" />
           <span>${inputError || ('Using ' + baseHex + '. 3- or 6-digit hex accepted.')}</span>
         </div>
         <div class="space-y-2">
-          <div class="text-[11px] font-semibold text-white">Scheme presets</div>
+          <div class="text-[13px] font-semibold text-white">Scheme presets</div>
           <div class="flex flex-wrap gap-2" role="group" aria-label="Scheme presets">
             ${SCHEMES.map(item => html`<${PillButton} key=${item.id} active=${scheme === item.id} onClick=${() => changeScheme(item.id)}>${item.label}<//>`)}
           </div>
-          <p class="text-[11px] leading-relaxed text-sand-secondary">${schemeInfo.hint}</p>
+          <p class="text-[13px] leading-relaxed text-sand-secondary">${schemeInfo.hint}</p>
         </div>
         <div class="space-y-2 pt-3 border-t border-sand-border">
-          <div class="text-[11px] font-semibold text-white">Quick seeds from the demo</div>
+          <div class="text-[13px] font-semibold text-white">Quick seeds from the demo</div>
           <div class="flex flex-wrap gap-2">
             ${SEEDS.map(item => html`
               <${PillButton} key=${item.hex} active=${baseHex === item.hex} onClick=${() => applyBase(item.hex)}>
@@ -380,23 +380,23 @@ export function Idea1796052005550Page() {
                 <div class="flex items-center gap-3 min-w-0">
                   <span class="w-9 h-9 rounded-lg border border-sand-border flex-shrink-0" style=${{ backgroundColor: item.hex }} aria-hidden="true"></span>
                   <div class="min-w-0">
-                    <div class="text-xs font-bold text-white">${item.label}</div>
-                    <div class="font-mono text-[10px] text-sand-muted break-all">${item.hex}</div>
+                    <div class="text-[13px] font-bold text-white">${item.label}</div>
+                    <div class="font-mono text-[13px] text-sand-muted break-all">${item.hex}</div>
                   </div>
                 </div>
-                <span class="text-[10px] font-mono text-sand-secondary text-right">${item.hslText}</span>
+                <span class="text-[13px] font-mono text-sand-secondary text-right">${item.hslText}</span>
               </div>
               <div class="grid grid-cols-2 gap-2">
                 <div class="rounded-lg border border-sand-border bg-sand-surface p-2">
-                  <div class="text-[10px] text-sand-muted">on #000000</div>
-                  <div class="font-mono text-[11px] text-white">${formatRatio(item.contrast.black)}</div>
+                  <div class="text-[13px] text-sand-muted">on #000000</div>
+                  <div class="font-mono text-[13px] text-white">${formatRatio(item.contrast.black)}</div>
                 </div>
                 <div class="rounded-lg border border-sand-border bg-sand-surface p-2">
-                  <div class="text-[10px] text-sand-muted">on #ffffff</div>
-                  <div class="font-mono text-[11px] text-white">${formatRatio(item.contrast.white)}</div>
+                  <div class="text-[13px] text-sand-muted">on #ffffff</div>
+                  <div class="font-mono text-[13px] text-white">${formatRatio(item.contrast.white)}</div>
                 </div>
               </div>
-              <div class="flex flex-wrap items-center justify-between gap-2 text-[10px]">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-[13px]">
                 <span class="text-sand-secondary">Readable text: <span class="font-mono text-white">${item.best.label}</span></span>
                 <span class=${item.best.ratio >= 4.5 ? 'text-[#bcefd5]' : 'text-[#efdfbc]'}>
                   ${item.best.ratio >= 4.5 ? 'AA ' : 'low '}${formatRatio(item.best.ratio)}
@@ -411,7 +411,7 @@ export function Idea1796052005550Page() {
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <${SectionTitle} title="Case file & rule check" hint="Declarations are checked against the four generated outputs above." icon="shield-check" />
           <div class="flex items-center gap-2">
-            <span class="text-[11px] text-sand-secondary">Family checker</span>
+            <span class="text-[13px] text-sand-secondary">Family checker</span>
             <${Switch} id="idea-checker-toggle" checked=${checkerEnabled} label="Family checker" onChange=${value => setCheckerEnabled(Boolean(value))} />
           </div>
         </div>
@@ -419,13 +419,13 @@ export function Idea1796052005550Page() {
           <div class="space-y-3">
             <label class="sand-field" htmlFor="idea-case-file">
               <span class="sand-field-label">case.css (one color declaration per line)</span>
-              <textarea id="idea-case-file" class="sand-textarea font-mono text-xs" rows="11" value=${caseText} onInput=${event => setCaseText(event.currentTarget.value)} spellcheck="false"></textarea>
+              <textarea id="idea-case-file" class="sand-textarea font-mono text-[13px]" rows="11" value=${caseText} onInput=${event => setCaseText(event.currentTarget.value)} spellcheck="false"></textarea>
             </label>
             <div class="flex flex-wrap gap-2">
               <${Button} size="sm" variant="outline" onClick=${() => setCaseText(makeCaseText(palette, false))}>Sync from palette<//>
               <${Button} size="sm" variant="outline" onClick=${() => setCaseText(makeCaseText(palette, true))}>Load failing sample<//>
             </div>
-            <div class="rounded-xl border border-sand-border bg-black p-3 space-y-2 text-[10px] leading-relaxed text-sand-secondary">
+            <div class="rounded-xl border border-sand-border bg-black p-3 space-y-2 text-[13px] leading-relaxed text-sand-secondary">
               <div class="font-semibold text-white">Rules used by this page-only checker</div>
               <div>Exact match to a generated token passes.</div>
               <div>Otherwise: hue within 10 degrees, saturation within 8% and lightness within 8% of the nearest token passes.</div>
@@ -434,30 +434,30 @@ export function Idea1796052005550Page() {
           </div>
           <div class="space-y-3">
             <div class="flex flex-wrap items-center gap-2">
-              <span class="sand-chip text-[10px]"><span class="text-[#bcefd5]">${counts.pass} pass</span></span>
-              <span class="sand-chip text-[10px]"><span class="text-[#efbcd5]">${counts.fail} fail</span></span>
-              <span class="sand-chip text-[10px]"><span class="text-[#efdfbc]">${counts.skip} skipped</span></span>
-              ${checkerEnabled ? null : html`<span class="sand-chip text-[10px] text-sand-secondary">checker off</span>`}
+              <span class="sand-chip text-[13px]"><span class="text-[#bcefd5]">${counts.pass} pass</span></span>
+              <span class="sand-chip text-[13px]"><span class="text-[#efbcd5]">${counts.fail} fail</span></span>
+              <span class="sand-chip text-[13px]"><span class="text-[#efdfbc]">${counts.skip} skipped</span></span>
+              ${checkerEnabled ? null : html`<span class="sand-chip text-[13px] text-sand-secondary">checker off</span>`}
             </div>
             <div class="space-y-2">
               ${checked.length ? checked.map(item => html`
                 <div key=${item.id} class="rounded-xl border border-sand-border bg-black p-3 flex items-start justify-between gap-3">
                   <div class="min-w-0 space-y-1">
                     <div class="flex flex-wrap items-center gap-2">
-                      <span class="font-mono text-[11px] text-white break-all">${item.name}</span>
-                      <span class="font-mono text-[10px] text-sand-secondary">${item.raw || '(empty)'}</span>
+                      <span class="font-mono text-[13px] text-white break-all">${item.name}</span>
+                      <span class="font-mono text-[13px] text-sand-secondary">${item.raw || '(empty)'}</span>
                     </div>
                     ${item.hex ? html`
                       <div class="flex items-center gap-2">
                         <span class="w-3 h-3 rounded-full border border-sand-border" style=${{ backgroundColor: item.hex.toLowerCase() }}></span>
-                        <span class="font-mono text-[10px] text-sand-muted">${item.hex}</span>
+                        <span class="font-mono text-[13px] text-sand-muted">${item.hex}</span>
                       </div>
                     ` : null}
-                    <div class="text-[10px] text-sand-secondary break-words">${item.reason}</div>
+                    <div class="text-[13px] text-sand-secondary break-words">${item.reason}</div>
                   </div>
                   <${VerdictBadge} status=${item.status} />
                 </div>
-              `) : html`<p class="rounded-xl border border-dashed border-sand-border p-6 text-center text-[11px] text-sand-muted">Add a declaration like --theme-primary: #B7DBEB; to check it.</p>`}
+              `) : html`<p class="rounded-xl border border-dashed border-sand-border p-6 text-center text-[13px] text-sand-muted">Add a declaration like --theme-primary: #B7DBEB; to check it.</p>`}
             </div>
           </div>
         </div>
@@ -469,18 +469,18 @@ export function Idea1796052005550Page() {
           <${Button} size="sm" onClick=${copyCss}><${Icon} name="copy" class="w-3.5 h-3.5" />Copy CSS<//>
         </div>
         <div class="sand-code-block">
-          <pre tabindex="0" class="font-mono text-[11px] text-sand-secondary leading-relaxed whitespace-pre-wrap">${cssText}</pre>
+          <pre tabindex="0" class="font-mono text-[13px] text-sand-secondary leading-relaxed whitespace-pre-wrap">${cssText}</pre>
         </div>
         ${copyState ? html`
-          <div class="flex items-center gap-2 text-[11px] text-sand-secondary">
+          <div class="flex items-center gap-2 text-[13px] text-sand-secondary">
             <${Icon} name=${copyState.indexOf('Copied') === 0 ? 'check' : 'triangle-alert'} class="w-3.5 h-3.5" />${copyState}
           </div>
         ` : null}
       <//>
 
       <${Card} class="flex flex-wrap items-center justify-between gap-3">
-        <div class="text-[11px] text-sand-secondary">Only registered at <code class="font-mono text-white">${PAGE_ROUTE}</code>. No shared files were changed.</div>
-        <div class="flex flex-wrap gap-3 text-xs">
+        <div class="text-[13px] text-sand-secondary">Only registered at <code class="font-mono text-white">${PAGE_ROUTE}</code>. No shared files were changed.</div>
+        <div class="flex flex-wrap gap-3 text-[13px]">
           <${Link} to="/demo/ideas">All ideas<//>
           <${Link} to="/demo/studio" class="text-sand-secondary hover:text-white">Component Studio<//>
         </div>

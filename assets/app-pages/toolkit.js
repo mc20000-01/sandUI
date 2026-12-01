@@ -63,15 +63,15 @@ function buildSnippets(kind, options) {
       legacy: '<button class="sand-btn' + legacyAccent + sizeClass + '">' + legacyIcon + ' ' + text + '</button>'
     },
     card: {
-      preact: '<${Card} interactive>\n  <h2 class="text-base font-bold text-white">' + text + '</h2>\n  <p class="text-xs text-sand-secondary">Reusable card surface.</p>\n</${Card}>',
-      legacy: '<div class="sand-card sand-card-interactive p-5 filterable-item">\n  <h2 class="text-base font-bold text-white">' + text + '</h2>\n  <p class="text-xs text-sand-secondary">Reusable card surface.</p>\n</div>'
+      preact: '<${Card} interactive>\n  <h2 class="text-base font-bold text-white">' + text + '</h2>\n  <p class="text-[13px] text-sand-secondary">Reusable card surface.</p>\n</${Card}>',
+      legacy: '<div class="sand-card sand-card-interactive p-5 filterable-item">\n  <h2 class="text-base font-bold text-white">' + text + '</h2>\n  <p class="text-[13px] text-sand-secondary">Reusable card surface.</p>\n</div>'
     },
     input: {
-      preact: '<label class="block space-y-1.5">\n  <span class="text-[11px] text-sand-muted">' + text + '</span>\n  <input value=${value} onInput=${event => setValue(event.currentTarget.value)} placeholder="Type here" class="w-full bg-black border border-sand-border rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-sand-borderHover" />\n</label>',
-      legacy: '<label class="block space-y-1.5">\n  <span class="text-[11px] text-sand-muted">' + text + '</span>\n  <input type="text" placeholder="Type here" class="w-full bg-black border border-sand-border rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-sand-borderHover" />\n</label>'
+      preact: '<label class="block space-y-1.5">\n  <span class="text-[13px] text-sand-muted">' + text + '</span>\n  <input value=${value} onInput=${event => setValue(event.currentTarget.value)} placeholder="Type here" class="w-full bg-black border border-sand-border rounded-xl px-3 py-2.5 text-sm text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--theme-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-black focus:border-sand-borderHover" />\n</label>',
+      legacy: '<label class="block space-y-1.5">\n  <span class="text-[13px] text-sand-muted">' + text + '</span>\n  <input type="text" placeholder="Type here" class="w-full bg-black border border-sand-border rounded-xl px-3 py-2.5 text-sm text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--theme-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-black focus:border-sand-borderHover" />\n</label>'
     },
     badge: {
-      preact: '<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold ' + (accent ? 'theme-bg-primary' : 'bg-sand-pill border border-sand-border text-sand-secondary') + '">' + preactIcon + ' ' + text + '</span>',
+      preact: '<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[13px] font-semibold ' + (accent ? 'theme-bg-primary' : 'bg-sand-pill border border-sand-border text-sand-secondary') + '">' + preactIcon + ' ' + text + '</span>',
       legacy: '<span class="sand-chip' + (accent ? ' sand-chip-accent' : '') + '">' + legacyIcon + ' ' + text + '</span>'
     },
     switch: {
@@ -114,16 +114,16 @@ function SnippetPreview({ kind, options }) {
   const icon = options.withIcon ? html`<${Icon} name=${iconName} class="w-4 h-4" />` : null;
 
   if (kind === 'card') {
-    return html`<${Card} interactive><h3 class="text-base font-bold text-white">${label}</h3><p class="text-xs text-sand-secondary mt-1">Reusable card surface with concentric corners.</p><//>`;
+    return html`<${Card} interactive><h3 class="text-base font-bold text-white">${label}</h3><p class="text-[13px] text-sand-secondary mt-1">Reusable card surface with concentric corners.</p><//>`;
   }
   if (kind === 'input') {
-    return html`<label class="block space-y-1.5"><span class="text-[11px] text-sand-muted">${label}</span><input placeholder="Type here" class="w-full bg-black border border-sand-border rounded-xl px-3 py-2.5 text-sm text-white placeholder-sand-muted focus:outline-none focus:border-sand-borderHover" /></label>`;
+    return html`<label class="block space-y-1.5"><span class="text-[13px] text-sand-muted">${label}</span><input placeholder="Type here" class="w-full bg-black border border-sand-border rounded-xl px-3 py-2.5 text-sm text-white placeholder-sand-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--theme-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-black focus:border-sand-borderHover" /></label>`;
   }
   if (kind === 'badge') {
-    return html`<span class=${'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold ' + (accent ? 'theme-bg-primary' : 'bg-sand-pill border border-sand-border text-sand-secondary')}>${icon}${label}</span>`;
+    return html`<span class=${'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[13px] font-semibold ' + (accent ? 'theme-bg-primary' : 'bg-sand-pill border border-sand-border text-sand-secondary')}>${icon}${label}</span>`;
   }
   if (kind === 'switch') {
-    return html`<div class="flex items-center gap-3"><${SwitchMock} label=${label} /><span class="text-xs text-sand-secondary">${label}</span></div>`;
+    return html`<div class="flex items-center gap-3"><${SwitchMock} label=${label} /><span class="text-[13px] text-sand-secondary">${label}</span></div>`;
   }
   if (kind === 'progress') {
     return html`<${Progress} value=${68} label=${label} />`;
@@ -132,7 +132,7 @@ function SnippetPreview({ kind, options }) {
     return html`<${Button} accent=${accent} onClick=${() => window.showToast && window.showToast(label, 'mint')}>${icon}${label}</${Button}>`;
   }
   if (kind === 'avatar') {
-    return html`<div class="flex items-center gap-3"><span class="sand-avatar sand-avatar-md theme-bg-primary">SU<span class="sand-presence online"></span></span><div><div class="text-xs font-semibold text-white">sandUI</div><div class="text-[11px] text-sand-muted">Online now</div></div></div>`;
+    return html`<div class="flex items-center gap-3"><span class="sand-avatar sand-avatar-md theme-bg-primary">SU<span class="sand-presence online"></span></span><div><div class="text-[13px] font-semibold text-white">sandUI</div><div class="text-[13px] text-sand-muted">Online now</div></div></div>`;
   }
   if (kind === 'chip') {
     return html`<span class=${'sand-chip ' + (accent ? 'sand-chip-accent' : '')}>${icon}${label}<button class="sand-chip-remove" title="Remove chip">x</button></span>`;
@@ -156,7 +156,7 @@ function CopyButton({ text, label }) {
     if (window.safeCopy) window.safeCopy(text);
     if (window.showToast) window.showToast('Copied ' + label, 'mint');
   };
-  return html`<button onClick=${copy} class="inline-flex items-center gap-1.5 text-[11px] text-sand-secondary hover:text-white cursor-pointer"><${Icon} name="copy" class="w-3.5 h-3.5" />${label}</button>`;
+  return html`<button onClick=${copy} class="inline-flex items-center gap-1.5 text-[13px] text-sand-secondary hover:text-white cursor-pointer"><${Icon} name="copy" class="w-3.5 h-3.5" />${label}</button>`;
 }
 
 export function ToolkitPage() {
@@ -227,13 +227,13 @@ export function ToolkitPage() {
       />
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <${Card} interactive><div class="space-y-1.5"><div class="sand-icon-box mint"><${Icon} name="blocks" class="w-4 h-4" /></div><div class="text-sm font-bold text-white">Snippet studio</div><p class="text-xs text-sand-secondary">Generate Preact and legacy markup.</p></div><//>
+        <${Card} interactive><div class="space-y-1.5"><div class="sand-icon-box mint"><${Icon} name="blocks" class="w-4 h-4" /></div><div class="text-sm font-bold text-white">Snippet studio</div><p class="text-[13px] text-sand-secondary">Generate Preact and legacy markup.</p></div><//>
 
-        <${Card} interactive><div class="space-y-1.5"><div class="sand-icon-box sky"><${Icon} name="palette" class="w-4 h-4" /></div><div class="text-sm font-bold text-white">Token explorer</div><p class="text-xs text-sand-secondary">Inspect and copy live CSS variables.</p></div><//>
+        <${Card} interactive><div class="space-y-1.5"><div class="sand-icon-box sky"><${Icon} name="palette" class="w-4 h-4" /></div><div class="text-sm font-bold text-white">Token explorer</div><p class="text-[13px] text-sand-secondary">Inspect and copy live CSS variables.</p></div><//>
 
-        <${Card} interactive><div class="space-y-1.5"><div class="sand-icon-box butter"><${Icon} name="activity" class="w-4 h-4" /></div><div class="text-sm font-bold text-white">Route probe</div><p class="text-xs text-sand-secondary">Check pages and APIs from the browser.</p></div><//>
+        <${Card} interactive><div class="space-y-1.5"><div class="sand-icon-box butter"><${Icon} name="activity" class="w-4 h-4" /></div><div class="text-sm font-bold text-white">Route probe</div><p class="text-[13px] text-sand-secondary">Check pages and APIs from the browser.</p></div><//>
 
-        <${Card} interactive><div class="space-y-1.5"><div class="sand-icon-box lavender"><${Icon} name="terminal" class="w-4 h-4" /></div><div class="text-sm font-bold text-white">CLI reference</div><p class="text-xs text-sand-secondary">The same toolkit is available in Node.</p></div><//>
+        <${Card} interactive><div class="space-y-1.5"><div class="sand-icon-box lavender"><${Icon} name="terminal" class="w-4 h-4" /></div><div class="text-sm font-bold text-white">CLI reference</div><p class="text-[13px] text-sand-secondary">The same toolkit is available in Node.</p></div><//>
       </div>
 
       <section id="studio" class="space-y-4">
@@ -246,17 +246,17 @@ export function ToolkitPage() {
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
-            <label class="block space-y-1.5"><span class="text-[11px] text-sand-muted">Label</span><input value=${label} onInput=${event => setLabel(event.currentTarget.value)} class="w-full bg-black border border-sand-border rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-sand-borderHover" /></label>
-            <label class="block space-y-1.5"><span class="text-[11px] text-sand-muted">Lucide icon</span><input value=${iconName} onInput=${event => setIconName(event.currentTarget.value)} class="w-full bg-black border border-sand-border rounded-xl px-3 py-2.5 text-sm text-white font-mono focus:outline-none focus:border-sand-borderHover" /></label>
-            <label class="block space-y-1.5"><span class="text-[11px] text-sand-muted">Size</span><select value=${size} onChange=${event => setSize(event.currentTarget.value)} class="w-full bg-black border border-sand-border rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-sand-borderHover"><option value="sm">Small</option><option value="md">Medium</option><option value="lg">Large</option></select></label>
+            <label class="block space-y-1.5"><span class="text-[13px] text-sand-muted">Label</span><input value=${label} onInput=${event => setLabel(event.currentTarget.value)} class="w-full bg-black border border-sand-border rounded-xl px-3 py-2.5 text-sm text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--theme-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-black focus:border-sand-borderHover" /></label>
+            <label class="block space-y-1.5"><span class="text-[13px] text-sand-muted">Lucide icon</span><input value=${iconName} onInput=${event => setIconName(event.currentTarget.value)} class="w-full bg-black border border-sand-border rounded-xl px-3 py-2.5 text-sm text-white font-mono focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--theme-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-black focus:border-sand-borderHover" /></label>
+            <label class="block space-y-1.5"><span class="text-[13px] text-sand-muted">Size</span><select value=${size} onChange=${event => setSize(event.currentTarget.value)} class="w-full bg-black border border-sand-border rounded-xl px-3 py-2.5 text-sm text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--theme-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-black focus:border-sand-borderHover"><option value="sm">Small</option><option value="md">Medium</option><option value="lg">Large</option></select></label>
             <div class="flex flex-col justify-end gap-2">
-              <label class="flex items-center gap-2 text-xs text-sand-secondary cursor-pointer"><input type="checkbox" class="sand-check" checked=${accent} onChange=${event => setAccent(event.currentTarget.checked)} />Accent surface</label>
-              <label class="flex items-center gap-2 text-xs text-sand-secondary cursor-pointer"><input type="checkbox" class="sand-check" checked=${withIcon} onChange=${event => setWithIcon(event.currentTarget.checked)} />Include icon</label>
+              <label class="flex items-center gap-2 text-[13px] text-sand-secondary cursor-pointer"><input type="checkbox" class="sand-check" checked=${accent} onChange=${event => setAccent(event.currentTarget.checked)} />Accent surface</label>
+              <label class="flex items-center gap-2 text-[13px] text-sand-secondary cursor-pointer"><input type="checkbox" class="sand-check" checked=${withIcon} onChange=${event => setWithIcon(event.currentTarget.checked)} />Include icon</label>
             </div>
           </div>
 
           <div class="p-5 rounded-xl bg-black border border-sand-border space-y-2">
-            <div class="text-[10.5px] uppercase tracking-wide font-mono text-sand-muted">Live preview</div>
+            <div class="text-[13px] uppercase tracking-wide font-mono text-sand-muted">Live preview</div>
             <${SnippetPreview} kind=${kind} options=${options} />
           </div>
 
@@ -271,16 +271,16 @@ export function ToolkitPage() {
         <${SectionTitle} title="Token explorer" hint=${tokens.length + ' variables read from assets/styles.css'} icon="palette" />
         <${Card} class="space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <label class="block relative w-full sm:max-w-xs"><${Icon} name="search" class="w-4 h-4 absolute left-3 top-3 text-sand-muted" /><input value=${tokenQuery} onInput=${event => setTokenQuery(event.currentTarget.value)} placeholder="Search tokens..." class="w-full bg-black border border-sand-border rounded-xl pl-9 pr-3 py-2.5 text-xs text-white placeholder-sand-muted focus:outline-none focus:border-sand-borderHover" /></label>
-            <span class="text-[11px] font-mono text-sand-muted">${visibleTokens.length} shown</span>
+            <label class="block relative w-full sm:max-w-xs"><${Icon} name="search" class="w-4 h-4 absolute left-3 top-3 text-sand-muted" /><input value=${tokenQuery} onInput=${event => setTokenQuery(event.currentTarget.value)} placeholder="Search tokens..." class="w-full bg-black border border-sand-border rounded-xl pl-9 pr-3 py-2.5 text-[13px] text-white placeholder-sand-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--theme-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-black focus:border-sand-borderHover" /></label>
+            <span class="text-[13px] font-mono text-sand-muted">${visibleTokens.length} shown</span>
           </div>
           ${visibleTokens.length === 0 ? html`<${EmptyState} title="No matching tokens" description="Try a shorter search term." />` : html`
             <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-2 max-h-[360px] overflow-y-auto pr-1">
               ${visibleTokens.map(token => html`
                 <div key=${token.name} class="p-3 rounded-xl bg-black border border-sand-border flex items-center justify-between gap-3">
                   <div class="min-w-0">
-                    <div class="text-[11px] font-mono text-white truncate">${token.name}</div>
-                    <div class="text-[10.5px] font-mono text-sand-muted truncate">${token.value}</div>
+                    <div class="text-[13px] font-mono text-white truncate">${token.name}</div>
+                    <div class="text-[13px] font-mono text-sand-muted truncate">${token.value}</div>
                   </div>
                   <div class="flex items-center gap-2 flex-shrink-0">
                     <span class="w-5 h-5 rounded-md border border-sand-border" style=${'background:' + token.value}></span>
@@ -300,7 +300,7 @@ export function ToolkitPage() {
             <${Card} key=${key} interactive class="space-y-3 theme-preset-card" filter=${true}>
               <div class="h-12 rounded-xl" style=${'background:linear-gradient(135deg,' + palettes[key].primary + ',' + palettes[key].secondary + ')'}></div>
               <div class="flex items-center justify-between gap-2">
-                <div><div class="text-xs font-bold text-white">${palettes[key].name || key}</div><div class="text-[10.5px] font-mono text-sand-muted">${palettes[key].primary}</div></div>
+                <div><div class="text-[13px] font-bold text-white">${palettes[key].name || key}</div><div class="text-[13px] font-mono text-sand-muted">${palettes[key].primary}</div></div>
                 <button onClick=${() => { if (window.setThemePalette) window.setThemePalette(key); }} class="sand-btn sand-btn-sm">Apply</button>
               </div>
             <//>
@@ -312,15 +312,15 @@ export function ToolkitPage() {
         <${SectionTitle} title="Route probe" hint="Live HTTP status from this browser session." icon="radio" />
         <${Card} class="space-y-4">
           <div class="flex items-center justify-between gap-3">
-            <p class="text-xs text-sand-secondary">Checks the SPA, page APIs and admin endpoints. A 401 on the bans API is expected without an admin session.</p>
+            <p class="text-[13px] text-sand-secondary">Checks the SPA, page APIs and admin endpoints. A 401 on the bans API is expected without an admin session.</p>
             <${Button} onClick=${runProbe} disabled=${probing}>${probing ? 'Checking' : 'Run again'}</${Button}>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
             ${probe.map(item => html`
               <div key=${item.path} class="p-3 rounded-xl bg-black border border-sand-border space-y-1">
-                <div class="text-[11px] font-semibold text-white truncate">${item.label}</div>
-                <div class="text-[10.5px] font-mono text-sand-muted truncate">${item.path}</div>
-                <div class=${'text-xs font-mono font-bold ' + (item.status === item.expected ? 'text-[#bcefd5]' : (item.status === 401 ? 'text-[#efdfbc]' : 'text-[#c22887]'))}>${item.status || 'offline'} / ${item.expected}</div>
+                <div class="text-[13px] font-semibold text-white truncate">${item.label}</div>
+                <div class="text-[13px] font-mono text-sand-muted truncate">${item.path}</div>
+                <div class=${'text-[13px] font-mono font-bold ' + (item.status === item.expected ? 'text-[#bcefd5]' : (item.status === 401 ? 'text-[#efdfbc]' : 'text-[#c22887]'))}>${item.status || 'offline'} / ${item.expected}</div>
               </div>
             `)}
           </div>
@@ -330,12 +330,12 @@ export function ToolkitPage() {
       <section id="cli" class="space-y-4">
         <${SectionTitle} title="Command reference" hint="Copy a command into a terminal in the project folder." icon="terminal" />
         <${Card} class="space-y-4">
-          <label class="block relative"><${Icon} name="search" class="w-4 h-4 absolute left-3 top-3 text-sand-muted" /><input value=${commandQuery} onInput=${event => setCommandQuery(event.currentTarget.value)} placeholder="Search commands..." class="w-full bg-black border border-sand-border rounded-xl pl-9 pr-3 py-2.5 text-xs text-white placeholder-sand-muted focus:outline-none focus:border-sand-borderHover" /></label>
+          <label class="block relative"><${Icon} name="search" class="w-4 h-4 absolute left-3 top-3 text-sand-muted" /><input value=${commandQuery} onInput=${event => setCommandQuery(event.currentTarget.value)} placeholder="Search commands..." class="w-full bg-black border border-sand-border rounded-xl pl-9 pr-3 py-2.5 text-[13px] text-white placeholder-sand-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--theme-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-black focus:border-sand-borderHover" /></label>
           ${visibleCommands.length === 0 ? html`<${EmptyState} title="No matching commands" description="Try help to see the full list." />` : html`
             <div class="space-y-2">
               ${visibleCommands.map(item => html`
                 <div key=${item.command} class="p-3 rounded-xl bg-black border border-sand-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div class="min-w-0"><code class="text-[11px] font-mono text-white break-all">${item.command}</code><p class="text-[11px] text-sand-muted mt-1">${item.description}</p></div>
+                  <div class="min-w-0"><code class="text-[13px] font-mono text-white break-all">${item.command}</code><p class="text-[13px] text-sand-muted mt-1">${item.description}</p></div>
                   <${CopyButton} text=${item.command} label="Copy" />
                 </div>
               `)}
@@ -345,8 +345,8 @@ export function ToolkitPage() {
       </section>
 
       <${Card} class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div><h2 class="text-sm font-bold text-white">Keep building</h2><p class="text-xs text-sand-secondary mt-1">Browse the expanded UI library or return to the full components demo.</p></div>
-        <div class="flex flex-wrap gap-3 text-xs">
+        <div><h2 class="text-sm font-bold text-white">Keep building</h2><p class="text-[13px] text-sand-secondary mt-1">Browse the expanded UI library or return to the full components demo.</p></div>
+        <div class="flex flex-wrap gap-3 text-[13px]">
           <${Link} to="/demo/everything">Every Element &rarr;</${Link}>
           <${Link} to="/demo/elements">More Elements &rarr;</${Link}>
           <${Link} to="/demo/components">Components &rarr;</${Link}>

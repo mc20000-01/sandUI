@@ -124,7 +124,7 @@ export function PageHead({ eyebrow, title, description, icon, breadcrumb }) {
       <div class="flex items-start gap-3">
         ${icon ? html`<div class="sand-icon-box theme-icon-active w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"><${Icon} name=${icon} class="w-5 h-5" /></div>` : null}
         <div class="space-y-1.5 min-w-0">
-          ${eyebrow ? html`<div class="text-[11.5px] uppercase tracking-[0.16em] font-mono theme-text-primary">${eyebrow}</div>` : null}
+          ${eyebrow ? html`<div class="text-[13px] uppercase tracking-[0.16em] font-mono theme-text-primary">${eyebrow}</div>` : null}
           <h1 class="text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-white">${title}</h1>
           ${description ? html`<p class="text-sand-secondary text-[15px] max-w-3xl leading-relaxed">${description}</p>` : null}
         </div>
@@ -155,8 +155,8 @@ export function StatTile({ label, value, icon, accent = 'petal', hint, trend }) 
         <div class="space-y-2 min-w-0">
           <div class="text-[13px] text-sand-secondary">${label}</div>
           <div class="text-2xl font-bold font-mono text-white break-words">${value}</div>
-          ${hint ? html`<div class="text-[12px] text-sand-secondary">${hint}</div>` : null}
-          ${trend ? html`<div class="text-[12px] font-mono theme-text-primary">${trend}</div>` : null}
+          ${hint ? html`<div class="text-[13px] text-sand-secondary">${hint}</div>` : null}
+          ${trend ? html`<div class="text-[13px] font-mono theme-text-primary">${trend}</div>` : null}
         </div>
         ${icon ? html`<div class=${'sand-icon-box ' + accent}><${Icon} name=${icon} class="w-4 h-4" /></div>` : null}
       </div>
@@ -179,7 +179,7 @@ export function StatusBadge({ status, tone }) {
     info: 'bg-[#bcd5ef]/15 text-[#bcd5ef]'
   };
   const item = map[status] || { label: status || 'Status', cls: tones.neutral };
-  return html`<span class=${'inline-flex items-center px-2.5 py-1 rounded-full text-[12px] font-semibold ' + (tone ? tones[tone] || tones.neutral : item.cls)}>${item.label}</span>`;
+  return html`<span class=${'inline-flex items-center px-2.5 py-1 rounded-full text-[13px] font-semibold ' + (tone ? tones[tone] || tones.neutral : item.cls)}>${item.label}</span>`;
 }
 
 export function Button({
@@ -268,7 +268,7 @@ export function Switch({ checked = false, onChange, label, disabled = false, id,
     ><span class="sand-switch-thumb" aria-hidden="true"></span></button>
   `;
   if (!showLabel) return control;
-  return html`<span class="inline-flex items-center gap-2.5">${control}<label htmlFor=${id} class="text-xs text-sand-secondary">${label}</label></span>`;
+  return html`<span class="inline-flex items-center gap-2.5">${control}<label htmlFor=${id} class="text-[13px] text-sand-secondary">${label}</label></span>`;
 }
 
 export function Progress({ value, label, color = 'theme-bg-primary', variant = 'primary', size = 'md', showValue = true }) {
@@ -406,15 +406,15 @@ export function CodeBlock({ code, id, filename, language = 'text', download = tr
     <div class="sand-code-block">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2">
-          <span class="text-[11px] font-mono text-sand-muted">${filename || id || language}</span>
-          <span class="text-[10px] uppercase tracking-wide text-sand-muted">${language}</span>
+          <span class="text-[13px] font-mono text-sand-muted">${filename || id || language}</span>
+          <span class="text-[13px] uppercase tracking-wide text-sand-muted">${language}</span>
         </div>
         <div class="flex items-center gap-3">
           <button type="button" onClick=${copy} class="sand-code-action"><${Icon} name="copy" class="w-3.5 h-3.5" />Copy</button>
           ${download ? html`<button type="button" onClick=${downloadCode} class="sand-code-action"><${Icon} name="download" class="w-3.5 h-3.5" />Download</button>` : null}
         </div>
       </div>
-      <pre tabindex="0" class=${classNames('font-mono text-[11px] text-sand-secondary leading-relaxed', wrap ? 'whitespace-pre-wrap' : 'overflow-x-auto')}>${text}</pre>
+      <pre tabindex="0" class=${classNames('font-mono text-[13px] text-sand-secondary leading-relaxed', wrap ? 'whitespace-pre-wrap' : 'overflow-x-auto')}>${text}</pre>
     </div>
   `;
 }
@@ -455,7 +455,7 @@ export function EmptyState({ title, description, icon = 'inbox', action }) {
     <div class="py-10 text-center space-y-2">
       <div class="sand-icon-box lavender w-10 h-10 rounded-xl flex items-center justify-center mx-auto"><${Icon} name=${icon} class="w-5 h-5" /></div>
       <div class="text-sm font-semibold text-white">${title}</div>
-      <p class="text-xs text-sand-secondary">${description}</p>
+      <p class="text-[13px] text-sand-secondary">${description}</p>
       ${action || null}
     </div>
   `;
@@ -530,7 +530,7 @@ export function Modal({ open, onClose, title, description, children, footer, siz
         <div class="flex items-start justify-between gap-3">
           <div class="space-y-1">
             <h2 id=${uid + '-title'} class="text-lg font-bold text-white">${title}</h2>
-            ${description ? html`<p id=${uid + '-description'} class="text-xs text-sand-secondary">${description}</p>` : null}
+            ${description ? html`<p id=${uid + '-description'} class="text-[13px] text-sand-secondary">${description}</p>` : null}
           </div>
           <button type="button" class="sand-chip-remove" aria-label="Close dialog" onClick=${onClose}>x</button>
         </div>

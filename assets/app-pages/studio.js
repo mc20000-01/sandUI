@@ -92,7 +92,7 @@ function InspectorField({ field, value, onChange }) {
   if (field.type === 'boolean') {
     return html`
       <div class="sand-studio-field-row">
-        <label class="text-xs text-sand-secondary" htmlFor=${id}>${field.label}</label>
+        <label class="text-[13px] text-sand-secondary" htmlFor=${id}>${field.label}</label>
         <${Switch} id=${id} checked=${Boolean(value)} label=${field.label} onChange=${onChange} />
       </div>
     `;
@@ -148,8 +148,8 @@ function CodePanel({ code, filename, onFilename, language, onLanguage, wrap, onW
           <div class="flex items-center gap-2 min-w-0">
             <span class="sand-icon-box petal w-8 h-8 rounded-lg flex items-center justify-center"><${Icon} name="file-code-2" class="w-4 h-4" /></span>
             <div class="min-w-0">
-              <div class="text-[11px] text-sand-muted">Generated output</div>
-              <input value=${filename} onInput=${event => onFilename(event.currentTarget.value)} aria-label="Generated filename" class="sand-input !w-auto max-w-[260px] font-mono text-xs" />
+              <div class="text-[13px] text-sand-muted">Generated output</div>
+              <input value=${filename} onInput=${event => onFilename(event.currentTarget.value)} aria-label="Generated filename" class="sand-input !w-auto max-w-[260px] font-mono text-[13px]" />
             </div>
           </div>
           <div class="flex flex-wrap items-center gap-2">
@@ -169,16 +169,16 @@ function CodePanel({ code, filename, onFilename, language, onLanguage, wrap, onW
       ${error ? html`
         <div class="sand-studio-alert sand-alert-error" role="alert">
           <${Icon} name="circle-x" class="w-4 h-4 flex-shrink-0" />
-          <span class="text-xs leading-relaxed">${error}</span>
+          <span class="text-[13px] leading-relaxed">${error}</span>
           <button type="button" class="ml-auto" aria-label="Clear error" onClick=${onClearError}><${Icon} name="x" class="w-3.5 h-3.5" /></button>
         </div>
       ` : null}
 
       <div class="sand-studio-code">
-        <pre tabindex="0" class=${'font-mono text-[11.5px] leading-relaxed ' + (wrap ? 'whitespace-pre-wrap' : 'whitespace-pre overflow-x-auto')} dangerouslySetInnerHTML=${{ __html: highlightCode(code) }}></pre>
+        <pre tabindex="0" class=${'font-mono text-[13px] leading-relaxed ' + (wrap ? 'whitespace-pre-wrap' : 'whitespace-pre overflow-x-auto')} dangerouslySetInnerHTML=${{ __html: highlightCode(code) }}></pre>
       </div>
 
-      <div class="flex flex-wrap items-center justify-between gap-3 text-[11px] text-sand-secondary">
+      <div class="flex flex-wrap items-center justify-between gap-3 text-[13px] text-sand-secondary">
         <span class="font-mono">${code.split('\n').length} lines / ${code.length} characters</span>
         <${Button} size="sm" onClick=${onValidate}><${Icon} name="shield-check" class="w-3.5 h-3.5" />Validate output</${Button}>
       </div>
@@ -205,7 +205,7 @@ function Builder({ ideas, initial, onSave, onClose }) {
           <span class="sand-icon-box lavender w-10 h-10 rounded-xl flex items-center justify-center"><${Icon} name="sparkles" class="w-5 h-5" /></span>
           <div class="space-y-1">
             <h2 class="text-lg font-bold text-white">${initial ? 'Edit custom element' : 'Create a custom element'}</h2>
-            <p class="text-xs leading-relaxed text-sand-secondary">Define a new sandUI element from allowlisted markup, link it to an idea, and check it against the project guidelines before saving.</p>
+            <p class="text-[13px] leading-relaxed text-sand-secondary">Define a new sandUI element from allowlisted markup, link it to an idea, and check it against the project guidelines before saving.</p>
           </div>
         </div>
         <${Button} size="sm" variant="outline" onClick=${onClose}><${Icon} name="x" class="w-3.5 h-3.5" />Close</${Button}>
@@ -222,18 +222,18 @@ function Builder({ ideas, initial, onSave, onClose }) {
             <label class="sand-field"><span class="sand-field-label">Linked idea</span><select class="sand-select" value=${form.ideaId} onChange=${event => linkIdea(event.currentTarget.value)}><option value="">No idea linked</option>${ideas.map(idea => html`<option key=${idea.id} value=${idea.id}>${idea.text.slice(0, 64)}</option>`)}</select></label>
           </div>
           <label class="sand-field"><span class="sand-field-label">Short description</span><input class="sand-input" value=${form.description} placeholder="What this element is for" onInput=${event => set('description', event.currentTarget.value)} /></label>
-          <label class="sand-field"><span class="sand-field-label">Idea id (paste manually)</span><input class="sand-input font-mono text-xs" value=${form.ideaId} placeholder="1795994180991-7r54os" onInput=${event => set('ideaId', event.currentTarget.value)} /></label>
-          <label class="sand-field"><span class="sand-field-label">Props (key=value, one per line)</span><textarea class="sand-textarea font-mono text-xs" rows="5" value=${form.propText} placeholder=${'label=Upcoming\ncount=3'} onInput=${event => set('propText', event.currentTarget.value)}></textarea></label>
+          <label class="sand-field"><span class="sand-field-label">Idea id (paste manually)</span><input class="sand-input font-mono text-[13px]" value=${form.ideaId} placeholder="1795994180991-7r54os" onInput=${event => set('ideaId', event.currentTarget.value)} /></label>
+          <label class="sand-field"><span class="sand-field-label">Props (key=value, one per line)</span><textarea class="sand-textarea font-mono text-[13px]" rows="5" value=${form.propText} placeholder=${'label=Upcoming\ncount=3'} onInput=${event => set('propText', event.currentTarget.value)}></textarea></label>
         </div>
 
         <div class="space-y-4">
-          <label class="sand-field"><span class="sand-field-label">Markup (use {'{{prop}}'} placeholders)</span><textarea class="sand-textarea font-mono text-xs" rows="12" value=${form.markup} placeholder=${'<div class="sand-card space-y-2"><strong>{{label}}</strong></div>'} onInput=${event => set('markup', event.currentTarget.value)}></textarea></label>
+          <label class="sand-field"><span class="sand-field-label">Markup (use {'{{prop}}'} placeholders)</span><textarea class="sand-textarea font-mono text-[13px]" rows="12" value=${form.markup} placeholder=${'<div class="sand-card space-y-2"><strong>{{label}}</strong></div>'} onInput=${event => set('markup', event.currentTarget.value)}></textarea></label>
           <div class="sand-studio-checks">
             <div class="flex items-center justify-between gap-3">
-              <strong class="text-xs text-white">Guideline check</strong>
-              <span class=${'text-[10px] font-mono ' + (result.ok ? 'text-[#bcefd5]' : 'text-[#efbcd5]')}>${result.errors.length} errors / ${result.warnings.length} warnings</span>
+              <strong class="text-[13px] text-white">Guideline check</strong>
+              <span class=${'text-[13px] font-mono ' + (result.ok ? 'text-[#bcefd5]' : 'text-[#efbcd5]')}>${result.errors.length} errors / ${result.warnings.length} warnings</span>
             </div>
-            ${result.ok && result.warnings.length === 0 ? html`<p class="text-[11px] text-[#bcefd5]">Ready to save. Markup is safe, theme aware and on the spacing scale.</p>` : null}
+            ${result.ok && result.warnings.length === 0 ? html`<p class="text-[13px] text-[#bcefd5]">Ready to save. Markup is safe, theme aware and on the spacing scale.</p>` : null}
             ${result.errors.length ? html`<ul class="sand-studio-check-list" role="alert">${result.errors.map((issue, index) => html`<li key=${'e' + index} class="text-[#efbcd5]"><${Icon} name="circle-x" class="w-3 h-3 flex-shrink-0" />${issue}</li>`)}</ul>` : null}
             ${result.warnings.length ? html`<ul class="sand-studio-check-list">${result.warnings.map((issue, index) => html`<li key=${'w' + index} class="text-[#efdfbc]"><${Icon} name="triangle-alert" class="w-3 h-3 flex-shrink-0" />${issue}</li>`)}</ul>` : null}
           </div>
@@ -241,7 +241,7 @@ function Builder({ ideas, initial, onSave, onClose }) {
       </div>
 
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-sand-border">
-        <p class="text-[11px] text-sand-muted">Saved elements live in this browser and stay linked to the chosen idea.</p>
+        <p class="text-[13px] text-sand-muted">Saved elements live in this browser and stay linked to the chosen idea.</p>
         <div class="flex gap-2">
           <${Button} variant="outline" onClick=${onClose}>Cancel</${Button}>
           <${Button} disabled=${!result.ok} onClick=${() => onSave(result.element)}><${Icon} name="check" class="w-3.5 h-3.5" />${initial ? 'Save changes' : 'Add to Studio'}</${Button}>
@@ -513,14 +513,14 @@ export function StudioPage() {
               >
                 <span class="sand-studio-item-icon"><${Icon} name=${entry.icon} class="w-4 h-4" /></span>
                 <span class="flex-1 min-w-0 text-left">
-                  <span class="block truncate text-xs font-semibold">${entry.label}</span>
-                  <span class="block text-[10px] text-sand-muted">${entry.custom ? 'Custom element' : entry.category}</span>
+                  <span class="block truncate text-[13px] font-semibold">${entry.label}</span>
+                  <span class="block text-[13px] text-sand-muted">${entry.custom ? 'Custom element' : entry.category}</span>
                 </span>
                 ${entry.custom ? html`<span class="sand-studio-dot theme-bg-primary" aria-hidden="true"></span>` : null}
               </button>
             `)}
           </div>
-          <div class="pt-3 border-t border-sand-border text-[11px] text-sand-secondary">
+          <div class="pt-3 border-t border-sand-border text-[13px] text-sand-secondary">
             <${Link} to="/demo/components" class="theme-text-primary hover:underline">Full component reference</${Link}>
             <span class="block pt-1"><${Link} to="/demo/ideas" class="hover:text-white">Ideas behind custom elements</${Link}></span>
           </div>
@@ -533,7 +533,7 @@ export function StudioPage() {
                 <span class="sand-icon-box theme-icon-active w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0"><${Icon} name=${active.icon} class="w-4 h-4" /></span>
                 <div class="min-w-0">
                   <h2 class="text-base font-bold text-white truncate">${active.label} preview</h2>
-                  <p class="text-[11px] text-sand-muted">${active.custom ? 'Custom element' : 'Catalog component'} / ${active.category}</p>
+                  <p class="text-[13px] text-sand-muted">${active.custom ? 'Custom element' : 'Catalog component'} / ${active.category}</p>
                 </div>
                 ${active.custom ? html`<${StatusBadge} status="demo" />` : null}
               </div>
@@ -543,7 +543,7 @@ export function StudioPage() {
               </div>
             </div>
 
-            <div class="flex flex-wrap items-center gap-3 text-[11px] text-sand-secondary">
+            <div class="flex flex-wrap items-center gap-3 text-[13px] text-sand-secondary">
               <label class="flex items-center gap-2" htmlFor="studio-width">Width
                 <input id="studio-width" type="number" min="280" max="1400" value=${customWidthValue} onInput=${event => { setCustomWidth(Math.max(280, Math.min(1400, Number(event.currentTarget.value) || 375))); setPreset('Custom'); }} class="sand-input !w-24" />
               </label>
@@ -569,7 +569,7 @@ export function StudioPage() {
           <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
             <${Card} class="sand-studio-inspector space-y-3">
               <${SectionTitle} title="Properties" hint="Every control updates the preview and generated code." icon="sliders-horizontal" />
-              ${active.fields.length ? active.fields.map(field => html`<${InspectorField} key=${active.id + '-' + field.key} field=${field} value=${props[field.key]} onChange=${value => updateProp(field.key, value)} />`) : html`<p class="text-xs text-sand-secondary">This element has no editable props.</p>`}
+              ${active.fields.length ? active.fields.map(field => html`<${InspectorField} key=${active.id + '-' + field.key} field=${field} value=${props[field.key]} onChange=${value => updateProp(field.key, value)} />`) : html`<p class="text-[13px] text-sand-secondary">This element has no editable props.</p>`}
               <div class="flex flex-wrap gap-2 pt-2">
                 <${Button} size="sm" variant="outline" onClick=${() => setPropsByComponent(current => Object.assign({}, current, { [active.id]: Object.assign({}, active.defaults) }))}>Reset properties</${Button}>
                 ${active.custom ? html`
@@ -580,7 +580,7 @@ export function StudioPage() {
               ${active.custom && active.guidelineIssues && active.guidelineIssues.length ? html`
                 <div class="sand-studio-alert" role="status">
                   <${Icon} name="triangle-alert" class="w-4 h-4 flex-shrink-0" />
-                  <span class="text-xs leading-relaxed">Guideline review found ${active.guidelineIssues.length} issue${active.guidelineIssues.length === 1 ? '' : 's'}: ${active.guidelineIssues.slice(0, 2).join(' ')}</span>
+                  <span class="text-[13px] leading-relaxed">Guideline review found ${active.guidelineIssues.length} issue${active.guidelineIssues.length === 1 ? '' : 's'}: ${active.guidelineIssues.slice(0, 2).join(' ')}</span>
                   <button type="button" aria-label="Edit element to fix guidelines" onClick=${() => openBuilder(active)}><${Icon} name="pencil" class="w-3.5 h-3.5" /></button>
                 </div>
               ` : null}
@@ -588,10 +588,10 @@ export function StudioPage() {
                 <div class="sand-studio-idea">
                   <${Icon} name="lightbulb" class="w-4 h-4 theme-text-primary" />
                   <div class="min-w-0 flex-1">
-                    <div class="text-[11px] font-semibold text-white">${idea ? 'Linked idea' : 'Idea reference'}</div>
-                    <p class="text-[11px] text-sand-secondary break-words">${idea ? idea.text : (active.ideaText || (active.ideaId ? active.ideaId : 'No idea linked yet'))}</p>
+                    <div class="text-[13px] font-semibold text-white">${idea ? 'Linked idea' : 'Idea reference'}</div>
+                    <p class="text-[13px] text-sand-secondary break-words">${idea ? idea.text : (active.ideaText || (active.ideaId ? active.ideaId : 'No idea linked yet'))}</p>
                   </div>
-                  ${active.ideaId ? html`<${Link} to="/demo/ideas" class="text-[11px] theme-text-primary hover:underline">Open</${Link}>` : null}
+                  ${active.ideaId ? html`<${Link} to="/demo/ideas" class="text-[13px] theme-text-primary hover:underline">Open</${Link}>` : null}
                 </div>
               ` : null}
             <//>
@@ -609,7 +609,7 @@ export function StudioPage() {
                   ><${Icon} name=${item.icon} class="w-3.5 h-3.5" />${item.label}</button>
                 `)}
               </div>
-              <div class="pt-2 border-t border-sand-border space-y-2 text-[11px] text-sand-secondary">
+              <div class="pt-2 border-t border-sand-border space-y-2 text-[13px] text-sand-secondary">
                 <div><span class="font-mono text-white">${activeStates}</span> states active</div>
                 <${Button} size="sm" onClick=${() => setLabByComponent(current => Object.assign({}, current, { [active.id]: emptyLabs() }))}>Reset states</${Button}>
               </div>
@@ -635,8 +635,8 @@ export function StudioPage() {
       />
 
       <${Card} class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div><div class="text-sm font-bold text-white">From idea to element</div><p class="text-xs text-sand-secondary">Custom elements stay local to this browser and keep a link to the idea they came from.</p></div>
-        <div class="flex flex-wrap gap-3 text-xs"><${Link} to="/demo/ideas">User ideas</${Link}><${Link} to="/demo/web-elements" class="text-sand-secondary hover:text-white">HTML elements</${Link}><${Link} to="/demo/everything" class="text-sand-secondary hover:text-white">Everything</${Link}></div>
+        <div><div class="text-sm font-bold text-white">From idea to element</div><p class="text-[13px] text-sand-secondary">Custom elements stay local to this browser and keep a link to the idea they came from.</p></div>
+        <div class="flex flex-wrap gap-3 text-[13px]"><${Link} to="/demo/ideas">User ideas</${Link}><${Link} to="/demo/web-elements" class="text-sand-secondary hover:text-white">HTML elements</${Link}><${Link} to="/demo/everything" class="text-sand-secondary hover:text-white">Everything</${Link}></div>
       <//>
     </div>
   `;

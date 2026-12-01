@@ -31,7 +31,7 @@ function DemoCard({ title, hint, children, class: cls = '' }) {
   return html`
     <${Card} class=${'space-y-5 ' + cls}>
       <div class="flex flex-wrap items-start justify-between gap-2">
-        <div><h3 class="text-sm font-bold text-white">${title}</h3>${hint ? html`<p class="text-xs text-sand-secondary mt-1">${hint}</p>` : null}</div>
+        <div><h3 class="text-sm font-bold text-white">${title}</h3>${hint ? html`<p class="text-[13px] text-sand-secondary mt-1">${hint}</p>` : null}</div>
       </div>
       ${children}
     <//>
@@ -118,7 +118,7 @@ export function ElementsPage() {
               `)}
             </div>
             <div class="flex items-center gap-3">
-              <span class="text-xs text-sand-secondary">Notifications</span>
+              <span class="text-[13px] text-sand-secondary">Notifications</span>
               <${Switch} checked=${toggles.email} onChange=${setToggle('email')} label="Notifications" />
             </div>
           </div>
@@ -137,7 +137,7 @@ export function ElementsPage() {
             `)}
           </div>
           <div class="flex gap-2">
-            <input value=${chipText} onInput=${event => setChipText(event.currentTarget.value)} placeholder="New chip label" aria-label="New chip label" class="flex-1 bg-black border border-sand-border rounded-xl px-3 py-2.5 text-xs text-white placeholder-sand-muted focus:outline-none focus:border-sand-borderHover" />
+            <input value=${chipText} onInput=${event => setChipText(event.currentTarget.value)} placeholder="New chip label" aria-label="New chip label" class="flex-1 bg-black border border-sand-border rounded-xl px-3 py-2.5 text-[13px] text-white placeholder-sand-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--theme-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-black focus:border-sand-borderHover" />
             <${Button} onClick=${addChip}>Add chip</${Button}>
           </div>
           <div class="sand-divider"></div>
@@ -171,8 +171,8 @@ export function ElementsPage() {
             ].map(item => html`
               <div key=${item.name} class="flex items-center gap-3 p-3 rounded-xl bg-black border border-sand-border">
                 <${Avatar} initials=${item.initials} color=${item.color} size="sm" />
-                <div class="min-w-0 flex-1"><div class="text-xs font-semibold text-white">${item.name}</div><div class="text-[11px] text-sand-muted">${item.role}</div></div>
-                <span class="text-[10.5px] font-mono text-sand-muted">${item.time}</span>
+                <div class="min-w-0 flex-1"><div class="text-[13px] font-semibold text-white">${item.name}</div><div class="text-[13px] text-sand-muted">${item.role}</div></div>
+                <span class="text-[13px] font-mono text-sand-muted">${item.time}</span>
               </div>
             `)}
           </div>
@@ -184,9 +184,9 @@ export function ElementsPage() {
         <${DemoCard} title="Input states" hint="All values are held in component state.">
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
             <div class="space-y-4">
-              <label class="block space-y-2"><span class="text-[11px] text-sand-muted">Opacity: ${range}%</span><input type="range" min="0" max="100" value=${range} onInput=${event => setRange(Number(event.currentTarget.value))} class="sand-range" /></label>
-              <label class="block space-y-1.5"><span class="text-[11px] text-sand-muted">Surface</span><select class="w-full bg-black border border-sand-border rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-sand-borderHover"><option>OLED black</option><option>Elevated graphite</option><option>Soft charcoal</option></select></label>
-              <label class="block space-y-1.5"><span class="text-[11px] text-sand-muted">Search files</span><div class="flex gap-2"><input value=${search} onInput=${event => setSearch(event.currentTarget.value)} placeholder="Type a name" class="flex-1 bg-black border border-sand-border rounded-xl px-3 py-2.5 text-sm text-white placeholder-sand-muted focus:outline-none focus:border-sand-borderHover" /><button class="sand-btn" onClick=${() => { setSearch(''); toast('Search cleared', 'sky'); }}>Clear</button></div></label>
+              <label class="block space-y-2"><span class="text-[13px] text-sand-muted">Opacity: ${range}%</span><input type="range" min="0" max="100" value=${range} onInput=${event => setRange(Number(event.currentTarget.value))} class="sand-range" /></label>
+              <label class="block space-y-1.5"><span class="text-[13px] text-sand-muted">Surface</span><select class="w-full bg-black border border-sand-border rounded-xl px-3 py-2.5 text-sm text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--theme-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-black focus:border-sand-borderHover"><option>OLED black</option><option>Elevated graphite</option><option>Soft charcoal</option></select></label>
+              <label class="block space-y-1.5"><span class="text-[13px] text-sand-muted">Search files</span><div class="flex gap-2"><input value=${search} onInput=${event => setSearch(event.currentTarget.value)} placeholder="Type a name" class="flex-1 bg-black border border-sand-border rounded-xl px-3 py-2.5 text-sm text-white placeholder-sand-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--theme-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-black focus:border-sand-borderHover" /><button class="sand-btn" onClick=${() => { setSearch(''); toast('Search cleared', 'sky'); }}>Clear</button></div></label>
             </div>
             <div class="space-y-3">
               ${[
@@ -196,7 +196,7 @@ export function ElementsPage() {
               ].map(item => html`
                 <label key=${item.key} class="flex items-start gap-3 p-3 rounded-xl bg-black border border-sand-border cursor-pointer">
                   <input type="checkbox" class="sand-check mt-0.5" checked=${toggles[item.key]} onChange=${event => setToggle(item.key)(event.currentTarget.checked)} />
-                  <span class="space-y-0.5"><span class="block text-xs font-semibold text-white">${item.label}</span><span class="block text-[11px] text-sand-secondary">${item.hint}</span></span>
+                  <span class="space-y-0.5"><span class="block text-[13px] font-semibold text-white">${item.label}</span><span class="block text-[13px] text-sand-secondary">${item.hint}</span></span>
                 </label>
               `)}
             </div>
@@ -216,13 +216,13 @@ export function ElementsPage() {
             </div>
           </div>
           <div class="space-y-2">
-            <div class="flex items-center justify-between text-xs"><span class="text-sand-secondary">Review progress</span><span class="font-mono text-white">${range}%</span></div>
+            <div class="flex items-center justify-between text-[13px]"><span class="text-sand-secondary">Review progress</span><span class="font-mono text-white">${range}%</span></div>
             <${Progress} value=${range} label="Review progress" />
           </div>
           <div class="sand-file-tile">
             <div class="sand-icon-box lavender"><${Icon} name="file-code" class="w-4 h-4" /></div>
-            <div class="min-w-0 flex-1"><div class="text-xs font-semibold text-white">app-pages/elements.js</div><div class="text-[11px] text-sand-muted">Preact page module</div></div>
-            <a href="/files/assets/app-pages/elements.js" class="theme-text-primary text-[11px] font-mono hover:underline">Source</a>
+            <div class="min-w-0 flex-1"><div class="text-[13px] font-semibold text-white">app-pages/elements.js</div><div class="text-[13px] text-sand-muted">Preact page module</div></div>
+            <a href="/files/assets/app-pages/elements.js" class="theme-text-primary text-[13px] font-mono hover:underline">Source</a>
           </div>
         <//>
       </section>
@@ -234,7 +234,7 @@ export function ElementsPage() {
             ${alerts.length === 0 ? html`<${EmptyState} title="All clear" description="No active alerts. Trigger one below." />` : alerts.map(item => html`
               <div key=${item.id} class=${'sand-alert sand-alert-' + item.type}>
                 <div class="sand-icon-box ${item.type === 'error' ? 'magenta' : item.type === 'warning' ? 'butter' : item.type === 'success' ? 'mint' : 'sky'}"><${Icon} name=${item.type === 'error' ? 'octagon-alert' : item.type === 'warning' ? 'alert-triangle' : item.type === 'success' ? 'circle-check' : 'info'} class="w-4 h-4" /></div>
-                <div class="flex-1"><div class="text-xs font-semibold text-white">${item.title}</div><p class="text-[11px] text-sand-secondary mt-0.5">${item.text}</p></div>
+                <div class="flex-1"><div class="text-[13px] font-semibold text-white">${item.title}</div><p class="text-[13px] text-sand-secondary mt-0.5">${item.text}</p></div>
                 <button class="sand-chip-remove" title=${'Dismiss ' + item.title} onClick=${() => { setAlerts(alerts.filter(alert => alert.id !== item.id)); toast('Alert dismissed', 'sky'); }}>x</button>
               </div>
             `)}
@@ -259,7 +259,7 @@ export function ElementsPage() {
             ${SPINNER_PATTERNS.slice(0, 6).map(item => html`
               <div key=${item.value} class="flex flex-col items-center gap-3 p-4 rounded-xl bg-black border border-sand-border">
                 <${Spinner} pattern=${item.value} size="lg" speed="fast" label=${item.label} />
-                <span class="text-[10.5px] font-mono text-sand-muted">${item.value}</span>
+                <span class="text-[13px] font-mono text-sand-muted">${item.value}</span>
               </div>
             `)}
           </div>
@@ -275,11 +275,11 @@ export function ElementsPage() {
               <button key=${item} class=${'sand-tab ' + (tab === item ? 'active' : '')} onClick=${() => setTab(item)}>${item}</button>
             `)}
           </div>
-          <div class="p-4 rounded-xl bg-black border border-sand-border text-xs text-sand-secondary">
+          <div class="p-4 rounded-xl bg-black border border-sand-border text-[13px] text-sand-secondary">
             ${tab === 'Details' ? 'Element metadata, class names and token usage.' : tab === 'Activity' ? 'Recent changes to this element group.' : 'Options for density, radius and accent.'}
           </div>
           <div class="sand-divider"></div>
-          <div class="flex flex-wrap items-center gap-2 text-[11px] text-sand-muted">
+          <div class="flex flex-wrap items-center gap-2 text-[13px] text-sand-muted">
             <${Link} to="/">Overview</${Link}><span>/</span><span>UI Library</span><span>/</span><span class="theme-text-primary">${tab}</span>
           </div>
           <div class="flex items-center gap-3">
@@ -292,7 +292,7 @@ export function ElementsPage() {
           </div>
           <div class="flex items-center gap-2">
             <${Button} disabled=${page === 1} onClick=${() => setPage(Math.max(1, page - 1))}>Previous</${Button}>
-            <span class="text-xs font-mono text-sand-secondary">Page ${page} of 4</span>
+            <span class="text-[13px] font-mono text-sand-secondary">Page ${page} of 4</span>
             <${Button} disabled=${page === 4} onClick=${() => setPage(Math.min(4, page + 1))}>Next</${Button}>
           </div>
         <//>
@@ -311,7 +311,7 @@ export function ElementsPage() {
               ${popover ? html`
                 <div class="absolute z-20 mt-2 left-0 w-56 p-2 rounded-xl bg-sand-elevated border border-sand-border shadow-xl space-y-1">
                   ${['Sort by name', 'Sort by date', 'Show favorites'].map(item => html`
-                    <button key=${item} class="w-full text-left px-3 py-2 rounded-lg text-xs text-sand-secondary hover:text-white hover:bg-sand-surface cursor-pointer" onClick=${() => { toast(item, 'sky'); setPopover(false); }}>${item}</button>
+                    <button key=${item} class="w-full text-left px-3 py-2 rounded-lg text-[13px] text-sand-secondary hover:text-white hover:bg-sand-surface cursor-pointer" onClick=${() => { toast(item, 'sky'); setPopover(false); }}>${item}</button>
                   `)}
                 </div>
               ` : null}
@@ -319,8 +319,8 @@ export function ElementsPage() {
             <${Button} accent=${true} onClick=${() => setModal(true)}>Open dialog</${Button}>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <span class="sand-kbd">Ctrl</span><span class="sand-kbd">K</span><span class="text-[11px] text-sand-muted">opens the command bar in editors</span>
-            <span class="sand-code-inline">sand-card</span><span class="text-[11px] text-sand-muted">is the base surface class</span>
+            <span class="sand-kbd">Ctrl</span><span class="sand-kbd">K</span><span class="text-[13px] text-sand-muted">opens the command bar in editors</span>
+            <span class="sand-code-inline">sand-card</span><span class="text-[13px] text-sand-muted">is the base surface class</span>
           </div>
         <//>
       </section>
@@ -334,10 +334,10 @@ export function ElementsPage() {
             </div>
             <div class="space-y-1.5">
               <h2 id=${dialogId + '-title'} class="text-lg font-bold text-white">Element preview</h2>
-              <p class="text-xs text-sand-secondary">This dialog uses the shared card surface and a plain close control.</p>
+              <p class="text-[13px] text-sand-secondary">This dialog uses the shared card surface and a plain close control.</p>
             </div>
             <div class="flex items-center justify-between p-3 rounded-xl bg-black border border-sand-border">
-              <span class="text-xs text-sand-secondary">Favorite this element</span>
+              <span class="text-[13px] text-sand-secondary">Favorite this element</span>
               <${Switch} checked=${favorite} onChange=${value => { setFavorite(value); toast(value ? 'Added to favorites' : 'Removed from favorites', value ? 'mint' : 'sky'); }} label="Favorite this element" />
             </div>
             <div class="flex justify-end gap-2">
@@ -352,8 +352,8 @@ export function ElementsPage() {
         <${SectionTitle} title="Class reference" hint="Copy the list into a stylesheet or a new page." icon="book-open" />
         <${CodeBlock} id="element utility classes" code=${CLASS_LIST.join('\n')} />
         <${Card} class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div><h2 class="text-sm font-bold text-white">Continue building</h2><p class="text-xs text-sand-secondary mt-1">Generate snippets in the toolkit, or review the full component set.</p></div>
-          <div class="flex flex-wrap gap-3 text-xs">
+          <div><h2 class="text-sm font-bold text-white">Continue building</h2><p class="text-[13px] text-sand-secondary mt-1">Generate snippets in the toolkit, or review the full component set.</p></div>
+          <div class="flex flex-wrap gap-3 text-[13px]">
             <${Link} to="/demo/everything">Every Element &rarr;</${Link}>
             <${Link} to="/demo/toolkit">Toolkit &rarr;</${Link}>
             <${Link} to="/demo/components">Components &rarr;</${Link}>

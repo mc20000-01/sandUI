@@ -36,6 +36,7 @@ const fs = require('fs');
 const path = require('path');
 const net = require('net');
 const crypto = require('crypto');
+const zlib = require('zlib');
 
 const ROOT = __dirname;
 const PORT = process.env.PORT === undefined || process.env.PORT === '' ? 4548 : Number(process.env.PORT);
@@ -61,6 +62,10 @@ const MIME = {
   '.woff2': 'font/woff2',
   '.map': 'application/json; charset=utf-8'
 };
+
+const COMPRESSIBLE_EXT = new Set(['.html', '.htm', '.css', '.js', '.mjs', '.json', '.md', '.txt', '.svg', '.map']);
+const ASSET_CACHE_CONTROL = 'public, max-age=0, must-revalidate';
+const PRIVATE_CACHE_CONTROL = 'no-cache, no-store, must-revalidate';
 
 const DEMO_ALIASES = {
   home: 'index.html',
@@ -214,13 +219,21 @@ function escapeHtml(value) {
     .replace(/'/g, '&#39;');
 }
 
+const CSP_REST = "default-src 'self' https://esm.sh https://unpkg.com https://cdn.tailwindcss.com https://fonts.googleapis.com https://fonts.gstatic.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.tailwindcss.com; img-src 'self' data: https:; connect-src 'self' https://esm.sh https://unpkg.com";
+
 const SECURITY_HEADERS = {
   'X-Content-Type-Options': 'nosniff',
   'X-Frame-Options': 'DENY',
   'Referrer-Policy': 'no-referrer',
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
-  'Content-Security-Policy': "default-src 'self' https://esm.sh https://unpkg.com https://cdn.tailwindcss.com https://fonts.googleapis.com https://fonts.gstatic.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; script-src 'self' 'unsafe-inline' https://esm.sh https://unpkg.com https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.tailwindcss.com; img-src 'self' data: https:; connect-src 'self' https://esm.sh https://unpkg.com"
+  'Content-Security-Policy': "script-src 'self' 'unsafe-inline' https://esm.sh https://unpkg.com https://cdn.tailwindcss.com; " + CSP_REST
 };
+
+/* The SPA is built from modules, so it never needs inline script. Raw legacy
+   demo pages still use inline handlers and keep the relaxed policy above. */
+const SECURITY_HEADERS_STRICT = Object.assign({}, SECURITY_HEADERS, {
+  'Content-Security-Policy': "script-src 'self' https://esm.sh https://unpkg.com https://cdn.tailwindcss.com; " + CSP_REST
+});
 
 function send(res, status, body, contentType, extraHeaders) {
   const headers = Object.assign({
@@ -236,6 +249,10 @@ function sendJson(res, status, payload, extraHeaders) {
   send(res, status, JSON.stringify(payload, null, 2), MIME['.json'], extraHeaders);
 }
 
+function fileEtag(stat, encoding) {
+  return '"' + stat.size.toString(16) + '-' + Math.floor(stat.mtimeMs).toString(16) + (encoding ? '-' + encoding : '') + '"';
+}
+
 function sendFile(res, filePath, options) {
   const opts = options || {};
   fs.stat(filePath, (err, stat) => {
@@ -244,16 +261,50 @@ function sendFile(res, filePath, options) {
       return;
     }
     const ext = path.extname(filePath).toLowerCase();
-    const headers = {
-      'Content-Type': opts.raw ? MIME['.txt'] : (MIME[ext] || 'application/octet-stream'),
-      'Content-Length': stat.size
-    };
-    if (opts.download) headers['Content-Disposition'] = 'attachment; filename="' + path.basename(filePath).replace(/"/g, '') + '"';
-    res.writeHead(200, Object.assign({}, SECURITY_HEADERS, headers, {
-      'Cache-Control': 'no-cache, no-store, must-revalidate'
-    }));
+    const req = res.req || {};
+    const requestHeaders = req.headers || {};
+    const accept = String(requestHeaders['accept-encoding'] || '');
+    const compressible = COMPRESSIBLE_EXT.has(ext) && stat.size > 1024;
+    let encoding = null;
+    if (compressible) {
+      if (/\bbr\b/i.test(accept)) encoding = 'br';
+      else if (/\bgzip\b/i.test(accept)) encoding = 'gzip';
+    }
+    const etag = fileEtag(stat, encoding);
+    const cacheControl = opts.cache === 'asset' ? ASSET_CACHE_CONTROL : PRIVATE_CACHE_CONTROL;
+    const securityHeaders = opts.strictCsp ? SECURITY_HEADERS_STRICT : SECURITY_HEADERS;
+    const baseHeaders = Object.assign({}, securityHeaders, {
+      'ETag': etag,
+      'Last-Modified': stat.mtime.toUTCString(),
+      'Cache-Control': cacheControl
+    });
+    if (COMPRESSIBLE_EXT.has(ext)) baseHeaders['Vary'] = 'Accept-Encoding';
+    if (opts.download) baseHeaders['Content-Disposition'] = 'attachment; filename="' + path.basename(filePath).replace(/"/g, '') + '"';
+
+    const ifNoneMatch = String(requestHeaders['if-none-match'] || '');
+    if (ifNoneMatch && ifNoneMatch.split(',').map(part => part.trim()).indexOf(etag) >= 0) {
+      res.writeHead(304, baseHeaders);
+      res.end();
+      return;
+    }
+
+    const headers = Object.assign({}, baseHeaders, {
+      'Content-Type': opts.raw ? MIME['.txt'] : (MIME[ext] || 'application/octet-stream')
+    });
+    if (encoding) headers['Content-Encoding'] = encoding;
+    else headers['Content-Length'] = stat.size;
+    res.writeHead(200, headers);
     if (opts.method === 'HEAD') { res.end(); return; }
-    fs.createReadStream(filePath).pipe(res);
+
+    const readStream = fs.createReadStream(filePath);
+    readStream.on('error', () => {
+      if (!res.headersSent) sendJson(res, 500, { error: 'Could not read file' });
+      else res.destroy();
+    });
+    if (!encoding) { readStream.pipe(res); return; }
+    const compressor = encoding === 'br' ? zlib.createBrotliCompress() : zlib.createGzip();
+    compressor.on('error', () => res.destroy());
+    readStream.pipe(compressor).pipe(res);
   });
 }
 
@@ -814,13 +865,13 @@ function listFiles() {
 }
 
 function handleSpa(req, res) {
-  sendFile(res, safeResolve('app.html'), { method: req.method });
+  sendFile(res, safeResolve('app.html'), { method: req.method, strictCsp: true });
 }
 
 function handleDemo(req, res, rest, query) {
   if (rest && rest.startsWith('assets/')) {
     const full = safeResolve(rest);
-    if (full) sendFile(res, full, { method: req.method, raw: query.has('raw') });
+    if (full) sendFile(res, full, { method: req.method, raw: query.has('raw'), cache: 'asset' });
     else sendJson(res, 400, { error: 'Invalid path' });
     return;
   }
@@ -944,7 +995,7 @@ function createAppServer() {
     if (pathname.startsWith('/assets/')) {
       if (req.method !== 'GET' && req.method !== 'HEAD') { methodNotAllowed(res, ['GET', 'HEAD']); return; }
       const full = safeResolve(pathname.slice(1));
-      if (full) sendFile(res, full, { method: req.method });
+      if (full) sendFile(res, full, { method: req.method, cache: 'asset' });
       else sendJson(res, 400, { error: 'Invalid asset path' });
       return;
     }

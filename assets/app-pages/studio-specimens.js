@@ -105,7 +105,7 @@ function formSpecimen(id, props, onProp) {
       const options = lines(props.options);
       return html`
         <fieldset class="sand-specimen-fieldset" disabled=${disabled}>
-          <legend class="text-[11px] text-sand-muted">${asText(props.label)}</legend>
+          <legend class="text-[13px] text-sand-muted">${asText(props.label)}</legend>
           ${options.map((option, index) => html`<label key=${option + index} class="sand-check-row"><input type="radio" name="studio-radio" value=${option} checked=${asText(props.value) === option} onChange=${() => onProp('value', option)} /><span>${option}</span></label>`)}
         </fieldset>
       `;
@@ -126,12 +126,12 @@ function feedbackSpecimen(id, props) {
     case 'progress':
       return html`<div class="w-full max-w-md"><${Progress} value=${amount(props.value, 0, 0, 100)} label=${asText(props.label)} variant=${props.variant} size=${props.size} showValue=${Boolean(props.showValue)} /></div>`;
     case 'spinner':
-      return html`<div class="sand-specimen-column"><${Spinner} pattern=${props.pattern} size=${props.size} speed=${Number(props.speed) || 1} reverse=${Boolean(props.reverse)} color=${props.color} label=${asText(props.label)} /><span class="text-[11px] font-mono text-sand-muted">${props.pattern} / ${props.size}</span></div>`;
+      return html`<div class="sand-specimen-column"><${Spinner} pattern=${props.pattern} size=${props.size} speed=${Number(props.speed) || 1} reverse=${Boolean(props.reverse)} color=${props.color} label=${asText(props.label)} /><span class="text-[13px] font-mono text-sand-muted">${props.pattern} / ${props.size}</span></div>`;
     case 'alert':
       return html`
         <div class=${'sand-card sand-specimen-alert sand-alert-' + tone(props.tone, 'info')}>
           <${Icon} name="info" class="w-4 h-4" />
-          <div class="space-y-1"><strong class="block text-sm text-white">${asText(props.title)}</strong><p class="text-xs text-sand-secondary">${asText(props.body)}</p></div>
+          <div class="space-y-1"><strong class="block text-sm text-white">${asText(props.title)}</strong><p class="text-[13px] text-sand-secondary">${asText(props.body)}</p></div>
         </div>
       `;
     default:
@@ -144,7 +144,7 @@ function dataSpecimen(id, props, onProp) {
     case 'stat-tile':
       return html`<${StatTile} label=${asText(props.label)} value=${asText(props.value)} icon=${props.icon} accent=${props.accent} hint=${asText(props.trend)} />`;
     case 'progress-bar':
-      return html`<div class="w-full max-w-md space-y-2"><${Meter} value=${props.value} label=${asText(props.label)} />${props.showValue ? html`<span class="text-[11px] font-mono text-sand-muted">${amount(props.value, 0, 0, 100)}%</span>` : null}</div>`;
+      return html`<div class="w-full max-w-md space-y-2"><${Meter} value=${props.value} label=${asText(props.label)} />${props.showValue ? html`<span class="text-[13px] font-mono text-sand-muted">${amount(props.value, 0, 0, 100)}%</span>` : null}</div>`;
     case 'empty-state':
       return html`<${EmptyState} title=${asText(props.title)} description=${asText(props.description)} action=${props.action ? html`<${Button} size="sm">${asText(props.action)}</${Button}>` : null} />`;
     case 'avatar':
@@ -164,7 +164,7 @@ function layoutSpecimen(id, props) {
     return html`
       <${Card} variant=${props.variant === 'default' ? 'default' : props.variant} interactive=${Boolean(props.interactive)} class="sand-specimen-card">
         <h3 class="text-sm font-bold text-white">${asText(props.title)}</h3>
-        <p class="text-xs leading-relaxed text-sand-secondary">${asText(props.body)}</p>
+        <p class="text-[13px] leading-relaxed text-sand-secondary">${asText(props.body)}</p>
       <//>
     `;
   }
@@ -185,7 +185,7 @@ function mediaSpecimen(id, props) {
     case 'video-player':
       return html`<div class="w-full max-w-lg"><${MediaThumb} icon="video" label=${asText(props.src) || 'Video preview'} />${props.controls ? html`<div class="sand-specimen-controls"><${Icon} name="play" class="w-3.5 h-3.5" /><span>Playback controls</span></div>` : null}</div>`;
     case 'audio-player':
-      return html`<div class="w-full max-w-md space-y-3"><div class="flex items-center gap-3"><span class="sand-icon-box petal"><${Icon} name="music" class="w-4 h-4" /></span><span class="text-xs text-sand-secondary">${asText(props.src) || 'Audio track'}</span></div><${Meter} value=${42} label="Playback position" /></div>`;
+      return html`<div class="w-full max-w-md space-y-3"><div class="flex items-center gap-3"><span class="sand-icon-box petal"><${Icon} name="music" class="w-4 h-4" /></span><span class="text-[13px] text-sand-secondary">${asText(props.src) || 'Audio track'}</span></div><${Meter} value=${42} label="Playback position" /></div>`;
     case 'video-thumbnail':
       return html`<${MediaThumb} icon="play" label=${asText(props.alt) || 'Video preview'} />`;
     case 'video-card':
@@ -193,7 +193,7 @@ function mediaSpecimen(id, props) {
       return html`
         <${Card} class="sand-specimen-card space-y-3">
           <${MediaThumb} icon=${id === 'video-card' ? 'video' : 'music'} label=${asText(props.title)} />
-          <div><h3 class="text-sm font-bold text-white">${asText(props.title)}</h3><p class="text-[11px] text-sand-muted">${id === 'video-card' ? asText(props.views) + ' views' : asText(props.duration)}</p></div>
+          <div><h3 class="text-sm font-bold text-white">${asText(props.title)}</h3><p class="text-[13px] text-sand-muted">${id === 'video-card' ? asText(props.views) + ' views' : asText(props.duration)}</p></div>
         <//>
       `;
     case 'media-grid': {
@@ -234,9 +234,9 @@ function socialSpecimen(id, props, onProp) {
 function PostCard({ author, time, likes, replies, showActions }) {
   return html`
     <${Card} class="sand-specimen-post space-y-2">
-      <div class="flex items-center gap-3"><${Avatar} initials=${asText(author).slice(0, 2).toUpperCase()} size="sm" /><div><div class="text-xs font-bold text-white">${author}</div><div class="text-[10px] text-sand-muted">${time}</div></div></div>
-      <p class="text-xs leading-relaxed text-sand-secondary">Sharing a small update with the sandUI community.</p>
-      ${showActions ? html`<div class="flex items-center gap-2"><${LikeButton} liked=${false} count=${likes} /><span class="text-[11px] text-sand-muted">${replies} replies</span></div>` : null}
+      <div class="flex items-center gap-3"><${Avatar} initials=${asText(author).slice(0, 2).toUpperCase()} size="sm" /><div><div class="text-[13px] font-bold text-white">${author}</div><div class="text-[13px] text-sand-muted">${time}</div></div></div>
+      <p class="text-[13px] leading-relaxed text-sand-secondary">Sharing a small update with the sandUI community.</p>
+      ${showActions ? html`<div class="flex items-center gap-2"><${LikeButton} liked=${false} count=${likes} /><span class="text-[13px] text-sand-muted">${replies} replies</span></div>` : null}
     <//>
   `;
 }
@@ -247,7 +247,7 @@ function chatSpecimen(id, props) {
       return html`
         <div class="sand-specimen-chat">
           <div class="sand-specimen-chat-side"><${Icon} name="message-square" class="w-4 h-4 theme-text-primary" /><span>Rooms</span></div>
-          <div class="sand-specimen-chat-main"><div class="text-xs font-bold text-white">General</div><p class="text-[11px] text-sand-secondary">Messages appear here.</p><${MessageComposer} placeholder="Write a message" /></div>
+          <div class="sand-specimen-chat-main"><div class="text-[13px] font-bold text-white">General</div><p class="text-[13px] text-sand-secondary">Messages appear here.</p><${MessageComposer} placeholder="Write a message" /></div>
         </div>
       `;
     case 'message-list': {
@@ -288,8 +288,8 @@ function developerSpecimen(id, props) {
     case 'pull-request':
       return html`
         <${Card} class="sand-specimen-card space-y-2">
-          <div class="flex items-center gap-2"><${StatusBadge} status="demo" /><span class="text-xs font-bold text-white">${asText(props.title)}</span></div>
-          <p class="text-[11px] text-sand-secondary">Opened by ${asText(props.author)} with ${amount(props.reviews, 0, 0, 99)} reviews.</p>
+          <div class="flex items-center gap-2"><${StatusBadge} status="demo" /><span class="text-[13px] font-bold text-white">${asText(props.title)}</span></div>
+          <p class="text-[13px] text-sand-secondary">Opened by ${asText(props.author)} with ${amount(props.reviews, 0, 0, 99)} reviews.</p>
         <//>
       `;
     default:
@@ -311,7 +311,7 @@ function infraSpecimen(id, props) {
     }
     case 'alert-list': {
       const count = amount(props.alerts, 3, 1, 5);
-      return html`<div class="sand-specimen-stack">${Array.from({ length: count }, (_, index) => html`<div key=${index} class="sand-specimen-alert sand-alert-info"><${Icon} name="info" class="w-3.5 h-3.5" /><span class="text-[11px] text-sand-secondary">Event ${index + 1} needs review.</span></div>`)}</div>`;
+      return html`<div class="sand-specimen-stack">${Array.from({ length: count }, (_, index) => html`<div key=${index} class="sand-specimen-alert sand-alert-info"><${Icon} name="info" class="w-3.5 h-3.5" /><span class="text-[13px] text-sand-secondary">Event ${index + 1} needs review.</span></div>`)}</div>`;
     }
     default:
       return null;
@@ -322,7 +322,7 @@ function monitoringSpecimen(id, props) {
   if (id === 'metric-card') {
     return html`
       <${Card} class="sand-specimen-card space-y-3">
-        <div class="text-[11px] text-sand-muted">${asText(props.label)}</div>
+        <div class="text-[13px] text-sand-muted">${asText(props.label)}</div>
         <div class="text-2xl font-bold font-mono text-white">${asText(props.value)}</div>
         <${Spark} values=${props.sparkline} />
       <//>
@@ -345,7 +345,7 @@ function emailSpecimen(id, props) {
   return html`
     <${Card} class="sand-specimen-card space-y-2">
       <div class="flex items-center gap-2"><${Icon} name="folder" class="w-4 h-4 theme-text-primary" /><strong class="text-sm text-white">${asText(props.folder)}</strong></div>
-      <p class="text-xs text-sand-secondary">${amount(props.count, 0, 0, 9999)} messages</p>
+      <p class="text-[13px] text-sand-secondary">${amount(props.count, 0, 0, 9999)} messages</p>
     <//>
   `;
 }
@@ -354,7 +354,7 @@ function searchSpecimen(id, props) {
   return html`
     <div class="w-full max-w-md space-y-3">
       <label class="sand-search-field"><${Icon} name="search" class="w-4 h-4 text-sand-muted" /><input class="sand-input" type="search" placeholder=${asText(props.placeholder)} aria-label=${asText(props.placeholder)} /></label>
-      <p class="text-[11px] text-sand-muted">${amount(props.results, 0, 0, 999)} results</p>
+      <p class="text-[13px] text-sand-muted">${amount(props.results, 0, 0, 999)} results</p>
     </div>
   `;
 }

@@ -24,7 +24,7 @@ function removeFeedItem(btn) {
 
 function clearAllNotifications() {
   const feed = document.getElementById('activityFeed');
-  if (feed) feed.innerHTML = '<div class="py-6 text-center text-xs text-sand-muted">No recent activity</div>';
+  if (feed) feed.innerHTML = '<div class="py-6 text-center text-[13px] text-sand-muted">No recent activity</div>';
   const counter = document.getElementById('notifCounter');
   if (counter) counter.innerText = '0';
   showToast('Activity feed cleared', 'lavender');

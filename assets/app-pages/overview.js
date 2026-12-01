@@ -14,7 +14,7 @@ function AppIcon({ app, index, href }) {
       </div>
       <span class="sand-app-label text-center min-h-[36px]">
         <span class="block text-[13px] font-semibold text-white">${app.name}</span>
-        <span class="block text-[12px] text-sand-secondary">${app.desc.split(' ')[0]}</span>
+        <span class="block text-[13px] text-sand-secondary">${app.desc.split(' ')[0]}</span>
       </span>
     </a>
   `;
@@ -39,7 +39,7 @@ export function OverviewPage() {
           <div class="absolute inset-0 sand-spectrum-line opacity-40"></div>
           <div class="relative grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-8 items-center">
             <div class="space-y-5">
-              <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-sand-pill border border-sand-border text-[11px] font-mono text-sand-secondary">
+              <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-sand-pill border border-sand-border text-[13px] font-mono text-sand-secondary">
                 <span class="w-2 h-2 rounded-full theme-dot-primary"></span>
                 Preact powered component system
               </div>
@@ -50,11 +50,11 @@ export function OverviewPage() {
                 sandUI is a linked playground of palettes, primitives, components and full-screen demos. Every section is built from small reusable Preact pieces.
               </p>
               <div class="flex flex-wrap gap-3">
-                <${Link} to="/demo/toolkit" class="px-4 py-2.5 rounded-xl theme-bg-primary text-xs font-semibold hover:brightness-105 transition">Open the toolkit</${Link}>
-                <${Link} to="/demo/components" class="px-4 py-2.5 rounded-xl bg-sand-surface border border-sand-border text-xs font-semibold text-sand-secondary hover:text-white transition">Full components</${Link}>
+                <${Link} to="/demo/toolkit" class="px-4 py-2.5 rounded-xl theme-bg-primary text-[13px] font-semibold hover:brightness-105 transition">Open the toolkit</${Link}>
+                <${Link} to="/demo/components" class="px-4 py-2.5 rounded-xl bg-sand-surface border border-sand-border text-[13px] font-semibold text-sand-secondary hover:text-white transition">Full components</${Link}>
               </div>
               <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] text-sand-secondary">
-                <span>28 linked pages</span><span>${palettes.length} palettes</span><span>No build step</span><span>Ideas tracked by status</span>
+                <span>${window.sanduiPageCount || 0} linked pages</span><span>${palettes.length} palettes</span><span>No build step</span><span>Ideas tracked by status</span>
               </div>
             </div>
 
@@ -97,7 +97,7 @@ export function OverviewPage() {
                   <button key=${key} onClick=${() => choosePalette(key)} class="p-3 rounded-xl bg-black border border-sand-border hover:border-sand-borderHover text-left transition cursor-pointer">
                     <div class="w-full h-8 rounded-lg mb-2" style=${'background:' + palette.primary}></div>
                     <div class="text-[13px] font-semibold text-white capitalize">${key}</div>
-                    <div class="font-mono text-[12px] text-sand-secondary">${palette.primary}</div>
+                    <div class="font-mono text-[13px] text-sand-secondary">${palette.primary}</div>
                   </button>
                 `;
               })}

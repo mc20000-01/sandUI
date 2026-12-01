@@ -34,12 +34,7 @@ const source = fs.readFileSync(template, 'utf8')
 fs.writeFileSync(target, source, 'utf8');
 
 let registrySource = fs.readFileSync(registry, 'utf8');
-const importLine = "import { " + componentName + " } from './idea-" + ideaId + ".js';";
-if (!registrySource.includes(importLine)) {
-  if (!registrySource.includes('/* IDEA_IMPORTS */')) throw new Error('Idea registry import marker is missing');
-  registrySource = registrySource.replace('/* IDEA_IMPORTS */', '/* IDEA_IMPORTS */\n' + importLine);
-}
-const entryLine = '  ' + JSON.stringify(ideaId) + ': ' + componentName + ',';
+const entryLine = '  ' + JSON.stringify(ideaId) + ": () => import('./idea-" + ideaId + ".js').then(module => module." + componentName + '),';
 if (!registrySource.includes(entryLine)) {
   if (!registrySource.includes('export const IDEA_PAGES = {')) throw new Error('Idea registry map is missing');
   registrySource = registrySource.replace('export const IDEA_PAGES = {', 'export const IDEA_PAGES = {\n' + entryLine);

@@ -43,10 +43,10 @@
       var info = document.createElement('div');
       info.className = 'min-w-0';
       var name = document.createElement('div');
-      name.className = 'text-[11px] font-mono text-white truncate';
+      name.className = 'text-[13px] font-mono text-white truncate';
       name.textContent = token.name;
       var value = document.createElement('div');
-      value.className = 'text-[10.5px] font-mono text-sand-muted truncate';
+      value.className = 'text-[13px] font-mono text-sand-muted truncate';
       value.textContent = token.value;
       info.appendChild(name);
       info.appendChild(value);

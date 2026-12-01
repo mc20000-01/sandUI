@@ -169,9 +169,9 @@ export function Idea1795996134547Page() {
                   <span class="w-2 h-2 rounded-full bg-[#efbcd5]"></span>
                   <span class="w-2 h-2 rounded-full bg-[#efdfbc]"></span>
                   <span class="w-2 h-2 rounded-full bg-[#bcefd5]"></span>
-                  <span class="text-[10px] font-mono text-sand-muted ml-2">diamonds.lattice</span>
+                  <span class="text-[13px] font-mono text-sand-muted ml-2">diamonds.lattice</span>
                 </div>
-                <span class="text-[10px] font-mono text-sand-muted">${pattern} · seed ${seed}</span>
+                <span class="text-[13px] font-mono text-sand-muted">${pattern} · seed ${seed}</span>
               </div>
               <div class="p-4 sm:p-6 overflow-hidden" style=${stageStyle}>
                 <div class="w-full" style=${latticeStyle}>
@@ -185,7 +185,7 @@ export function Idea1795996134547Page() {
                         aria-label=${'Toggle highlight on diamond ' + (tile.index + 1)}
                         aria-pressed=${isHighlighted ? 'true' : 'false'}
                         onClick=${() => toggleTile(tile.index)}
-                        class=${'relative p-0 border-0 rounded-none transition duration-200 hover:brightness-125 focus:outline-none focus:ring-2 focus:ring-white/70 cursor-pointer ' + (isHighlighted ? 'brightness-125' : '')}
+                        class=${'relative p-0 border-0 rounded-none transition duration-200 hover:brightness-125 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--theme-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-black focus:ring-2 focus:ring-white/70 cursor-pointer ' + (isHighlighted ? 'brightness-125' : '')}
                         style=${{
                           width: safeSize + 'px',
                           height: safeSize + 'px',
@@ -197,7 +197,7 @@ export function Idea1795996134547Page() {
                       >
                         ${sparkle
                           ? html`<span
-                              class="absolute inset-0 flex items-center justify-center text-white text-[10px] leading-none pointer-events-none"
+                              class="absolute inset-0 flex items-center justify-center text-white text-[13px] leading-none pointer-events-none"
                               style=${{ opacity: tile.glow, textShadow: '0 0 8px rgba(255,255,255,0.9)' }}
                             >✦</span>`
                           : null}
@@ -213,7 +213,7 @@ export function Idea1795996134547Page() {
             <${SectionTitle} title="Pattern controls" hint="These settings are local component state, not app settings." icon="sliders-horizontal" />
             <div class="space-y-4">
               <div class="space-y-2">
-                <div class="text-[11px] text-sand-muted">Pattern</div>
+                <div class="text-[13px] text-sand-muted">Pattern</div>
                 <div class="flex flex-wrap gap-2">
                   ${PATTERNS.map(item => html`
                     <${PillButton}
@@ -229,7 +229,7 @@ export function Idea1795996134547Page() {
               </div>
 
               <div class="space-y-2">
-                <div class="text-[11px] text-sand-muted">Density</div>
+                <div class="text-[13px] text-sand-muted">Density</div>
                 <div class="flex flex-wrap gap-2">
                   ${DENSITIES.map(item => html`
                     <${PillButton}
@@ -243,7 +243,7 @@ export function Idea1795996134547Page() {
               </div>
 
               <label class="block space-y-2">
-                <span class="flex items-center justify-between text-[11px] text-sand-muted">
+                <span class="flex items-center justify-between text-[13px] text-sand-muted">
                   <span>Tile size</span>
                   <span class="font-mono text-white">${safeSize}px</span>
                 </span>
@@ -260,7 +260,7 @@ export function Idea1795996134547Page() {
               </label>
 
               <div class="space-y-2">
-                <div class="flex items-center justify-between text-[11px] text-sand-muted">
+                <div class="flex items-center justify-between text-[13px] text-sand-muted">
                   <span>Lattice rotation</span>
                   <span class="font-mono text-white">${safeRotation}°</span>
                 </div>
@@ -330,7 +330,7 @@ export function Idea1795996134547Page() {
                       ></span>
                     `)}
                   </span>
-                  <span class="text-[11px] font-semibold text-white truncate">${item.label}</span>
+                  <span class="text-[13px] font-semibold text-white truncate">${item.label}</span>
                 </button>
               `)}
             </div>
@@ -340,8 +340,8 @@ export function Idea1795996134547Page() {
             <${SectionTitle} title="Sparkle" hint="Toggle glints across the lattice." icon="sparkles" />
             <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-black border border-sand-border">
               <div>
-                <div class="text-xs font-semibold text-white">Sparkle glints</div>
-                <div class="text-[10px] text-sand-muted">${sparkle ? 'Visible on every diamond' : 'Hidden for a flatter facet'}</div>
+                <div class="text-[13px] font-semibold text-white">Sparkle glints</div>
+                <div class="text-[13px] text-sand-muted">${sparkle ? 'Visible on every diamond' : 'Hidden for a flatter facet'}</div>
               </div>
               <${Switch} id="diamond-sparkle" checked=${sparkle} label="Sparkle glints" onChange=${setSparkle} />
             </div>
@@ -349,11 +349,11 @@ export function Idea1795996134547Page() {
 
           <${Card} class="p-5 space-y-3">
             <${SectionTitle} title="Demo scope" hint="Isolated by design." icon="info" />
-            <p class="text-xs text-sand-secondary leading-relaxed">
+            <p class="text-[13px] text-sand-secondary leading-relaxed">
               This is a page-only demo at <code class="font-mono text-white">${ROUTE}</code>.
               All data, state and controls live in this file; shared UI, navigation and global styles are unchanged.
             </p>
-            <div class="flex flex-wrap gap-2 text-[10px] font-mono text-sand-muted">
+            <div class="flex flex-wrap gap-2 text-[13px] font-mono text-sand-muted">
               <span>idea: <span class="text-white">1795996134547-9kqgaj</span></span>
               <span>registry: <span class="text-white">untouched</span></span>
             </div>

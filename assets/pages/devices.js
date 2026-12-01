@@ -28,11 +28,11 @@ function renderDevices() {
     card.innerHTML =
       '<div class="flex items-center justify-between mb-4">' +
         '<div class="sand-icon-box ' + (dev.online ? 'theme-icon-active' : '') + '"><i data-lucide="monitor" class="w-4 h-4"></i></div>' +
-        '<span class="text-[11px] font-mono ' + (dev.online ? 'theme-text-primary' : 'text-sand-muted') + '">' + (dev.online ? 'ACTIVE' : 'IDLE') + '</span>' +
+        '<span class="text-[13px] font-mono ' + (dev.online ? 'theme-text-primary' : 'text-sand-muted') + '">' + (dev.online ? 'ACTIVE' : 'IDLE') + '</span>' +
       '</div>' +
       '<div class="font-bold text-base text-white mb-0.5">' + dev.name + '</div>' +
-      '<div class="text-xs text-sand-secondary mb-5">' + dev.os + '</div>' +
-      '<div class="flex items-center justify-between text-xs">' +
+      '<div class="text-[13px] text-sand-secondary mb-5">' + dev.os + '</div>' +
+      '<div class="flex items-center justify-between text-[13px]">' +
         '<span class="flex items-center gap-2 ' + (dev.online ? 'text-white font-medium' : 'text-sand-muted') + '">' +
           '<span class="w-2 h-2 rounded-full ' + (dev.online ? 'theme-dot-primary' : 'bg-sand-muted') + '"></span>' + dev.lastSeen +
         '</span>' +

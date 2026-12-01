@@ -89,10 +89,10 @@ export function CommandPalette({ open, onClose, items = [], placeholder = 'Searc
             aria-activedescendant=${results[active] ? uid + '-option-' + active : null}
             aria-label="Search pages and actions"
           />
-          <kbd class="text-[10px] font-mono text-sand-muted border border-sand-border rounded px-1.5 py-0.5">Esc</kbd>
+          <kbd class="text-[13px] font-mono text-sand-muted border border-sand-border rounded px-1.5 py-0.5">Esc</kbd>
         </div>
         <div id=${uid + '-results'} class="p-2 max-h-[360px] overflow-y-auto" role="listbox" aria-label="Results">
-          ${results.length === 0 ? html`<div class="px-3 py-6 text-center text-xs text-sand-secondary">No matches for <span class="font-mono text-white">${query}</span></div>` : null}
+          ${results.length === 0 ? html`<div class="px-3 py-6 text-center text-[13px] text-sand-secondary">No matches for <span class="font-mono text-white">${query}</span></div>` : null}
           ${results.map((item, index) => html`
             <button
               key=${item.href || item.label + index}
@@ -107,13 +107,13 @@ export function CommandPalette({ open, onClose, items = [], placeholder = 'Searc
               <${Icon} name=${item.icon || 'arrow-right'} class="w-4 h-4 theme-text-primary" />
               <span class="min-w-0 flex-1">
                 <span class="block text-sm font-semibold text-white">${item.label}</span>
-                ${item.description ? html`<span class="block text-[11px] text-sand-secondary truncate">${item.description}</span>` : null}
+                ${item.description ? html`<span class="block text-[13px] text-sand-secondary truncate">${item.description}</span>` : null}
               </span>
-              ${item.hint ? html`<span class="text-[10px] font-mono text-sand-muted">${item.hint}</span>` : null}
+              ${item.hint ? html`<span class="text-[13px] font-mono text-sand-muted">${item.hint}</span>` : null}
             </button>
           `)}
         </div>
-        <div class="px-4 pb-3 flex items-center gap-4 text-[10px] font-mono text-sand-muted">
+        <div class="px-4 pb-3 flex items-center gap-4 text-[13px] font-mono text-sand-muted">
           <span>Up / Down navigate</span><span>Enter open</span><span>Esc close</span>
         </div>
       </div>
@@ -151,7 +151,7 @@ export function ColorPicker({ value = '#efbcd5', onChange, label = 'Accent color
           `)}
         </div>
       ` : null}
-      ${!hex ? html`<p id=${uid + '-error'} class="text-[11px] text-[#efbcd5]" role="status">Enter a valid 3 or 6 digit hex color.</p>` : null}
+      ${!hex ? html`<p id=${uid + '-error'} class="text-[13px] text-[#efbcd5]" role="status">Enter a valid 3 or 6 digit hex color.</p>` : null}
     </div>
   `;
 }
@@ -232,7 +232,7 @@ export function Combobox({ options = [], value, onChange, label = 'Choose an opt
       />
       ${open && !disabled ? html`
         <div id=${controlId + '-listbox'} class="sand-combobox-panel w-full" role="listbox" aria-label=${label}>
-          ${filtered.length === 0 ? html`<div class="px-2 py-3 text-xs text-sand-secondary">No options</div>` : null}
+          ${filtered.length === 0 ? html`<div class="px-2 py-3 text-[13px] text-sand-secondary">No options</div>` : null}
           ${filtered.map((option, index) => html`
             <button
               key=${option.value}
@@ -324,7 +324,7 @@ export function DataTable({ columns = [], rows = [], searchable = true, sortable
             </tr>
           </thead>
           <tbody>
-            ${visible.length === 0 ? html`<tr><td colSpan=${columns.length + (selectable ? 1 : 0)} class="py-8 text-center text-xs text-sand-secondary">${empty}</td></tr>` : null}
+            ${visible.length === 0 ? html`<tr><td colSpan=${columns.length + (selectable ? 1 : 0)} class="py-8 text-center text-[13px] text-sand-secondary">${empty}</td></tr>` : null}
             ${visible.map(row => html`
               <tr key=${row.id} class=${selected.indexOf(row.id) >= 0 ? 'is-selected' : ''}>
                 ${selectable ? html`<td><input type="checkbox" checked=${selected.indexOf(row.id) >= 0} onChange=${() => toggleRow(row.id)} aria-label=${'Select row ' + row.id} /></td>` : null}
@@ -334,7 +334,7 @@ export function DataTable({ columns = [], rows = [], searchable = true, sortable
           </tbody>
         </table>
       </div>
-      <div class="flex flex-wrap items-center justify-between gap-3 text-[11px] text-sand-secondary">
+      <div class="flex flex-wrap items-center justify-between gap-3 text-[13px] text-sand-secondary">
         <span aria-live="polite">${filtered.length} row${filtered.length === 1 ? '' : 's'} · page ${currentPage + 1} of ${pages}</span>
         <div class="flex items-center gap-2">
           <${Button} size="sm" disabled=${currentPage === 0} onClick=${() => setPage(value => Math.max(0, value - 1))}>Previous</${Button}>
@@ -423,7 +423,7 @@ export function DatePicker({ value, onChange, label = 'Date', id }) {
         </div>
         <div class="sand-date-grid" ref=${gridRef} role="grid" aria-label=${monthLabel}>
           <div class="sand-date-row" role="row">
-            ${WEEKDAYS.map((day, index) => html`<div key=${'h' + index} class="text-center text-[10px] text-sand-muted" role="columnheader" aria-label=${day.long}>${day.short}</div>`)}
+            ${WEEKDAYS.map((day, index) => html`<div key=${'h' + index} class="text-center text-[13px] text-sand-muted" role="columnheader" aria-label=${day.long}>${day.short}</div>`)}
           </div>
           ${weeks.map((week, weekIndex) => html`
             <div key=${'w' + weekIndex} class="sand-date-row" role="row">
@@ -450,7 +450,7 @@ export function DatePicker({ value, onChange, label = 'Date', id }) {
             </div>
           `)}
         </div>
-        <div class="flex items-center justify-between text-[11px]">
+        <div class="flex items-center justify-between text-[13px]">
           <span class="text-sand-secondary">${value ? 'Selected: ' + value : 'No date selected'}</span>
           ${value ? html`<button type="button" class="text-sand-muted hover:text-white" onClick=${() => onChange && onChange('')}>Clear</button>` : null}
         </div>
@@ -496,12 +496,12 @@ export function FileUploader({ onFiles, accept, multiple = true, label = 'Drop f
       >
         <${Icon} name="upload-cloud" class="w-7 h-7 theme-text-primary mx-auto mb-3" />
         <div class="text-sm font-semibold text-white">${label}</div>
-        <p class="text-[11px] text-sand-secondary mt-1">Click, drag and drop, or press Enter. Files stay in your browser.</p>
+        <p class="text-[13px] text-sand-secondary mt-1">Click, drag and drop, or press Enter. Files stay in your browser.</p>
       </div>
       ${files.length ? html`
         <ul class="space-y-2" aria-live="polite">
           ${files.map((file, index) => html`
-            <li key=${index} class="flex items-center justify-between gap-3 p-2.5 rounded-lg bg-sand-surface border border-sand-border text-xs">
+            <li key=${index} class="flex items-center justify-between gap-3 p-2.5 rounded-lg bg-sand-surface border border-sand-border text-[13px]">
               <span class="flex items-center gap-2 min-w-0"><${Icon} name="file" class="w-3.5 h-3.5 text-sand-muted" /><span class="truncate text-white">${file.name}</span></span>
               <span class="font-mono text-sand-muted">${Math.max(1, Math.round(file.size / 1024))} KB</span>
             </li>
@@ -660,7 +660,7 @@ export function Rating({ value, defaultValue = 0, max = 5, splits = 1, onChange,
   return html`
     <div class="inline-flex items-center gap-2">
       <div
-        class=${classNames('inline-flex items-center gap-1 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70',
+        class=${classNames('inline-flex items-center gap-1 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--theme-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-black focus-visible:ring-2 focus-visible:ring-white/70',
           disabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer')}
         role="slider"
         tabindex=${disabled ? '-1' : '0'}
@@ -690,7 +690,7 @@ export function Rating({ value, defaultValue = 0, max = 5, splits = 1, onChange,
           `;
         })}
       </div>
-      ${compact ? null : html`<span class="text-[10px] font-mono text-sand-secondary">${formatRating(current)} / ${safeMax}</span>`}
+      ${compact ? null : html`<span class="text-[13px] font-mono text-sand-secondary">${formatRating(current)} / ${safeMax}</span>`}
     </div>
   `;
 }
@@ -813,7 +813,7 @@ export function LikeButton({ liked = false, count = 0 }) {
       onClick=${() => setActive(value => !value)}
     >
       <${Icon} name="heart" class="w-3.5 h-3.5" />
-      <span class="font-mono text-[10px]">${count}</span>
+      <span class="font-mono text-[13px]">${count}</span>
     </${Button}>
   `;
 }
@@ -852,9 +852,9 @@ export function MessageItem({ author = 'User', time = '2m', content = '' }) {
       <div class="flex items-start gap-3">
         <span class="sand-avatar sand-avatar-sm"><${Icon} name="user" class="w-3.5 h-3.5" /></span>
         <div class="min-w-0 flex-1">
-          <div class="text-[10px] text-sand-muted">${time}</div>
-          <strong class="text-xs text-white">${author}</strong>
-          <p class="text-[11px] leading-relaxed text-sand-secondary break-words">${content}</p>
+          <div class="text-[13px] text-sand-muted">${time}</div>
+          <strong class="text-[13px] text-white">${author}</strong>
+          <p class="text-[13px] leading-relaxed text-sand-secondary break-words">${content}</p>
         </div>
       </div>
     <//>
@@ -876,7 +876,7 @@ export function MessageComposer({ placeholder = 'Type a message...', rows = 3 })
 
 export function TypingIndicator({ active = false }) {
   return html`
-    <${Card} class="sand-specimen-message text-[11px] text-sand-secondary">
+    <${Card} class="sand-specimen-message text-[13px] text-sand-secondary">
       ${active ? 'Someone is typing...' : 'No one is typing.'}
     <//>
   `;
@@ -885,7 +885,7 @@ export function TypingIndicator({ active = false }) {
 export function AlertList({ alerts = 0 }) {
   return html`
     <${Card} class="sand-specimen-message">
-      <strong class="text-[11px] text-white">${alerts} alerts</strong>
+      <strong class="text-[13px] text-white">${alerts} alerts</strong>
     <//>
   `;
 }

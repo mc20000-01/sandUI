@@ -17,7 +17,7 @@ async function api(method, url, body) {
 
 function StatusLegend() {
   return html`
-    <div class="flex flex-wrap items-center gap-2 text-[11px] text-sand-muted">
+    <div class="flex flex-wrap items-center gap-2 text-[13px] text-sand-muted">
       <span class="mr-1">Status flow:</span><${StatusBadge} status="submitted" /><span>&rarr;</span><${StatusBadge} status="demo" /><span>&rarr;</span><${StatusBadge} status="implemented" />
     </div>
   `;
@@ -97,26 +97,26 @@ export function IdeasPage() {
           <div class="sand-icon-box mint w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0"><${Icon} name="sparkles" class="w-4 h-4" /></div>
           <div>
             <div class="text-sm font-bold text-white">Most ideas get a demo.</div>
-            <p class="text-xs text-sand-secondary leading-relaxed">Every submitted idea starts at Submitted. A small demo is built first, then you approve it before anything is implemented everywhere. Watch the status change right here.</p>
+            <p class="text-[13px] text-sand-secondary leading-relaxed">Every submitted idea starts at Submitted. A small demo is built first, then you approve it before anything is implemented everywhere. Watch the status change right here.</p>
           </div>
         </div>
         <${StatusLegend} />
       <//>
 
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <${Card} class="space-y-2"><div class="text-[11px] text-sand-muted">Used by this IP</div><div class="text-2xl font-bold font-mono text-white">${ideas.length}</div><//>
-        <${Card} class="space-y-2"><div class="text-[11px] text-sand-muted">Slots remaining</div><div class="text-2xl font-bold font-mono text-white">${unlimited ? 'Unlimited' : remaining}</div><//>
-        <${Card} class="space-y-2"><div class="text-[11px] text-sand-muted">Ideas from all IPs</div><div class="text-2xl font-bold font-mono text-white">${total}</div><//>
+        <${Card} class="space-y-2"><div class="text-[13px] text-sand-muted">Used by this IP</div><div class="text-2xl font-bold font-mono text-white">${ideas.length}</div><//>
+        <${Card} class="space-y-2"><div class="text-[13px] text-sand-muted">Slots remaining</div><div class="text-2xl font-bold font-mono text-white">${unlimited ? 'Unlimited' : remaining}</div><//>
+        <${Card} class="space-y-2"><div class="text-[13px] text-sand-muted">Ideas from all IPs</div><div class="text-2xl font-bold font-mono text-white">${total}</div><//>
       </div>
 
       <${Card} class="space-y-4 filterable-item">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div><h2 class="text-base font-bold text-white">Submit an idea</h2><p class="text-xs text-sand-secondary">${message}</p></div>
-          <span class="text-[10px] font-mono px-2.5 py-1 rounded-full bg-sand-pill border border-sand-border text-sand-secondary">POST /api/ideas</span>
+          <div><h2 class="text-base font-bold text-white">Submit an idea</h2><p class="text-[13px] text-sand-secondary">${message}</p></div>
+          <span class="text-[13px] font-mono px-2.5 py-1 rounded-full bg-sand-pill border border-sand-border text-sand-secondary">POST /api/ideas</span>
         </div>
-        <textarea value=${text} onInput=${event => setText(event.currentTarget.value)} rows="5" maxLength=${unlimited ? undefined : 400} placeholder="Describe an idea for sandUI..." class="w-full bg-black border border-sand-border rounded-xl px-3.5 py-3 text-sm text-white placeholder-sand-muted focus:outline-none focus:border-sand-borderHover transition resize-y"></textarea>
+        <textarea value=${text} onInput=${event => setText(event.currentTarget.value)} rows="5" maxLength=${unlimited ? undefined : 400} placeholder="Describe an idea for sandUI..." class="w-full bg-black border border-sand-border rounded-xl px-3.5 py-3 text-sm text-white placeholder-sand-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--theme-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-black focus:border-sand-borderHover transition resize-y"></textarea>
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <span class="text-[11px] font-mono text-sand-muted">${text.length} ${unlimited ? 'characters (unlimited)' : '/ 400 characters'}</span>
+          <span class="text-[13px] font-mono text-sand-muted">${text.length} ${unlimited ? 'characters (unlimited)' : '/ 400 characters'}</span>
           <div class="flex gap-2">
             <${Button} onClick=${() => setText('')}>Clear</${Button}>
             <${Button} accent=${true} onClick=${submit} disabled=${busy || !text.trim()}>${busy ? 'Saving...' : 'Submit idea'}</${Button}>
@@ -125,18 +125,18 @@ export function IdeasPage() {
       <//>
 
       <${Card} class="space-y-4">
-        <div class="flex items-center justify-between"><div><h2 class="text-base font-bold text-white">Ideas from this IP</h2><p class="text-xs text-sand-secondary">Newest submissions appear last.</p></div><${Link} to="/demo/admin" class="text-xs theme-text-primary hover:underline">Admin view &rarr;</${Link}></div>
+        <div class="flex items-center justify-between"><div><h2 class="text-base font-bold text-white">Ideas from this IP</h2><p class="text-[13px] text-sand-secondary">Newest submissions appear last.</p></div><${Link} to="/demo/admin" class="text-[13px] theme-text-primary hover:underline">Admin view &rarr;</${Link}></div>
         ${ideas.length === 0 ? html`<${EmptyState} title="No ideas yet" description="Submit the first one above." />` : html`
           <div class="space-y-2">
             ${ideas.map((idea, index) => html`
               <div key=${idea.id} class="p-4 rounded-xl bg-black border border-sand-border space-y-2">
-                <div class="flex flex-wrap items-center justify-between gap-2"><span class="text-xs font-semibold text-white">Idea ${index + 1}</span><${StatusBadge} status=${idea.status} /></div>
+                <div class="flex flex-wrap items-center justify-between gap-2"><span class="text-[13px] font-semibold text-white">Idea ${index + 1}</span><${StatusBadge} status=${idea.status} /></div>
                 <p class="text-[13px] text-sand-secondary leading-relaxed whitespace-pre-wrap break-words">${idea.text}</p>
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                  <span class="text-[10.5px] font-mono text-sand-muted">${idea.chars} chars / ${new Date(idea.createdAt).toLocaleString()}</span>
+                  <span class="text-[13px] font-mono text-sand-muted">${idea.chars} chars / ${new Date(idea.createdAt).toLocaleString()}</span>
                   <div class="flex flex-wrap items-center gap-3">
-                    ${hasIdeaPage(idea.id) ? html`<${Link} to=${'/ideas/id' + idea.id} class="text-[11px] theme-text-primary hover:underline">Open demo &rarr;</${Link}>` : null}
-                    <button onClick=${() => remove(idea)} class="text-[11px] text-sand-secondary hover:text-white cursor-pointer">Remove</button>
+                    ${hasIdeaPage(idea.id) ? html`<${Link} to=${'/ideas/id' + idea.id} class="text-[13px] theme-text-primary hover:underline">Open demo &rarr;</${Link}>` : null}
+                    <button onClick=${() => remove(idea)} class="text-[13px] text-sand-secondary hover:text-white cursor-pointer">Remove</button>
                   </div>
                 </div>
               </div>
@@ -147,18 +147,18 @@ export function IdeasPage() {
 
       <${Card} class="space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div><h2 class="text-base font-bold text-white">Studio prototypes</h2><p class="text-xs text-sand-secondary">Custom elements built in Studio and linked to an idea. They stay in this browser.</p></div>
-          <${Link} to="/demo/studio" class="text-xs theme-text-primary hover:underline">Open Studio</${Link}>
+          <div><h2 class="text-base font-bold text-white">Studio prototypes</h2><p class="text-[13px] text-sand-secondary">Custom elements built in Studio and linked to an idea. They stay in this browser.</p></div>
+          <${Link} to="/demo/studio" class="text-[13px] theme-text-primary hover:underline">Open Studio</${Link}>
         </div>
         ${prototypes.length === 0 ? html`<${EmptyState} title="No prototypes yet" description="Create a custom element in Studio and link it to one of your ideas." icon="sparkles" />` : html`
           <div class="space-y-2">
             ${prototypes.map(item => html`
               <div key=${item.id} class="p-4 rounded-xl bg-black border border-sand-border flex flex-wrap items-center justify-between gap-3">
                 <div class="min-w-0">
-                  <div class="flex items-center gap-2"><span class="text-xs font-bold text-white">${item.label}</span><span class="text-[10px] font-mono text-sand-muted">${CUSTOM_PREFIX}${item.id}</span></div>
-                  <p class="text-[11px] text-sand-secondary break-words">${item.description || item.ideaText || 'Linked to idea ' + item.ideaId}</p>
+                  <div class="flex items-center gap-2"><span class="text-[13px] font-bold text-white">${item.label}</span><span class="text-[13px] font-mono text-sand-muted">${CUSTOM_PREFIX}${item.id}</span></div>
+                  <p class="text-[13px] text-sand-secondary break-words">${item.description || item.ideaText || 'Linked to idea ' + item.ideaId}</p>
                 </div>
-                <${Link} to=${'/demo/studio?component=' + encodeURIComponent(CUSTOM_PREFIX + item.id)} class="text-xs theme-text-primary hover:underline">Open in Studio</${Link}>
+                <${Link} to=${'/demo/studio?component=' + encodeURIComponent(CUSTOM_PREFIX + item.id)} class="text-[13px] theme-text-primary hover:underline">Open in Studio</${Link}>
               </div>
             `)}
           </div>
@@ -166,8 +166,8 @@ export function IdeasPage() {
       <//>
 
       <${Card} class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div><div class="text-sm font-bold text-white">Keep exploring</div><p class="text-xs text-sand-secondary">These ideas feed the next demos.</p></div>
-        <div class="flex flex-wrap gap-3 text-xs"><${Link} to="/demo/more-demos">More demos &rarr;</${Link}><${Link} to="/demo/examples" class="text-sand-secondary hover:text-white">Examples &rarr;</${Link}><${Link} to="/demo/components" class="text-sand-secondary hover:text-white">Components &rarr;</${Link}></div>
+        <div><div class="text-sm font-bold text-white">Keep exploring</div><p class="text-[13px] text-sand-secondary">These ideas feed the next demos.</p></div>
+        <div class="flex flex-wrap gap-3 text-[13px]"><${Link} to="/demo/more-demos">More demos &rarr;</${Link}><${Link} to="/demo/examples" class="text-sand-secondary hover:text-white">Examples &rarr;</${Link}><${Link} to="/demo/components" class="text-sand-secondary hover:text-white">Components &rarr;</${Link}></div>
       <//>
     </div>
   `;
@@ -290,49 +290,49 @@ export function AdminPage() {
       <${PageHead} eyebrow="Administration" title="Admin Ideas" description="The first IP to submit an idea earned the admin claim. Sign in with the server-configured credentials to review ideas, set status and manage banned IP addresses." icon="shield-check" />
 
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <${Card} class="space-y-2"><div class="text-[11px] text-sand-muted">Admin claim</div><div class="text-sm font-bold font-mono text-white">${status.adminClaimed ? 'Claimed' : 'Not claimed yet'}</div><div class="text-[11px] text-sand-muted break-all">${status.isAdminIp ? 'This IP submitted the idea' : 'Claim belongs to another IP'}</div><//>
-        <${Card} class="space-y-2"><div class="text-[11px] text-sand-muted">Current IP</div><div class="text-xs font-bold font-mono text-white break-all">${status.currentIp || 'unknown'}</div><//>
-        <${Card} class="space-y-2"><div class="text-[11px] text-sand-muted">Session</div><div class="text-sm font-bold text-white">${status.authenticated ? 'Logged in as admin' : 'Not logged in'}</div><div class="text-[11px] text-sand-muted">Unlimited ideas and characters</div><//>
+        <${Card} class="space-y-2"><div class="text-[13px] text-sand-muted">Admin claim</div><div class="text-sm font-bold font-mono text-white">${status.adminClaimed ? 'Claimed' : 'Not claimed yet'}</div><div class="text-[13px] text-sand-muted break-all">${status.isAdminIp ? 'This IP submitted the idea' : 'Claim belongs to another IP'}</div><//>
+        <${Card} class="space-y-2"><div class="text-[13px] text-sand-muted">Current IP</div><div class="text-[13px] font-bold font-mono text-white break-all">${status.currentIp || 'unknown'}</div><//>
+        <${Card} class="space-y-2"><div class="text-[13px] text-sand-muted">Session</div><div class="text-sm font-bold text-white">${status.authenticated ? 'Logged in as admin' : 'Not logged in'}</div><div class="text-[13px] text-sand-muted">Unlimited ideas and characters</div><//>
       </div>
 
       <${Card} class="space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div><h2 class="text-base font-bold text-white">Admin access</h2><p class="text-xs text-sand-secondary">${status.authenticated ? 'Session active. All ideas are visible.' : 'Login works from any IP once the claim exists.'}</p></div>
+          <div><h2 class="text-base font-bold text-white">Admin access</h2><p class="text-[13px] text-sand-secondary">${status.authenticated ? 'Session active. All ideas are visible.' : 'Login works from any IP once the claim exists.'}</p></div>
           ${status.authenticated ? html`<${Button} onClick=${logout}>Log out</${Button}>` : null}
         </div>
         ${status.authenticated ? null : html`
           <form onSubmit=${login} class="grid grid-cols-1 sm:grid-cols-[1fr_1fr_auto] gap-3 items-end">
-            <label class="block space-y-1.5"><span class="text-[11px] text-sand-muted">Username</span><input value=${username} onInput=${event => setUsername(event.currentTarget.value)} autocomplete="username" class="w-full bg-black border border-sand-border rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-sand-borderHover transition" /></label>
-            <label class="block space-y-1.5"><span class="text-[11px] text-sand-muted">Password</span><input type="password" value=${password} onInput=${event => setPassword(event.currentTarget.value)} placeholder="Server-configured password" autocomplete="current-password" class="w-full bg-black border border-sand-border rounded-xl px-3 py-2.5 text-sm text-white placeholder-sand-muted focus:outline-none focus:border-sand-borderHover transition" /></label>
+            <label class="block space-y-1.5"><span class="text-[13px] text-sand-muted">Username</span><input value=${username} onInput=${event => setUsername(event.currentTarget.value)} autocomplete="username" class="w-full bg-black border border-sand-border rounded-xl px-3 py-2.5 text-sm text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--theme-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-black focus:border-sand-borderHover transition" /></label>
+            <label class="block space-y-1.5"><span class="text-[13px] text-sand-muted">Password</span><input type="password" value=${password} onInput=${event => setPassword(event.currentTarget.value)} placeholder="Server-configured password" autocomplete="current-password" class="w-full bg-black border border-sand-border rounded-xl px-3 py-2.5 text-sm text-white placeholder-sand-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--theme-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-black focus:border-sand-borderHover transition" /></label>
             <${Button} accent=${true} type="submit">Sign in</${Button}>
           </form>
         `}
       <//>
 
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <${Card} class="space-y-2"><div class="text-[11px] text-sand-muted">All ideas</div><div class="text-2xl font-bold font-mono text-white">${total}</div><//>
-        <${Card} class="space-y-2"><div class="text-[11px] text-sand-muted">IP addresses</div><div class="text-2xl font-bold font-mono text-white">${Object.keys(counts).length}</div><//>
-        <${Card} class="space-y-2"><div class="text-[11px] text-sand-muted">Refresh</div><${Button} onClick=${status.authenticated ? loadIdeas : () => window.showToast && window.showToast('Log in as admin first', 'magenta')}>Refresh list</${Button}><//>
+        <${Card} class="space-y-2"><div class="text-[13px] text-sand-muted">All ideas</div><div class="text-2xl font-bold font-mono text-white">${total}</div><//>
+        <${Card} class="space-y-2"><div class="text-[13px] text-sand-muted">IP addresses</div><div class="text-2xl font-bold font-mono text-white">${Object.keys(counts).length}</div><//>
+        <${Card} class="space-y-2"><div class="text-[13px] text-sand-muted">Refresh</div><${Button} onClick=${status.authenticated ? loadIdeas : () => window.showToast && window.showToast('Log in as admin first', 'magenta')}>Refresh list</${Button}><//>
       </div>
 
       <${Card} class="space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2"><div><h2 class="text-base font-bold text-white">All submitted ideas</h2><p class="text-xs text-sand-secondary">Set each idea to Submitted, Demo made or Implemented.</p></div><${StatusLegend} /></div>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2"><div><h2 class="text-base font-bold text-white">All submitted ideas</h2><p class="text-[13px] text-sand-secondary">Set each idea to Submitted, Demo made or Implemented.</p></div><${StatusLegend} /></div>
         ${!status.authenticated ? html`<${EmptyState} title="Admin login required" description="Sign in above to see ideas from every IP." />` : ideas.length === 0 ? html`<${EmptyState} title="No ideas yet" description="Nobody has submitted an idea." />` : html`
           <div class="space-y-2">
             ${ideas.map((idea, index) => html`
               <div key=${idea.id} class="p-4 rounded-xl bg-black border border-sand-border space-y-3">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                  <span class="text-xs font-semibold text-white">Idea ${index + 1}</span>
+                  <span class="text-[13px] font-semibold text-white">Idea ${index + 1}</span>
                   <div class="flex flex-wrap items-center gap-2">
                     <${StatusBadge} status=${idea.status} />
-                    ${hasIdeaPage(idea.id) ? html`<${Link} to=${'/ideas/id' + idea.id} class="text-[11px] theme-text-primary hover:underline">Open demo &rarr;</${Link}>` : null}
-                    <select value=${idea.status} onChange=${event => changeStatus(idea, event.currentTarget.value)} class="bg-sand-surface border border-sand-border rounded-lg px-2.5 py-1.5 text-[11px] text-white focus:outline-none focus:border-sand-borderHover cursor-pointer">
+                    ${hasIdeaPage(idea.id) ? html`<${Link} to=${'/ideas/id' + idea.id} class="text-[13px] theme-text-primary hover:underline">Open demo &rarr;</${Link}>` : null}
+                    <select value=${idea.status} onChange=${event => changeStatus(idea, event.currentTarget.value)} class="bg-sand-surface border border-sand-border rounded-lg px-2.5 py-1.5 text-[13px] text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--theme-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-black focus:border-sand-borderHover cursor-pointer">
                       <option value="submitted">Submitted</option><option value="demo">Demo made</option><option value="implemented">Implemented</option>
                     </select>
                   </div>
                 </div>
                 <p class="text-[13px] text-sand-secondary leading-relaxed whitespace-pre-wrap break-words">${idea.text}</p>
-                <div class="text-[10.5px] font-mono text-sand-muted break-all">${idea.ip} / ${idea.chars} chars / ${new Date(idea.createdAt).toLocaleString()}</div>
+                <div class="text-[13px] font-mono text-sand-muted break-all">${idea.ip} / ${idea.chars} chars / ${new Date(idea.createdAt).toLocaleString()}</div>
               </div>
             `)}
           </div>
@@ -343,15 +343,15 @@ export function AdminPage() {
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h2 class="text-base font-bold text-white">Banned IP addresses</h2>
-            <p class="text-xs text-sand-secondary">Banned IPs get a 403 for every route, including pages, assets and APIs. Repeated-word spam is banned automatically.</p>
+            <p class="text-[13px] text-sand-secondary">Banned IPs get a 403 for every route, including pages, assets and APIs. Repeated-word spam is banned automatically.</p>
           </div>
-          <span class="text-[10px] font-mono px-2.5 py-1 rounded-full bg-sand-pill border border-sand-border text-sand-secondary">${bans.length} banned</span>
+          <span class="text-[13px] font-mono px-2.5 py-1 rounded-full bg-sand-pill border border-sand-border text-sand-secondary">${bans.length} banned</span>
         </div>
 
         ${status.authenticated ? html`
           <form onSubmit=${addBan} class="grid grid-cols-1 sm:grid-cols-[1fr_1fr_auto] gap-3 items-end">
-            <label class="block space-y-1.5"><span class="text-[11px] text-sand-muted">IP address</span><input value=${banIpValue} onInput=${event => setBanIpValue(event.currentTarget.value)} placeholder="192.0.2.10" class="w-full bg-black border border-sand-border rounded-xl px-3 py-2.5 text-sm text-white placeholder-sand-muted focus:outline-none focus:border-sand-borderHover transition" /></label>
-            <label class="block space-y-1.5"><span class="text-[11px] text-sand-muted">Reason</span><input value=${banReason} onInput=${event => setBanReason(event.currentTarget.value)} placeholder="Spam submissions" class="w-full bg-black border border-sand-border rounded-xl px-3 py-2.5 text-sm text-white placeholder-sand-muted focus:outline-none focus:border-sand-borderHover transition" /></label>
+            <label class="block space-y-1.5"><span class="text-[13px] text-sand-muted">IP address</span><input value=${banIpValue} onInput=${event => setBanIpValue(event.currentTarget.value)} placeholder="192.0.2.10" class="w-full bg-black border border-sand-border rounded-xl px-3 py-2.5 text-sm text-white placeholder-sand-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--theme-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-black focus:border-sand-borderHover transition" /></label>
+            <label class="block space-y-1.5"><span class="text-[13px] text-sand-muted">Reason</span><input value=${banReason} onInput=${event => setBanReason(event.currentTarget.value)} placeholder="Spam submissions" class="w-full bg-black border border-sand-border rounded-xl px-3 py-2.5 text-sm text-white placeholder-sand-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--theme-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-black focus:border-sand-borderHover transition" /></label>
             <${Button} accent=${true} type="submit">Ban IP</${Button}>
           </form>
         ` : html`<${EmptyState} title="Admin login required" description="Sign in above to manage banned IP addresses." />`}
@@ -361,21 +361,21 @@ export function AdminPage() {
             ${bans.map(ban => html`
               <div key=${ban.ip} class="p-4 rounded-xl bg-black border border-sand-border space-y-2">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                  <span class="text-xs font-bold font-mono text-white break-all">${ban.ip}</span>
+                  <span class="text-[13px] font-bold font-mono text-white break-all">${ban.ip}</span>
                   <div class="flex items-center gap-2">
-                    <span class="px-2.5 py-1 rounded-full bg-sand-pill border border-sand-border text-[10px] font-mono text-sand-secondary">${ban.source}</span>
-                    ${status.authenticated ? html`<button onClick=${() => removeBan(ban.ip)} class="text-[11px] text-sand-secondary hover:text-white cursor-pointer">Unban</button>` : null}
+                    <span class="px-2.5 py-1 rounded-full bg-sand-pill border border-sand-border text-[13px] font-mono text-sand-secondary">${ban.source}</span>
+                    ${status.authenticated ? html`<button onClick=${() => removeBan(ban.ip)} class="text-[13px] text-sand-secondary hover:text-white cursor-pointer">Unban</button>` : null}
                   </div>
                 </div>
-                <p class="text-[12px] text-sand-secondary leading-relaxed break-words">${ban.reason}</p>
-                <div class="text-[10.5px] font-mono text-sand-muted">${new Date(ban.createdAt).toLocaleString()}</div>
+                <p class="text-[13px] text-sand-secondary leading-relaxed break-words">${ban.reason}</p>
+                <div class="text-[13px] font-mono text-sand-muted">${new Date(ban.createdAt).toLocaleString()}</div>
               </div>
             `)}
           </div>
         `}
       <//>
 
-      <${Card} class="flex flex-wrap gap-4 text-xs">
+      <${Card} class="flex flex-wrap gap-4 text-[13px]">
         <${Link} to="/demo/ideas">User Ideas &rarr;</${Link}>
         <${Link} to="/demo/more-demos" class="text-sand-secondary hover:text-white">More Demos &rarr;</${Link}>
         <${Link} to="/demo/components" class="text-sand-secondary hover:text-white">Components &rarr;</${Link}>

@@ -28,11 +28,11 @@ function renderDemoNav(page) {
       '<div class="sand-card p-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">' +
         '<a href="' + prev.href + '" class="flex items-center gap-3 p-2.5 rounded-xl hover:bg-sand-surface transition min-w-0">' +
           '<i data-lucide="arrow-left" class="w-4 h-4 text-sand-muted flex-shrink-0"></i>' +
-          '<span class="min-w-0"><span class="block text-[10.5px] text-sand-muted uppercase tracking-wide">Previous demo</span><span class="block text-xs font-semibold text-white truncate">' + prev.label + '</span></span>' +
+          '<span class="min-w-0"><span class="block text-[13px] text-sand-muted uppercase tracking-wide">Previous demo</span><span class="block text-[13px] font-semibold text-white truncate">' + prev.label + '</span></span>' +
         '</a>' +
-        '<a href="more-demos.html" class="px-3.5 py-2 rounded-lg bg-sand-surface border border-sand-border text-xs font-semibold text-sand-secondary hover:text-white hover:border-sand-borderHover transition text-center">All demos</a>' +
+        '<a href="more-demos.html" class="px-3.5 py-2 rounded-lg bg-sand-surface border border-sand-border text-[13px] font-semibold text-sand-secondary hover:text-white hover:border-sand-borderHover transition text-center">All demos</a>' +
         '<a href="' + next.href + '" class="flex items-center justify-end gap-3 p-2.5 rounded-xl hover:bg-sand-surface transition min-w-0">' +
-          '<span class="min-w-0 text-right"><span class="block text-[10.5px] text-sand-muted uppercase tracking-wide">Next demo</span><span class="block text-xs font-semibold text-white truncate">' + next.label + '</span></span>' +
+          '<span class="min-w-0 text-right"><span class="block text-[13px] text-sand-muted uppercase tracking-wide">Next demo</span><span class="block text-[13px] font-semibold text-white truncate">' + next.label + '</span></span>' +
           '<i data-lucide="arrow-right" class="w-4 h-4 text-sand-muted flex-shrink-0"></i>' +
         '</a>' +
       '</div>' +
@@ -97,7 +97,7 @@ function sendChatMessage() {
   wrap.innerHTML =
     '<div class="max-w-[78%] space-y-1">' +
       '<div class="px-3.5 py-2.5 rounded-2xl rounded-br-md theme-bg-primary text-sm leading-relaxed">' + escapeDemoText(text) + '</div>' +
-      '<div class="text-[10px] text-sand-muted text-right font-mono">Just now</div>' +
+      '<div class="text-[13px] text-sand-muted text-right font-mono">Just now</div>' +
     '</div>';
   list.appendChild(wrap);
   input.value = '';

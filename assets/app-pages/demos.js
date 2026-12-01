@@ -19,9 +19,9 @@ export function DemoStrip({ current }) {
   const next = DEMO_ORDER[(index + 1) % DEMO_ORDER.length];
   return html`
     <div class="sand-card p-4 mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-      <${Link} to=${'/demo/' + prev.key} class="text-xs text-sand-secondary hover:text-white">&larr; ${prev.label}</${Link}>
-      <${Link} to="/demo/more-demos" class="text-xs theme-text-primary hover:underline">All demos</${Link}>
-      <${Link} to=${'/demo/' + next.key} class="text-xs text-sand-secondary hover:text-white">${next.label} &rarr;</${Link}>
+      <${Link} to=${'/demo/' + prev.key} class="text-[13px] text-sand-secondary hover:text-white">&larr; ${prev.label}</${Link}>
+      <${Link} to="/demo/more-demos" class="text-[13px] theme-text-primary hover:underline">All demos</${Link}>
+      <${Link} to=${'/demo/' + next.key} class="text-[13px] text-sand-secondary hover:text-white">${next.label} &rarr;</${Link}>
     </div>
   `;
 }
@@ -33,7 +33,7 @@ function DemoShell({ eyebrow, title, description, icon, current, children }) {
       <${PageHead} eyebrow=${eyebrow} title=${title} description=${description} icon=${icon} />
       <section class="ui-section space-y-7">${children}</section>
       <${DemoStrip} current=${current} />
-      <section class="ui-section flex flex-wrap gap-4 text-xs">
+      <section class="ui-section flex flex-wrap gap-4 text-[13px]">
         <${Link} to="/demo/more-demos">More demos &rarr;</${Link}>
         ${DEMO_ORDER.filter(item => item.key !== current).slice(0, 2).map(item => html`<${Link} key=${item.key} to=${'/demo/' + item.key} class="text-sand-secondary hover:text-white">${item.label} &rarr;</${Link}`)}
         <${Link} to="/demo/ideas" class="text-sand-secondary hover:text-white">Ideas &rarr;</${Link}>
@@ -50,16 +50,16 @@ export function NavigationDemo() {
   return html`
     <${DemoShell} eyebrow="Demo 01" title="Navigation" description="Breadcrumbs, sidebar-style pills, live tabs and a stepper." icon="panel-left" current="demo-navigation">
       <${Card} class="space-y-5">
-        <div class="flex flex-wrap items-center gap-2 text-[11px] text-sand-muted"><${Link} to="/">Overview</${Link}><span>/</span><span>More demos</span><span>/</span><span class="theme-text-primary">Navigation</span></div>
+        <div class="flex flex-wrap items-center gap-2 text-[13px] text-sand-muted"><${Link} to="/">Overview</${Link}><span>/</span><span>More demos</span><span>/</span><span class="theme-text-primary">Navigation</span></div>
         <div class="flex flex-wrap gap-2">
           ${['overview', 'activity', 'members'].map(key => html`<${PillButton} key=${key} active=${pane === key} onClick=${() => setPane(key)}>${key}<//>`)}
         </div>
-        <div class="p-4 rounded-xl bg-black border border-sand-border text-xs text-sand-secondary">
+        <div class="p-4 rounded-xl bg-black border border-sand-border text-[13px] text-sand-secondary">
           ${pane === 'overview' ? 'Workspace overview: 6 nodes, 3 alerts, 0 failures.' : pane === 'activity' ? 'Latest activity: mesh sync, palette change, file beamed.' : 'Members: 4 operators, 2 read-only viewers.'}
         </div>
         <div class="flex items-center justify-between gap-3">
           <button onClick=${() => setStep(Math.max(1, step - 1))} class="w-9 h-9 rounded-xl bg-black border border-sand-border cursor-pointer flex items-center justify-center"><${Icon} name="chevron-left" class="w-4 h-4" /></button>
-          <div class="flex items-center gap-2">${[1, 2, 3, 4].map(value => html`<span key=${value} class=${'w-8 h-8 rounded-lg flex items-center justify-center text-[11px] font-mono ' + (value <= step ? 'theme-bg-primary text-black' : 'bg-sand-surface text-sand-muted')}>${value}</span>`)}</div>
+          <div class="flex items-center gap-2">${[1, 2, 3, 4].map(value => html`<span key=${value} class=${'w-8 h-8 rounded-lg flex items-center justify-center text-[13px] font-mono ' + (value <= step ? 'theme-bg-primary text-black' : 'bg-sand-surface text-sand-muted')}>${value}</span>`)}</div>
           <button onClick=${() => setStep(Math.min(4, step + 1))} class="w-9 h-9 rounded-xl bg-black border border-sand-border cursor-pointer flex items-center justify-center"><${Icon} name="chevron-right" class="w-4 h-4" /></button>
         </div>
       <//>
@@ -81,7 +81,7 @@ export function DashboardDemo() {
         <${Card} class="space-y-5">
           <${SectionTitle} title="Weekly throughput" hint="Pure CSS bars, no chart library." icon="bar-chart-3" />
           <div class="h-40 flex items-end gap-2">
-            ${bars.map((value, index) => html`<div key=${index} class="flex-1 flex flex-col items-center gap-2"><div class="w-full rounded-t-lg theme-bg-primary" style=${'height:' + value + '%'}></div><span class="text-[10px] font-mono text-sand-muted">D${index + 1}</span></div>`)}
+            ${bars.map((value, index) => html`<div key=${index} class="flex-1 flex flex-col items-center gap-2"><div class="w-full rounded-t-lg theme-bg-primary" style=${'height:' + value + '%'}></div><span class="text-[13px] font-mono text-sand-muted">D${index + 1}</span></div>`)}
           </div>
         <//>
         <${Card} class="space-y-4">
@@ -89,7 +89,7 @@ export function DashboardDemo() {
           <${Progress} value=${72} label="NVMe pool" />
           <${Progress} value=${44} label="Bandwidth" color="bg-[#bcefd5]" />
           <${Progress} value=${18} label="Cache" color="bg-[#efdfbc]" />
-          <${Link} to="/demo/files" class="text-xs theme-text-primary hover:underline">Open file browser &rarr;</${Link}>
+          <${Link} to="/demo/files" class="text-[13px] theme-text-primary hover:underline">Open file browser &rarr;</${Link}>
         <//>
       </div>
       <${Card} class="space-y-3">
@@ -120,7 +120,7 @@ export function FilesDemo() {
     <${DemoShell} eyebrow="Demo 03" title="File Browser" description="Selection, view switching and a storage meter." icon="folder-open" current="demo-files">
       <${Card} class="space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div><div class="text-sm font-semibold text-white">sandDrive</div><div class="text-[11px] text-sand-muted">${selected.length} selected</div></div>
+          <div><div class="text-sm font-semibold text-white">sandDrive</div><div class="text-[13px] text-sand-muted">${selected.length} selected</div></div>
           <div class="flex gap-2">
             <${PillButton} active=${view === 'list'} onClick=${() => setView('list')}>List</${PillButton}>
             <${PillButton} active=${view === 'grid'} onClick=${() => setView('grid')}>Grid</${PillButton}>
@@ -130,7 +130,7 @@ export function FilesDemo() {
           ${files.map(file => html`
             <button key=${file.name} onClick=${() => toggle(file.name)} class=${'flex items-center gap-3 p-3 rounded-xl bg-black border transition text-left cursor-pointer ' + (selected.includes(file.name) ? 'theme-bg-primary border-transparent' : 'border-sand-border hover:border-sand-borderHover')}>
               <${Icon} name=${file.type === 'folder' ? 'folder' : 'file-text'} class="w-4 h-4 flex-shrink-0" />
-              <span class="min-w-0 flex-1"><span class="block text-xs font-semibold text-white truncate">${file.name}</span><span class="block text-[10px] text-sand-muted">${file.size}</span></span>
+              <span class="min-w-0 flex-1"><span class="block text-[13px] font-semibold text-white truncate">${file.name}</span><span class="block text-[13px] text-sand-muted">${file.size}</span></span>
             </button>
           `)}
         </div>
@@ -150,13 +150,13 @@ export function SettingsDemo() {
         <${Card} class="space-y-4">
           <${SectionTitle} title="Behavior" hint="Every row uses the shared Switch block." icon="sliders-horizontal" />
           ${[['sync', 'Auto sync'], ['telemetry', 'Anonymous telemetry'], ['compact', 'Compact mode'], ['beta', 'Beta features']].map(([key, label]) => html`
-            <div key=${key} class="flex items-center justify-between p-3 rounded-xl bg-black border border-sand-border"><span class="text-xs text-sand-secondary">${label}</span><${Switch} checked=${options[key]} label=${label} onChange=${toggle(key)} /></div>
+            <div key=${key} class="flex items-center justify-between p-3 rounded-xl bg-black border border-sand-border"><span class="text-[13px] text-sand-secondary">${label}</span><${Switch} checked=${options[key]} label=${label} onChange=${toggle(key)} /></div>
           `)}
         <//>
         <${Card} class="space-y-5">
           <${SectionTitle} title="Runtime" hint="Controls update Preact state immediately." icon="cpu" />
-          <div class="space-y-2"><div class="flex justify-between text-xs"><span class="text-sand-secondary">Worker threads</span><span class="font-mono text-white">${threads} cores</span></div><input type="range" min="1" max="32" value=${threads} onInput=${event => setThreads(Number(event.currentTarget.value))} class="w-full accent-[#efbcd5]" /></div>
-          <label class="block space-y-1.5"><span class="text-[11px] text-sand-muted">Update channel</span><select class="w-full bg-black border border-sand-border rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-sand-borderHover"><option>Stable</option><option>Beta</option><option>Nightly</option></select></label>
+          <div class="space-y-2"><div class="flex justify-between text-[13px]"><span class="text-sand-secondary">Worker threads</span><span class="font-mono text-white">${threads} cores</span></div><input type="range" min="1" max="32" value=${threads} onInput=${event => setThreads(Number(event.currentTarget.value))} class="w-full accent-[#efbcd5]" /></div>
+          <label class="block space-y-1.5"><span class="text-[13px] text-sand-muted">Update channel</span><select class="w-full bg-black border border-sand-border rounded-xl px-3 py-2.5 text-sm text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--theme-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-black focus:border-sand-borderHover"><option>Stable</option><option>Beta</option><option>Nightly</option></select></label>
           <${Button} accent=${true} onClick=${() => window.showToast && window.showToast('Settings saved', 'mint')}>Save settings</${Button}>
         <//>
       </div>
@@ -171,8 +171,8 @@ export function ProfileDemo() {
       <${Card} class="flex flex-col sm:flex-row sm:items-center gap-5">
         <div role="img" aria-label="sandUser initials avatar" class="w-24 h-24 rounded-3xl theme-bg-primary flex items-center justify-center flex-shrink-0 text-3xl font-extrabold tracking-tight">SU</div>
         <div class="space-y-3 min-w-0">
-          <div><h2 class="text-2xl font-bold text-white">sandUser</h2><p class="text-xs text-sand-secondary">Origin node operator / joined 2026</p></div>
-          <div class="flex flex-wrap gap-2"><span class="px-2.5 py-1 rounded-full bg-[#bcefd5]/15 text-[#bcefd5] text-[11px] font-semibold">Verified</span><span class="px-2.5 py-1 rounded-full bg-sand-pill border border-sand-border text-[11px] font-semibold text-sand-secondary">Early user</span></div>
+          <div><h2 class="text-2xl font-bold text-white">sandUser</h2><p class="text-[13px] text-sand-secondary">Origin node operator / joined 2026</p></div>
+          <div class="flex flex-wrap gap-2"><span class="px-2.5 py-1 rounded-full bg-[#bcefd5]/15 text-[#bcefd5] text-[13px] font-semibold">Verified</span><span class="px-2.5 py-1 rounded-full bg-sand-pill border border-sand-border text-[13px] font-semibold text-sand-secondary">Early user</span></div>
         </div>
       <//>
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -182,7 +182,7 @@ export function ProfileDemo() {
       </div>
       <${Card} class="space-y-4">
         <div class="flex gap-2">${['posts', 'about'].map(key => html`<${PillButton} key=${key} active=${tab === key} onClick=${() => setTab(key)}>${key}<//>`)}</div>
-        ${tab === 'posts' ? html`<p class="text-xs text-sand-secondary leading-relaxed">Recent posts: palette experiments, node sync notes and a short write-up on OLED-safe contrast.</p>` : html`<p class="text-xs text-sand-secondary leading-relaxed">Builds interfaces with pastel accents on true black, then links every demo so nothing is orphaned.</p>`}
+        ${tab === 'posts' ? html`<p class="text-[13px] text-sand-secondary leading-relaxed">Recent posts: palette experiments, node sync notes and a short write-up on OLED-safe contrast.</p>` : html`<p class="text-[13px] text-sand-secondary leading-relaxed">Builds interfaces with pastel accents on true black, then links every demo so nothing is orphaned.</p>`}
       <//>
     </${DemoShell}>
   `;
@@ -211,12 +211,12 @@ export function MediaDemo() {
               <img src=${tile.src} alt=${tile.alt} loading="lazy" width="400" height="400" class="w-full h-full object-cover" />
               <span class=${'absolute top-2 right-2 w-7 h-7 rounded-lg flex items-center justify-center ' + (favorites.includes(tile.name) ? 'theme-bg-primary text-black' : 'bg-black/50 text-white')}><${Icon} name="star" class="w-3.5 h-3.5" /></span>
             </div>
-            <div class="text-[11px] font-semibold text-white">${tile.name}</div>
-            <div class="text-[10px] text-sand-muted">${tile.tag}</div>
+            <div class="text-[13px] font-semibold text-white">${tile.name}</div>
+            <div class="text-[13px] text-sand-muted">${tile.tag}</div>
           </button>
         `)}
       </div>
-      <${Card} class="text-xs text-sand-secondary">${favorites.length} favorites selected. Click a tile to toggle its state. Sample images load from picsum.photos.<//>
+      <${Card} class="text-[13px] text-sand-secondary">${favorites.length} favorites selected. Click a tile to toggle its state. Sample images load from picsum.photos.<//>
     </${DemoShell}>
   `;
 }
@@ -240,19 +240,19 @@ export function ChatDemo() {
       <${Card} class="space-y-4">
         <div class="flex items-center gap-3 pb-4 border-b border-sand-border">
           <div role="img" aria-label="originOS operator initials avatar" class="w-10 h-10 rounded-xl sand-icon-box mint flex items-center justify-center text-[13px] font-bold flex-shrink-0">OS</div>
-          <div><div class="text-sm font-semibold text-white">originOS operator</div><div class="text-[11px] text-sand-muted">Online now</div></div>
+          <div><div class="text-sm font-semibold text-white">originOS operator</div><div class="text-[13px] text-sand-muted">Online now</div></div>
         </div>
         <div class="space-y-3 min-h-[260px]">
           ${messages.map((message, index) => html`
             <div key=${index} class=${'flex ' + (message.from === 'me' ? 'justify-end' : 'justify-start')}>
-              <div class=${'max-w-[75%] p-3.5 rounded-2xl text-xs leading-relaxed ' + (message.from === 'me' ? 'theme-bg-primary text-black' : 'bg-black border border-sand-border text-sand-secondary')}>
-                <div>${message.text}</div><div class=${'text-[10px] mt-1 ' + (message.from === 'me' ? 'text-black/60' : 'text-sand-muted')}>${message.time}</div>
+              <div class=${'max-w-[75%] p-3.5 rounded-2xl text-[13px] leading-relaxed ' + (message.from === 'me' ? 'theme-bg-primary text-black' : 'bg-black border border-sand-border text-sand-secondary')}>
+                <div>${message.text}</div><div class=${'text-[13px] mt-1 ' + (message.from === 'me' ? 'text-black/60' : 'text-sand-muted')}>${message.time}</div>
               </div>
             </div>
           `)}
         </div>
         <div class="flex gap-2">
-          <input value=${draft} onInput=${event => setDraft(event.currentTarget.value)} onKeyPress=${event => { if (event.key === 'Enter') send(); }} placeholder="Write a message..." class="flex-1 bg-black border border-sand-border rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-sand-muted focus:outline-none focus:border-sand-borderHover transition" />
+          <input value=${draft} onInput=${event => setDraft(event.currentTarget.value)} onKeyPress=${event => { if (event.key === 'Enter') send(); }} placeholder="Write a message..." class="flex-1 bg-black border border-sand-border rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-sand-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--theme-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-black focus:border-sand-borderHover transition" />
           <${Button} accent=${true} onClick=${send}>Send</${Button}>
         </div>
       <//>
@@ -286,11 +286,11 @@ export function KanbanDemo() {
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
         ${order.map(column => html`
           <div key=${column} class="sand-card p-4 space-y-3">
-            <div class="flex items-center justify-between"><span class="text-xs font-semibold text-white capitalize">${column}</span><span class="text-[10px] font-mono text-sand-muted">${columns[column].length}</span></div>
+            <div class="flex items-center justify-between"><span class="text-[13px] font-semibold text-white capitalize">${column}</span><span class="text-[13px] font-mono text-sand-muted">${columns[column].length}</span></div>
             <div class="space-y-2">
-              ${columns[column].length === 0 ? html`<div class="py-6 text-center text-[11px] text-sand-muted">No cards</div>` : columns[column].map((card, index) => html`
+              ${columns[column].length === 0 ? html`<div class="py-6 text-center text-[13px] text-sand-muted">No cards</div>` : columns[column].map((card, index) => html`
                 <div key=${card.id} class="p-3 rounded-xl bg-black border border-sand-border space-y-2">
-                  <div class="text-xs text-sand-secondary leading-relaxed">${card.title}</div>
+                  <div class="text-[13px] text-sand-secondary leading-relaxed">${card.title}</div>
                   <div class="flex gap-1.5">
                     <button disabled=${order.indexOf(column) === 0} onClick=${() => move(column, index, -1)} class="w-7 h-7 rounded-lg bg-sand-surface border border-sand-border flex items-center justify-center cursor-pointer disabled:opacity-30"><${Icon} name="chevron-left" class="w-3.5 h-3.5" /></button>
                     <button disabled=${order.indexOf(column) === order.length - 1} onClick=${() => move(column, index, 1)} class="w-7 h-7 rounded-lg bg-sand-surface border border-sand-border flex items-center justify-center cursor-pointer disabled:opacity-30"><${Icon} name="chevron-right" class="w-3.5 h-3.5" /></button>

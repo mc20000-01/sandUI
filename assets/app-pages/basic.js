@@ -48,8 +48,8 @@ export function DevicesPage() {
 
         <${Card}>
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <input value=${query} onInput=${event => setQuery(event.currentTarget.value)} placeholder="Search nodes..." class="w-full sm:w-72 bg-black border border-sand-border rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-sand-muted focus:outline-none focus:border-sand-borderHover transition" />
-            <span class="text-[11px] font-mono text-sand-muted">${devices.length} shown</span>
+            <input value=${query} onInput=${event => setQuery(event.currentTarget.value)} placeholder="Search nodes..." class="w-full sm:w-72 bg-black border border-sand-border rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-sand-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--theme-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-black focus:border-sand-borderHover transition" />
+            <span class="text-[13px] font-mono text-sand-muted">${devices.length} shown</span>
           </div>
         <//>
 
@@ -61,14 +61,14 @@ export function DevicesPage() {
                   <div class="sand-icon-box ${online[index] ? 'mint' : 'lavender'} w-10 h-10 rounded-xl flex items-center justify-center"><${Icon} name="monitor" class="w-5 h-5" /></div>
                   <div class="min-w-0">
                     <div class="text-sm font-semibold text-white">${device.name}</div>
-                    <div class="text-[11px] text-sand-secondary truncate">${device.os}</div>
+                    <div class="text-[13px] text-sand-secondary truncate">${device.os}</div>
                   </div>
                 </div>
                 <span class=${'w-2 h-2 rounded-full flex-shrink-0 ' + (online[index] ? 'bg-[#bcefd5]' : 'bg-[#8661c1]')}></span>
               </div>
-              <div class="text-[11px] font-mono text-sand-muted">${online[index] ? 'Online · Now' : device.lastSeen}</div>
+              <div class="text-[13px] font-mono text-sand-muted">${online[index] ? 'Online · Now' : device.lastSeen}</div>
               <div class="flex items-center justify-between">
-                <span class="text-xs text-sand-secondary">Connection</span>
+                <span class="text-[13px] text-sand-secondary">Connection</span>
                 <${Switch} checked=${online[index]} label=${'Toggle ' + device.name} onChange=${value => {
                   const next = online.slice();
                   next[index] = value;
@@ -110,7 +110,7 @@ export function AppsPage() {
                 </span>
                 <span class="sand-app-label text-center">
                   <span class="block text-[13px] font-semibold text-white">${app.name}</span>
-                  <span class="block text-[11px] text-sand-secondary capitalize">${app.category}</span>
+                  <span class="block text-[13px] text-sand-secondary capitalize">${app.category}</span>
                 </span>
               </button>
             `;
@@ -119,10 +119,10 @@ export function AppsPage() {
         <${Card}>
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <div class="text-[10.5px] uppercase tracking-wide text-sand-muted">Selected app</div>
+              <div class="text-[13px] uppercase tracking-wide text-sand-muted">Selected app</div>
               <div class="text-sm font-semibold text-white mt-1">${selected ? selected.name : 'sandNotes'} <span class="text-sand-secondary font-normal">/ ${selected ? selected.desc : 'Cloud notes with tags and search'}</span></div>
             </div>
-            <div class="flex flex-wrap gap-3 text-xs">
+            <div class="flex flex-wrap gap-3 text-[13px]">
               <${Link} to="/demo/components">Components &rarr;</${Link}>
               <${Link} to="/demo/example-forms" class="text-sand-secondary hover:text-white">Input patterns &rarr;</${Link}>
               <${Link} to="/demo/devices" class="text-sand-secondary hover:text-white">Where this syncs &rarr;</${Link}>
@@ -151,11 +151,11 @@ export function AccountPage() {
             <div role="img" aria-label="sandUser initials avatar" class="w-20 h-20 rounded-2xl theme-bg-primary flex items-center justify-center mx-auto text-2xl font-extrabold tracking-tight">SU</div>
             <div>
               <div class="text-base font-bold text-white">sandUser</div>
-              <div class="text-xs text-sand-secondary">Origin node operator</div>
+              <div class="text-[13px] text-sand-secondary">Origin node operator</div>
             </div>
             <div class="flex justify-center gap-2">
-              <span class="px-2.5 py-1 rounded-full bg-[#bcefd5]/15 text-[#bcefd5] text-[11px] font-semibold">Verified</span>
-              <span class="px-2.5 py-1 rounded-full bg-sand-pill border border-sand-border text-[11px] font-semibold text-sand-secondary">Local first</span>
+              <span class="px-2.5 py-1 rounded-full bg-[#bcefd5]/15 text-[#bcefd5] text-[13px] font-semibold">Verified</span>
+              <span class="px-2.5 py-1 rounded-full bg-sand-pill border border-sand-border text-[13px] font-semibold text-sand-secondary">Local first</span>
             </div>
           <//>
           <${Card} class="space-y-3">
@@ -173,7 +173,7 @@ export function AccountPage() {
               ${posts.map(post => html`
                 <div key=${post.title} class="flex items-center gap-3 p-3 rounded-xl bg-sand-elevated border border-sand-border">
                   <div class="sand-icon-box petal w-8 h-8 rounded-lg flex items-center justify-center"><${Icon} name=${post.icon} class="w-4 h-4" /></div>
-                  <div class="min-w-0 flex-1"><div class="text-xs font-semibold text-white">${post.title}</div><div class="text-[11px] text-sand-muted">${post.time}</div></div>
+                  <div class="min-w-0 flex-1"><div class="text-[13px] font-semibold text-white">${post.title}</div><div class="text-[13px] text-sand-muted">${post.time}</div></div>
                   <${Icon} name="chevron-right" class="w-4 h-4 text-sand-muted" />
                 </div>
               `)}
@@ -204,9 +204,9 @@ export function AccountPage() {
               <div class="sand-icon-box ${['petal', 'mint', 'sky', 'butter'][index % 4]} w-9 h-9 rounded-xl flex items-center justify-center"><${Icon} name=${item.icon} class="w-4 h-4" /></div>
               <div class="min-w-0 flex-1">
                 <div class="text-[13px] font-semibold text-white">${item.title}</div>
-                <div class="text-[12px] text-sand-secondary">${item.meta}</div>
+                <div class="text-[13px] text-sand-secondary">${item.meta}</div>
               </div>
-              <span class="text-[12px] text-sand-muted whitespace-nowrap">${item.time}</span>
+              <span class="text-[13px] text-sand-muted whitespace-nowrap">${item.time}</span>
             </div>
           `)}
         <//>
@@ -239,7 +239,7 @@ export function PrimitivesPage() {
               <${Card} key=${key} class="space-y-3">
                 <div class="h-16 rounded-xl" style=${'background:linear-gradient(135deg,' + palette.primary + ',' + palette.secondary + ')' }></div>
                 <div class="text-[13px] font-semibold text-white capitalize">${key}</div>
-                <button onClick=${() => { if (window.copyHex) window.copyHex(palette.primary); }} class="font-mono text-[12px] text-sand-secondary hover:text-white cursor-pointer">${palette.primary}</button>
+                <button onClick=${() => { if (window.copyHex) window.copyHex(palette.primary); }} class="font-mono text-[13px] text-sand-secondary hover:text-white cursor-pointer">${palette.primary}</button>
               <//>
             `;
           })}
@@ -272,7 +272,7 @@ export function PrimitivesPage() {
       <section class="ui-section">
         <${Card} class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div><div class="text-sm font-bold text-white">Ready to see these tokens in use?</div><p class="text-[13px] text-sand-secondary">The full components demo uses every primitive above.</p></div>
-          <${Link} to="/demo/components" class="text-xs theme-text-primary hover:underline">Full components demo &rarr;</${Link}>
+          <${Link} to="/demo/components" class="text-[13px] theme-text-primary hover:underline">Full components demo &rarr;</${Link}>
         <//>
       </section>
     </div>
@@ -289,7 +289,7 @@ export function ExamplesPage() {
             <${Link} key=${item.key} to=${'/demo/' + item.key} class=${'sand-card sand-card-interactive p-5 space-y-3 lg:col-span-2' + (index === 3 ? ' lg:col-start-2' : '')}>
               <div class="flex items-center justify-between">
                 <div class="sand-icon-box ${['petal', 'mint', 'sky', 'butter'][index % 4]} w-10 h-10 rounded-xl flex items-center justify-center"><${Icon} name=${item.icon} class="w-5 h-5" /></div>
-                <span class="text-[12px] font-mono text-sand-muted">0${index + 1}</span>
+                <span class="text-[13px] font-mono text-sand-muted">0${index + 1}</span>
               </div>
               <div class="text-sm font-bold text-white">${item.label}</div>
               <p class="text-[13px] text-sand-secondary leading-relaxed">${item.desc}</p>
@@ -298,7 +298,7 @@ export function ExamplesPage() {
         </div>
         <${Card} class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div><div class="text-sm font-bold text-white">Looking for the big picture?</div><p class="text-[13px] text-sand-secondary">The full components demo combines all of these into one page.</p></div>
-          <${Link} to="/demo/components" class="text-xs theme-text-primary hover:underline">All components &rarr;</${Link}>
+          <${Link} to="/demo/components" class="text-[13px] theme-text-primary hover:underline">All components &rarr;</${Link}>
         <//>
       </section>
     </div>
@@ -315,14 +315,14 @@ export function MoreDemosPage() {
             <${Link} key=${item.key} to=${'/demo/' + item.key} class="sand-card sand-card-interactive p-5 space-y-3">
               <div class="flex items-center justify-between">
                 <div class="sand-icon-box ${['mint', 'sky', 'butter', 'lavender'][index % 4]} w-10 h-10 rounded-xl flex items-center justify-center"><${Icon} name=${item.icon} class="w-5 h-5" /></div>
-                <span class="text-[12px] font-mono text-sand-muted">0${index + 1}</span>
+                <span class="text-[13px] font-mono text-sand-muted">0${index + 1}</span>
               </div>
               <div class="text-sm font-bold text-white">${item.label}</div>
               <p class="text-[13px] text-sand-secondary leading-relaxed">${item.desc}</p>
             <//>
           `)}
         </div>
-        <${Card} class="flex flex-wrap gap-4 text-xs">
+        <${Card} class="flex flex-wrap gap-4 text-[13px]">
           <${Link} to="/demo/components">Full components &rarr;</${Link}>
           <${Link} to="/demo/examples" class="text-sand-secondary hover:text-white">Examples &rarr;</${Link}>
           <${Link} to="/demo/ideas" class="text-sand-secondary hover:text-white">Ideas &rarr;</${Link}>
@@ -340,15 +340,15 @@ export function IdeaDemoPage({ slug = 'idea', title = 'Idea Demo' }) {
       <section class="ui-section space-y-5">
         <${Card} class="space-y-4">
           <div class="flex items-center justify-between">
-            <div><div class="text-sm font-bold text-white">Idea sketch</div><p class="text-xs text-sand-secondary">Replace this block with the actual demo once the idea is approved.</p></div>
-            <span class="px-2.5 py-1 rounded-full bg-sand-pill border border-sand-border text-[11px] font-mono text-sand-secondary">${slug}</span>
+            <div><div class="text-sm font-bold text-white">Idea sketch</div><p class="text-[13px] text-sand-secondary">Replace this block with the actual demo once the idea is approved.</p></div>
+            <span class="px-2.5 py-1 rounded-full bg-sand-pill border border-sand-border text-[13px] font-mono text-sand-secondary">${slug}</span>
           </div>
           <div class="flex flex-wrap gap-2">
             ${['petal', 'mint', 'sky'].map(key => html`<${Button} key=${key} onClick=${() => window.setThemePalette && window.setThemePalette(key)}>${key}<//>`)}
             <${Button} accent=${true} onClick=${() => window.showToast && window.showToast('Idea demo ready for review', 'lavender')}>Test toast</${Button}>
           </div>
         <//>
-        <${Card} class="flex flex-wrap gap-4 text-xs">
+        <${Card} class="flex flex-wrap gap-4 text-[13px]">
           <${Link} to="/demo/ideas">Back to ideas &rarr;</${Link}>
           <${Link} to="/demo/more-demos" class="text-sand-secondary hover:text-white">More demos &rarr;</${Link}>
           <${Link} to="/demo/components" class="text-sand-secondary hover:text-white">Components &rarr;</${Link}>
@@ -365,8 +365,8 @@ export function LegacyPage() {
       <section class="ui-section">
         <${Card} class="space-y-4">
           <p class="text-sm text-sand-secondary leading-relaxed">Use the file link below to inspect the original markup, styles and scripts before the split.</p>
-          <a href="/files/demo.html" class="inline-flex px-4 py-2.5 rounded-xl theme-bg-primary text-xs font-semibold hover:brightness-105 transition">Open demo.html</a>
-          <div class="flex flex-wrap gap-4 text-xs">
+          <a href="/files/demo.html" class="inline-flex px-4 py-2.5 rounded-xl theme-bg-primary text-[13px] font-semibold hover:brightness-105 transition">Open demo.html</a>
+          <div class="flex flex-wrap gap-4 text-[13px]">
             <${Link} to="/">Back to overview &rarr;</${Link}>
             <${Link} to="/demo/components" class="text-sand-secondary hover:text-white">Full components &rarr;</${Link}>
           </div>

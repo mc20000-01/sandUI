@@ -126,6 +126,36 @@ describe('server with isolated data', () => {
     assert.equal(head.text, '');
   });
 
+  test('the SPA shell drops inline script while raw demo files keep it', async () => {
+    const spa = await request(server.base, '/');
+    const spaScript = spa.headers.get('content-security-policy').split(';').map(part => part.trim()).find(part => part.startsWith('script-src'));
+    assert.ok(spaScript);
+    assert.ok(!spaScript.includes("'unsafe-inline'"), 'SPA script-src has no unsafe-inline');
+
+    const raw = await request(server.base, '/files/demo.html');
+    const rawScript = raw.headers.get('content-security-policy').split(';').map(part => part.trim()).find(part => part.startsWith('script-src'));
+    assert.ok(rawScript.includes("'unsafe-inline'"), 'raw legacy page keeps inline handlers working');
+  });
+
+  test('assets revalidate with ETags and compress text responses', async () => {
+    const gzip = await rawRequest(server, '/assets/core.js', { headers: { 'Accept-Encoding': 'gzip' } });
+    assert.equal(gzip.status, 200);
+    assert.equal(gzip.headers['content-encoding'], 'gzip');
+    assert.equal(gzip.headers.vary, 'Accept-Encoding');
+    assert.match(gzip.headers['cache-control'], /max-age=0, must-revalidate/);
+    assert.ok(gzip.headers.etag, 'asset has an ETag');
+
+    const cached = await rawRequest(server, '/assets/core.js', {
+      headers: { 'Accept-Encoding': 'gzip', 'If-None-Match': gzip.headers.etag }
+    });
+    assert.equal(cached.status, 304);
+    assert.equal(cached.text, '');
+
+    const brotli = await rawRequest(server, '/assets/core.js', { headers: { 'Accept-Encoding': 'br' } });
+    assert.equal(brotli.status, 200);
+    assert.equal(brotli.headers['content-encoding'], 'br');
+  });
+
   test('private files, data files, dotfiles and traversal are not served', async () => {
     for (const route of [
       '/files/data/admin.json', '/files/data/ideas.json', '/files/data/bans.json',

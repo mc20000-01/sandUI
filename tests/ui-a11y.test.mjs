@@ -119,6 +119,15 @@ test('every sampled route renders one main landmark without duplicate ids or unn
   }
 });
 
+test('every rendered Lucide icon resolves against the installed icon set', async () => {
+  for (const route of ROUTES) {
+    await open(route);
+    await sleep(350);
+    const unresolved = await cdp.evaluate(`Array.from(document.querySelectorAll('i[data-lucide]')).map(node => node.getAttribute('data-lucide'))`);
+    assert.deepEqual(unresolved, [], route + ' has unresolved Lucide icon names');
+  }
+});
+
 test('mobile drawer traps focus, closes on Escape and restores focus', async () => {
   await open('/', 320);
   const opened = await cdp.evaluate(`(() => {

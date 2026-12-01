@@ -12,7 +12,7 @@ const ELEMENT_ITEMS = [
   { id: 'text-field', name: 'Text Field', source: 'Elements', type: 'element', category: 'forms', icon: 'text-cursor-input', accent: 'sky', summary: 'Labelled input with the shared focus border.', detail: 'A full-width input on an OLED surface. Focus moves to the sand-borderHover token instead of adding a new colour.', usage: '<input class="sand-input" placeholder="Name" />' },
   { id: 'tabs', name: 'Tabs', source: 'Elements', type: 'element', category: 'layout', icon: 'panel-top', accent: 'lavender', summary: 'Compact tab strip for switching local panels.', detail: 'The sand-tabs container and sand-tab buttons keep the active view inside one surface without a route change.', usage: '<div class="sand-tabs"><button class="sand-tab active">Details</button></div>' },
   { id: 'status-badge', name: 'Status Badge', source: 'Elements', type: 'element', category: 'feedback', icon: 'circle-check', accent: 'mint', summary: 'Submitted, demo and implemented status labels.', detail: 'StatusBadge maps a status value to a shared pill style, so every list uses the same vocabulary.', usage: '<StatusBadge status="demo" />' },
-  { id: 'data-table', name: 'Data Table', source: 'Elements', type: 'element', category: 'data', icon: 'table-2', accent: 'butter', summary: 'Dense rows with a monospace value column.', detail: 'A plain table with border-t separators between rows and StatusBadge cells for state.', usage: '<table class="w-full text-left text-xs">...</table>' },
+  { id: 'data-table', name: 'Data Table', source: 'Elements', type: 'element', category: 'data', icon: 'table-2', accent: 'butter', summary: 'Dense rows with a monospace value column.', detail: 'A plain table with border-t separators between rows and StatusBadge cells for state.', usage: '<table class="w-full text-left text-[13px]">...</table>' },
   { id: 'basic-card', name: 'Basic Card', source: 'Elements', type: 'element', category: 'cards', icon: 'square', accent: 'petal', summary: 'Rounded surface with a thin border and padding.', detail: 'The base sand-card surface used by stat tiles, icon boxes and every demo panel on this page.', usage: '<div class="sand-card p-5">...</div>' }
 ];
 
@@ -72,10 +72,10 @@ function Entry({ item, selected, favorite, view, onSelect, onFavorite }) {
       <div key=${item.id} class=${'flex items-center gap-3 p-3 rounded-xl bg-black border transition ' + (selected ? 'theme-card-gradient border-sand-borderHover' : 'border-sand-border hover:border-sand-borderHover')}>
         <div class=${'sand-icon-box ' + item.accent}><${Icon} name=${item.icon} class="w-4 h-4" /></div>
         <button type="button" onClick=${onSelect} class="flex-1 min-w-0 text-left cursor-pointer">
-          <span class="block text-xs font-semibold text-white">${item.name}</span>
-          <span class="block text-[10px] font-mono text-sand-muted truncate">${item.source} / ${item.category} / ${item.summary}</span>
+          <span class="block text-[13px] font-semibold text-white">${item.name}</span>
+          <span class="block text-[13px] font-mono text-sand-muted truncate">${item.source} / ${item.category} / ${item.summary}</span>
         </button>
-        <span class="hidden sm:inline-flex sand-chip text-[10px]">${item.type}</span>
+        <span class="hidden sm:inline-flex sand-chip text-[13px]">${item.type}</span>
         <${FavoriteButton} item=${item} favorite=${favorite} onFavorite=${onFavorite} compact=${true} />
         <button type="button" onClick=${onSelect} aria-label=${'Open details for ' + item.name} title=${'Open details for ' + item.name} class="w-8 h-8 inline-flex items-center justify-center rounded-lg bg-black border border-sand-border text-sand-secondary hover:text-white hover:border-sand-borderHover transition cursor-pointer"><${Icon} name="chevron-right" class="w-3.5 h-3.5" /></button>
       </div>
@@ -89,10 +89,10 @@ function Entry({ item, selected, favorite, view, onSelect, onFavorite }) {
       </div>
       <div>
         <button type="button" onClick=${onSelect} class="w-full text-left cursor-pointer">
-          <span class="block text-xs font-bold text-white">${item.name}</span>
-          <span class="block text-[10px] font-mono text-sand-muted mt-1">${item.source} / ${item.category}</span>
+          <span class="block text-[13px] font-bold text-white">${item.name}</span>
+          <span class="block text-[13px] font-mono text-sand-muted mt-1">${item.source} / ${item.category}</span>
         </button>
-        <p class="text-[11px] leading-relaxed text-sand-secondary mt-2">${item.summary}</p>
+        <p class="text-[13px] leading-relaxed text-sand-secondary mt-2">${item.summary}</p>
       </div>
     </div>
   `;
@@ -169,8 +169,8 @@ export function Idea1796051910626Page() {
         <div class="flex items-start gap-3">
           <div class="sand-icon-box lavender"><${Icon} name="lightbulb" class="w-4 h-4" /></div>
           <div class="space-y-1">
-            <div class="text-xs font-bold text-white">Page-only note</div>
-            <p class="text-xs leading-relaxed text-sand-secondary">This demo lives only at <code class="sand-code-inline">/ideas/id1796051910626-4826bf6c</code>. It uses local data and page state; the real Elements and Components tabs, navigation, global styles and idea data are unchanged.</p>
+            <div class="text-[13px] font-bold text-white">Page-only note</div>
+            <p class="text-[13px] leading-relaxed text-sand-secondary">This demo lives only at <code class="sand-code-inline">/ideas/id1796051910626-4826bf6c</code>. It uses local data and page state; the real Elements and Components tabs, navigation, global styles and idea data are unchanged.</p>
           </div>
         </div>
       </${Card}>
@@ -189,7 +189,7 @@ export function Idea1796051910626Page() {
           <div class="space-y-3">
             <label class="relative block">
               <${Icon} name="search" class="w-4 h-4 absolute left-3 top-3 text-sand-muted" />
-              <input type="search" value=${query} onInput=${event => setQuery(event.currentTarget.value)} placeholder="Search the unified library..." aria-label="Search the unified library" class="w-full bg-black border border-sand-border rounded-xl pl-9 pr-3 py-2.5 text-sm text-white placeholder-sand-muted focus:outline-none focus:border-sand-borderHover transition" />
+              <input type="search" value=${query} onInput=${event => setQuery(event.currentTarget.value)} placeholder="Search the unified library..." aria-label="Search the unified library" class="w-full bg-black border border-sand-border rounded-xl pl-9 pr-3 py-2.5 text-sm text-white placeholder-sand-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--theme-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-black focus:border-sand-borderHover transition" />
             </label>
 
             <div class="flex flex-wrap items-center gap-2">
@@ -200,17 +200,17 @@ export function Idea1796051910626Page() {
 
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div class="flex flex-wrap items-center gap-2">
-                <span class="text-[10px] uppercase tracking-wide font-mono text-sand-muted">Sort</span>
+                <span class="text-[13px] uppercase tracking-wide font-mono text-sand-muted">Sort</span>
                 ${SORTS.map(option => html`
                   <${PillButton} key=${option.value} active=${sort === option.value} onClick=${() => setSort(option.value)} ariaLabel=${'Sort by ' + option.label}>${option.label}</${PillButton}>
                 `)}
-                <button type="button" onClick=${() => setOrder(value => value === 'asc' ? 'desc' : 'asc')} aria-label=${'Sort ' + (order === 'asc' ? 'descending' : 'ascending')} title=${'Sort ' + (order === 'asc' ? 'descending' : 'ascending')} class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[11px] font-semibold border border-sand-border text-sand-secondary hover:text-white hover:border-sand-borderHover transition cursor-pointer">
+                <button type="button" onClick=${() => setOrder(value => value === 'asc' ? 'desc' : 'asc')} aria-label=${'Sort ' + (order === 'asc' ? 'descending' : 'ascending')} title=${'Sort ' + (order === 'asc' ? 'descending' : 'ascending')} class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[13px] font-semibold border border-sand-border text-sand-secondary hover:text-white hover:border-sand-borderHover transition cursor-pointer">
                   <${Icon} name=${order === 'asc' ? 'chevron-up' : 'chevron-down'} class="w-3.5 h-3.5" />
                   ${order === 'asc' ? 'Asc' : 'Desc'}
                 </button>
               </div>
               <div class="flex flex-wrap items-center gap-2">
-                <span class="text-[10px] uppercase tracking-wide font-mono text-sand-muted">View</span>
+                <span class="text-[13px] uppercase tracking-wide font-mono text-sand-muted">View</span>
                 ${VIEWS.map(option => html`
                   <${PillButton} key=${option.value} active=${view === option.value} onClick=${() => setView(option.value)} ariaLabel=${option.label + ' view'}>${option.label}</${PillButton}>
                 `)}
@@ -218,7 +218,7 @@ export function Idea1796051910626Page() {
             </div>
 
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-[11px] font-mono text-sand-secondary">${visible.length} / ${LIBRARY_ITEMS.length} entries</span>
+              <span class="text-[13px] font-mono text-sand-secondary">${visible.length} / ${LIBRARY_ITEMS.length} entries</span>
               <${PillButton} active=${showFavorites} onClick=${() => setShowFavorites(value => !value)} ariaLabel="Show favorites only"><${Icon} name="star" class="w-3.5 h-3.5" /> Favorites only</${PillButton}>
             </div>
           </div>
@@ -241,21 +241,21 @@ export function Idea1796051910626Page() {
                   <div class=${'sand-icon-box ' + selected.accent}><${Icon} name=${selected.icon} class="w-4 h-4" /></div>
                   <div class="min-w-0">
                     <div class="text-sm font-bold text-white">${selected.name}</div>
-                    <div class="text-[10px] font-mono text-sand-muted mt-1">${selected.source} / ${selected.category} / ${selected.type}</div>
+                    <div class="text-[13px] font-mono text-sand-muted mt-1">${selected.source} / ${selected.category} / ${selected.type}</div>
                   </div>
                 </div>
-                <p class="text-xs leading-relaxed text-sand-secondary">${selected.detail}</p>
+                <p class="text-[13px] leading-relaxed text-sand-secondary">${selected.detail}</p>
                 <div class="space-y-2">
-                  <div class="text-[10px] uppercase tracking-wide font-mono text-sand-muted">Usage</div>
-                  <code class="sand-code-inline block break-all text-[11px]">${selected.usage}</code>
+                  <div class="text-[13px] uppercase tracking-wide font-mono text-sand-muted">Usage</div>
+                  <code class="sand-code-inline block break-all text-[13px]">${selected.usage}</code>
                 </div>
                 <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-black border border-sand-border">
-                  <span class="text-xs text-sand-secondary">Favorite this entry</span>
+                  <span class="text-[13px] text-sand-secondary">Favorite this entry</span>
                   <${FavoriteButton} item=${selected} favorite=${favorites.indexOf(selected.id) !== -1} onFavorite=${() => toggleFavorite(selected)} compact=${true} />
                 </div>
                 <div class="flex items-center gap-2">
                   <button type="button" disabled=${visible.length === 0} onClick=${() => moveSelection(-1)} aria-label="Previous entry" title="Previous entry" class="w-8 h-8 inline-flex items-center justify-center rounded-lg bg-black border border-sand-border text-sand-secondary hover:text-white hover:border-sand-borderHover transition cursor-pointer disabled:opacity-40"><${Icon} name="chevron-left" class="w-3.5 h-3.5" /></button>
-                  <span class="flex-1 text-center text-[10px] font-mono text-sand-muted">${visible.length ? String(selectedIndex < 0 ? 0 : selectedIndex + 1) + ' / ' + visible.length : '0 / 0'}</span>
+                  <span class="flex-1 text-center text-[13px] font-mono text-sand-muted">${visible.length ? String(selectedIndex < 0 ? 0 : selectedIndex + 1) + ' / ' + visible.length : '0 / 0'}</span>
                   <button type="button" disabled=${visible.length === 0} onClick=${() => moveSelection(1)} aria-label="Next entry" title="Next entry" class="w-8 h-8 inline-flex items-center justify-center rounded-lg bg-black border border-sand-border text-sand-secondary hover:text-white hover:border-sand-borderHover transition cursor-pointer disabled:opacity-40"><${Icon} name="chevron-right" class="w-3.5 h-3.5" /></button>
                 </div>
               </div>
@@ -264,7 +264,7 @@ export function Idea1796051910626Page() {
 
           <${Card} class="p-5 space-y-4">
             <${SectionTitle} title="Demo scope" hint="Only this page changes." icon="lightbulb" />
-            <p class="text-xs leading-relaxed text-sand-secondary">The catalog reads from local arrays and keeps all filters, favorites and selection in component state. Nothing writes to the idea registry or the shared component library.</p>
+            <p class="text-[13px] leading-relaxed text-sand-secondary">The catalog reads from local arrays and keeps all filters, favorites and selection in component state. Nothing writes to the idea registry or the shared component library.</p>
             <${Button} icon="rotate-ccw" onClick=${reset}>Reset demo</${Button}>
           </${Card}>
         </div>
@@ -274,11 +274,11 @@ export function Idea1796051910626Page() {
         <${SectionTitle} title="Old tabs vs one tab" hint="The same three sources, before and after the merge." icon="layers-3" />
         <div class="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] gap-3 items-stretch">
           <div class="p-4 rounded-xl bg-black border border-sand-border space-y-3">
-            <div class="text-xs font-bold text-white">Old: three tabs</div>
+            <div class="text-[13px] font-bold text-white">Old: three tabs</div>
             <div class="flex flex-wrap gap-2">
-              ${SOURCE_TABS.map(tab => html`<span key=${tab} class="sand-chip text-[10px]">${tab}</span>`)}
+              ${SOURCE_TABS.map(tab => html`<span key=${tab} class="sand-chip text-[13px]">${tab}</span>`)}
             </div>
-            <ul class="space-y-1.5 text-[11px] text-sand-secondary">
+            <ul class="space-y-1.5 text-[13px] text-sand-secondary">
               <li>3 searches to find one item</li>
               <li>3 category systems to remember</li>
               <li>3 detail panels to open in turn</li>
@@ -286,11 +286,11 @@ export function Idea1796051910626Page() {
           </div>
           <div class="hidden md:flex items-center justify-center"><${Icon} name="chevron-right" class="w-4 h-4 text-sand-muted" /></div>
           <div class="p-4 rounded-xl theme-card-gradient border border-sand-borderHover space-y-3">
-            <div class="text-xs font-bold text-white">One: Unified Library</div>
+            <div class="text-[13px] font-bold text-white">One: Unified Library</div>
             <div class="flex flex-wrap gap-2">
-              ${CATEGORIES.slice(1).map(value => html`<span key=${value} class="sand-chip sand-chip-accent text-[10px]">${value}</span>`)}
+              ${CATEGORIES.slice(1).map(value => html`<span key=${value} class="sand-chip sand-chip-accent text-[13px]">${value}</span>`)}
             </div>
-            <ul class="space-y-1.5 text-[11px] text-sand-secondary">
+            <ul class="space-y-1.5 text-[13px] text-sand-secondary">
               <li>1 search across every source</li>
               <li>1 set of category chips</li>
               <li>1 detail panel and favorite list</li>

@@ -52,13 +52,13 @@ function ToolGroup({ group, density, accent, showLabels }) {
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2 min-w-0">
           <div class=${'sand-icon-box ' + accent}><${Icon} name=${group.icon} class="w-3.5 h-3.5" /></div>
-          <span class="text-[11px] font-semibold text-white truncate">${group.label}</span>
+          <span class="text-[13px] font-semibold text-white truncate">${group.label}</span>
         </div>
         <${Icon} name="grip-vertical" class="w-3.5 h-3.5 text-sand-muted" />
       </div>
       <div class=${'flex flex-wrap ' + gap}>
         ${group.tools.map(tool => html`
-          <span key=${tool} class="inline-flex items-center gap-2 sand-chip text-[10px]" title=${tool}>
+          <span key=${tool} class="inline-flex items-center gap-2 sand-chip text-[13px]" title=${tool}>
             <span class="w-1.5 h-1.5 rounded-full theme-bg-primary"></span>
             ${showLabels ? tool : null}
           </span>
@@ -76,13 +76,13 @@ function ZonePreview({ zone, groups, density, accent, showLabels }) {
       <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
         <div class="flex items-center gap-2">
           <${Icon} name=${zone.icon} class="w-4 h-4 theme-text-primary" />
-          <span class="text-xs font-semibold text-white">${zone.label}</span>
-          <span class="text-[10px] text-sand-muted">${zone.hint}</span>
+          <span class="text-[13px] font-semibold text-white">${zone.label}</span>
+          <span class="text-[13px] text-sand-muted">${zone.hint}</span>
         </div>
-        <span class="text-[10px] font-mono text-sand-muted">${items.length} group${items.length === 1 ? '' : 's'}</span>
+        <span class="text-[13px] font-mono text-sand-muted">${items.length} group${items.length === 1 ? '' : 's'}</span>
       </div>
       ${items.length === 0
-        ? html`<div class="p-6 text-center text-[11px] text-sand-muted border border-dashed border-sand-border rounded-xl">No visible groups in ${zone.label}. Enable a group or move one here.</div>`
+        ? html`<div class="p-6 text-center text-[13px] text-sand-muted border border-dashed border-sand-border rounded-xl">No visible groups in ${zone.label}. Enable a group or move one here.</div>`
         : html`<div class=${columns}>${items.map(group => html`<${ToolGroup} key=${group.id} group=${group} density=${density} accent=${accent} showLabels=${showLabels} />`)}</div>`}
     </div>
   `;
@@ -155,7 +155,7 @@ export function IdeaToolbarsPage() {
                 <span class="w-2 h-2 rounded-full bg-[#efbcd5]"></span>
                 <span class="w-2 h-2 rounded-full bg-[#efdfbc]"></span>
                 <span class="w-2 h-2 rounded-full bg-[#bcefd5]"></span>
-                <span class="text-[10px] font-mono text-sand-muted ml-2">toolbar-groups.demo</span>
+                <span class="text-[13px] font-mono text-sand-muted ml-2">toolbar-groups.demo</span>
               </div>
               <div class="p-4 sm:p-5">
                 <${ZonePreview} zone=${activeZone} groups=${groups} density=${density} accent=${accent} showLabels=${showLabels} />
@@ -175,8 +175,8 @@ export function IdeaToolbarsPage() {
                 >
                   <div class=${'sand-icon-box ' + accent}><${Icon} name=${item.icon} class="w-4 h-4" /></div>
                   <div class="flex-1 min-w-0">
-                    <div class="text-xs font-semibold text-white">${item.label}</div>
-                    <div class="text-[10px] text-sand-muted">${groups.filter(group => group.zone === item.id && group.visible).length} visible groups</div>
+                    <div class="text-[13px] font-semibold text-white">${item.label}</div>
+                    <div class="text-[13px] text-sand-muted">${groups.filter(group => group.zone === item.id && group.visible).length} visible groups</div>
                   </div>
                   <${Icon} name="chevron-right" class="w-4 h-4 text-sand-muted" />
                 </button>
@@ -201,15 +201,15 @@ export function IdeaToolbarsPage() {
             <${SectionTitle} title=${'Groups / ' + activeZone.label} hint="Toggle, move or reassign a group." icon="sliders-horizontal" />
             <div class="space-y-3">
               ${activeGroups.length === 0
-                ? html`<div class="p-6 text-center text-[11px] text-sand-muted border border-dashed border-sand-border rounded-xl">No groups assigned here yet.</div>`
+                ? html`<div class="p-6 text-center text-[13px] text-sand-muted border border-dashed border-sand-border rounded-xl">No groups assigned here yet.</div>`
                 : activeGroups.map(group => html`
                   <div key=${group.id} class="p-3 rounded-xl bg-black border border-sand-border space-y-3">
                     <div class="flex items-start justify-between gap-3">
                       <div class="flex items-center gap-2 min-w-0">
                         <div class=${'sand-icon-box ' + accent}><${Icon} name=${group.icon} class="w-3.5 h-3.5" /></div>
                         <div class="min-w-0">
-                          <div class="text-xs font-semibold text-white truncate">${group.label}</div>
-                          <div class="text-[10px] text-sand-muted">${group.tools.length} tools</div>
+                          <div class="text-[13px] font-semibold text-white truncate">${group.label}</div>
+                          <div class="text-[13px] text-sand-muted">${group.tools.length} tools</div>
                         </div>
                       </div>
                       <${Switch} id=${'group-' + group.id} checked=${group.visible} label=${'Show ' + group.label} onChange=${() => toggleGroup(group.id)} />
@@ -219,7 +219,7 @@ export function IdeaToolbarsPage() {
                         aria-label=${'Zone for ' + group.label}
                         value=${group.zone}
                         onChange=${event => changeGroupZone(group.id, event.currentTarget.value)}
-                        class="sand-select text-[11px] flex-1 min-w-[120px]"
+                        class="sand-select text-[13px] flex-1 min-w-[120px]"
                       >
                         ${ZONES.map(item => html`<option key=${item.id} value=${item.id}>${item.label}</option>`)}
                       </select>
@@ -235,7 +235,7 @@ export function IdeaToolbarsPage() {
             <${SectionTitle} title="Appearance" hint="Density and accent are local to this demo." icon="palette" />
             <div class="space-y-4">
               <div class="space-y-2">
-                <div class="text-[11px] text-sand-muted">Density</div>
+                <div class="text-[13px] text-sand-muted">Density</div>
                 <div class="flex flex-wrap gap-2">
                   ${DENSITIES.map(item => html`
                     <${PillButton} key=${item.value} active=${density === item.value} onClick=${() => setDensity(item.value)} ariaLabel=${item.label + ' density'}>${item.label}</${PillButton}>
@@ -243,7 +243,7 @@ export function IdeaToolbarsPage() {
                 </div>
               </div>
               <div class="space-y-2">
-                <div class="text-[11px] text-sand-muted">Accent</div>
+                <div class="text-[13px] text-sand-muted">Accent</div>
                 <div class="flex flex-wrap gap-2">
                   ${ACCENTS.map(item => html`
                     <button
@@ -261,7 +261,7 @@ export function IdeaToolbarsPage() {
                 </div>
               </div>
               <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-black border border-sand-border">
-                <label htmlFor="show-labels" class="text-xs text-sand-secondary">Show tool labels</label>
+                <label htmlFor="show-labels" class="text-[13px] text-sand-secondary">Show tool labels</label>
                 <${Switch} id="show-labels" checked=${showLabels} label="Show tool labels" onChange=${setShowLabels} />
               </div>
             </div>
@@ -269,7 +269,7 @@ export function IdeaToolbarsPage() {
 
           <${Card} class="p-5 space-y-3">
             <${SectionTitle} title="Demo scope" hint="This sketch is isolated from the shared shell." icon="lightbulb" />
-            <p class="text-xs text-sand-secondary leading-relaxed">
+            <p class="text-[13px] text-sand-secondary leading-relaxed">
               Nothing here changes the global navigation or component library yet. Move a group between zones,
               toggle visibility and tune the presentation, then use the generated config as the registry contract.
             </p>

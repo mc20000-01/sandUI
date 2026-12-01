@@ -103,7 +103,7 @@ export const CATALOG = [
     ]
   },
   {
-    id: 'select', label: 'Select', category: 'Forms', icon: 'grid',
+    id: 'select', label: 'Select', category: 'Forms', icon: 'layout-grid',
     defaults: { label: 'Choose', value: 'option-1', options: ['option-1', 'option-2', 'option-3'] },
     fields: [
       { key: 'label', label: 'Label', type: 'text' },
@@ -121,7 +121,7 @@ export const CATALOG = [
     ]
   },
   {
-    id: 'radio', label: 'Radio group', category: 'Forms', icon: 'dots-horizontal',
+    id: 'radio', label: 'Radio group', category: 'Forms', icon: 'ellipsis',
     defaults: { label: 'Choice', value: 'option-1', options: ['option-1', 'option-2', 'option-3'] },
     fields: [
       { key: 'label', label: 'Label', type: 'text' },
@@ -248,7 +248,7 @@ export const CATALOG = [
     ]
   },
   {
-    id: 'divider', label: 'Divider', category: 'Layout', icon: 'split-v',
+    id: 'divider', label: 'Divider', category: 'Layout', icon: 'split',
     defaults: { orientation: 'horizontal' },
     fields: [
       { key: 'orientation', label: 'Orientation', type: 'select', options: ['horizontal', 'vertical'] }
@@ -301,7 +301,7 @@ export const CATALOG = [
     ]
   },
   {
-    id: 'audio-card', label: 'Audio card', category: 'Media', icon: 'waveform',
+    id: 'audio-card', label: 'Audio card', category: 'Media', icon: 'audio-waveform',
     defaults: { title: 'Audio title', src: '', duration: '3:45' },
     fields: [
       { key: 'title', label: 'Title', type: 'text' },
@@ -310,7 +310,7 @@ export const CATALOG = [
     ]
   },
   {
-    id: 'media-grid', label: 'Media grid', category: 'Media', icon: 'grid',
+    id: 'media-grid', label: 'Media grid', category: 'Media', icon: 'layout-grid',
     defaults: { items: 6 },
     fields: [
       { key: 'items', label: 'Item count', type: 'number', min: 1, max: 20 }
@@ -352,7 +352,7 @@ export const CATALOG = [
     ]
   },
   {
-    id: 'reaction-bar', label: 'Reaction bar', category: 'Social', icon: 'emoji-smile',
+    id: 'reaction-bar', label: 'Reaction bar', category: 'Social', icon: 'smile',
     defaults: { reactions: 8 },
     fields: [
       { key: 'reactions', label: 'Reaction count', type: 'number' }
@@ -366,7 +366,7 @@ export const CATALOG = [
     ]
   },
   {
-    id: 'mention', label: 'Mention', category: 'Social', icon: 'at',
+    id: 'mention', label: 'Mention', category: 'Social', icon: 'at-sign',
     defaults: { text: '@username' },
     fields: [
       { key: 'text', label: 'Mention', type: 'text' }
@@ -382,14 +382,14 @@ export const CATALOG = [
     ]
   },
   {
-    id: 'message-list', label: 'Message list', category: 'Chat', icon: 'message',
+    id: 'message-list', label: 'Message list', category: 'Chat', icon: 'message-square',
     defaults: { messages: 5 },
     fields: [
       { key: 'messages', label: 'Message count', type: 'number' }
     ]
   },
   {
-    id: 'message-item', label: 'Message item', category: 'Chat', icon: 'message',
+    id: 'message-item', label: 'Message item', category: 'Chat', icon: 'message-square',
     defaults: { author: 'User', time: '2m', content: 'Hello' },
     fields: [
       { key: 'author', label: 'Author', type: 'text' },
@@ -405,14 +405,14 @@ export const CATALOG = [
     ]
   },
   {
-    id: 'typing-indicator', label: 'Typing indicator', category: 'Chat', icon: 'loader-circle-small',
+    id: 'typing-indicator', label: 'Typing indicator', category: 'Chat', icon: 'loader-circle',
     defaults: { active: false },
     fields: [
       { key: 'active', label: 'Active', type: 'boolean' }
     ]
   },
   {
-    id: 'reaction-picker', label: 'Reaction picker', category: 'Chat', icon: 'emoji-smile',
+    id: 'reaction-picker', label: 'Reaction picker', category: 'Chat', icon: 'smile',
     defaults: { reactions: ['like', 'heart'] },
     fields: [
       { key: 'reactions', label: 'Reactions', type: 'multitext', options: ['like', 'heart', 'laugh', 'wow', 'sad', 'angry'] }
@@ -421,7 +421,7 @@ export const CATALOG = [
 
   /* ==== Editor ==== */
   {
-    id: 'markdown-editor', label: 'Markdown editor', category: 'Editor', icon: 'paragraph',
+    id: 'markdown-editor', label: 'Markdown editor', category: 'Editor', icon: 'pilcrow',
     defaults: { value: '# Hello\n\nThis is markdown', language: 'markdown' },
     fields: [
       { key: 'value', label: 'Value', type: 'textarea', rows: 10 }
@@ -442,7 +442,7 @@ export const CATALOG = [
     ]
   },
   {
-    id: 'todo-list', label: 'Todo list', category: 'Editor', icon: 'checkbox',
+    id: 'todo-list', label: 'Todo list', category: 'Editor', icon: 'square-check',
     defaults: { items: ['Buy milk', 'Walk dog'] },
     fields: [
       { key: 'items', label: 'Items', type: 'textarea', rows: 5 }
@@ -473,7 +473,7 @@ export const CATALOG = [
     ]
   },
   {
-    id: 'pull-request', label: 'Pull request', category: 'Developer', icon: 'pull-request',
+    id: 'pull-request', label: 'Pull request', category: 'Developer', icon: 'git-pull-request',
     defaults: { title: 'Fix bug', author: 'User', reviews: 2 },
     fields: [
       { key: 'title', label: 'Title', type: 'text' },
@@ -562,7 +562,7 @@ export const CATALOG = [
     ]
   },
   {
-    id: 'autocomplete', label: 'Autocomplete', category: 'Search', icon: 'cursor-text',
+    id: 'autocomplete', label: 'Autocomplete', category: 'Search', icon: 'text-cursor',
     defaults: { items: ['option-1', 'option-2'] },
     fields: [
       { key: 'items', label: 'Suggestions', type: 'textarea', rows: 5 }
@@ -579,7 +579,7 @@ export const CATALOG = [
     ]
   },
   {
-    id: 'file-grid', label: 'File grid', category: 'File', icon: 'grid',
+    id: 'file-grid', label: 'File grid', category: 'File', icon: 'layout-grid',
     defaults: { items: 8 },
     fields: [
       { key: 'items', label: 'Item count', type: 'number', min: 1, max: 50 }
@@ -595,7 +595,7 @@ export const CATALOG = [
     ]
   },
   {
-    id: 'split-view', label: 'Split view', category: 'Pattern', icon: 'split-v',
+    id: 'split-view', label: 'Split view', category: 'Pattern', icon: 'split',
     defaults: { direction: 'horizontal', size: 50 },
     fields: [
       { key: 'direction', label: 'Direction', type: 'select', options: ['horizontal', 'vertical'] },
@@ -709,8 +709,8 @@ const ICONS = [
   'check-check', 'circle', 'clock', 'code', 'copy', 'download', 'eye', 'file', 'file-text',
   'filter', 'folder', 'git-branch', 'grid', 'heart', 'image', 'inbox', 'italic', 'link',
   'list', 'loader-circle', 'mail', 'message', 'message-circle', 'music', 'paperclip', 'play',
-  'plus', 'pull-request', 'search', 'send', 'settings', 'square', 'terminal', 'thumbs-up',
-  'trending-up', 'upload', 'user', 'user-plus', 'users', 'video', 'waveform', 'x'
+  'plus', 'git-pull-request', 'search', 'send', 'settings', 'square', 'terminal', 'thumbs-up',
+  'trending-up', 'upload', 'user', 'user-plus', 'users', 'video', 'audio-waveform', 'x'
 ];
 const iconName = (value, fallback) => {
   const name = text(value).trim();
@@ -1140,7 +1140,7 @@ const RECIPES = {
   ])]),
 
   'audio-card': recipe(p => [card([
-    mediaFrame(text(p.title || 'Audio title'), 'waveform'),
+    mediaFrame(text(p.title || 'Audio title'), 'audio-waveform'),
     heading(text(p.title || 'Audio title')),
     row([I('clock'), muted(text(p.duration || '0:00'))])
   ])]),
@@ -1314,7 +1314,7 @@ const RECIPES = {
   }),
 
   'pull-request': recipe(p => [card([
-    row([I('pull-request'), heading(text(p.title || 'Fix bug'))]),
+    row([I('git-pull-request'), heading(text(p.title || 'Fix bug'))]),
     caption('Opened by ' + text(p.author || 'User')),
     row([pill(num(p.reviews, 0, 0, 99) + ' reviews'), muted('Ready for review')])
   ])]),
@@ -1323,7 +1323,7 @@ const RECIPES = {
   dashboard: recipe(p => {
     const total = count(p.widgets, 4, 8);
     return [column([caption('Dashboard'), gridNode(Array.from({ length: total }, (_, index) =>
-      card([row([I('grid'), muted('Widget ' + (index + 1))]), heading(String((index + 1) * 12))])
+      card([row([I('layout-grid'), muted('Widget ' + (index + 1))]), heading(String((index + 1) * 12))])
     ), Math.min(total, 4))])];
   }),
 

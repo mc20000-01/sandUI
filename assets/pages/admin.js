@@ -116,7 +116,7 @@ function clearAdminIdeas() {
   if (list) {
     list.textContent = '';
     const empty = document.createElement('div');
-    empty.className = 'py-8 text-center text-xs text-sand-muted';
+    empty.className = 'py-8 text-center text-[13px] text-sand-muted';
     empty.textContent = 'Log in as admin to see all ideas.';
     list.appendChild(empty);
   }
@@ -147,10 +147,10 @@ function renderAllIdeas(data) {
       const row = document.createElement('div');
       row.className = 'flex items-center justify-between gap-3 px-3 py-2 rounded-lg bg-black border border-sand-border';
       const label = document.createElement('span');
-      label.className = 'font-mono text-[11px] text-sand-secondary break-all';
+      label.className = 'font-mono text-[13px] text-sand-secondary break-all';
       label.textContent = ip;
       const count = document.createElement('span');
-      count.className = 'font-mono text-xs font-semibold text-white';
+      count.className = 'font-mono text-[13px] font-semibold text-white';
       count.textContent = String(data.countsByIp[ip]);
       row.appendChild(label);
       row.appendChild(count);
@@ -164,7 +164,7 @@ function renderAllIdeas(data) {
 
   if (!data.ideas.length) {
     const empty = document.createElement('div');
-    empty.className = 'py-8 text-center text-xs text-sand-muted';
+    empty.className = 'py-8 text-center text-[13px] text-sand-muted';
     empty.textContent = 'No ideas have been submitted yet.';
     list.appendChild(empty);
     return;
@@ -178,11 +178,11 @@ function renderAllIdeas(data) {
     top.className = 'flex flex-wrap items-center justify-between gap-2';
 
     const title = document.createElement('div');
-    title.className = 'text-xs font-semibold text-white';
+    title.className = 'text-[13px] font-semibold text-white';
     title.textContent = 'Idea ' + (index + 1);
 
     const meta = document.createElement('div');
-    meta.className = 'text-[10.5px] font-mono text-sand-muted break-all';
+    meta.className = 'text-[13px] font-mono text-sand-muted break-all';
     meta.textContent = idea.ip + ' / ' + idea.chars + ' chars / ' + formatDate(idea.createdAt);
 
     const text = document.createElement('p');

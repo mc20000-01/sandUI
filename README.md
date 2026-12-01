@@ -75,9 +75,9 @@ node scripts/sandui-toolkit.js unban 192.0.2.10
 
 `/demo/elements` shows expanded UI pieces: chips, avatars, presence dots,
 alerts, skeletons, tabs, tooltips, popovers, dialogs, steps and more.
-`/demo/everything` puts one instance of each of the 100 elements on a single
-page with search, category filters, grid/list/compact views, copy actions and
-Studio links.
+`/demo/everything` puts 100 curated element specimens on a single page with
+search, category filters, grid/list/compact views, copy actions and Studio
+links.
 
 ### Studio
 
@@ -172,7 +172,8 @@ ideas. Unregistered ids render a generic public idea page; registered ids render
 their own page-local implementation from `assets/app-pages/idea-pages.js`.
 Create one with `node scripts/new-idea-demo.js <idea-id> "Idea Title"`. Keep
 prototype code inside that page until the user approves it, then apply it to
-shared UI.
+shared UI. Idea demos are code-split: `idea-pages.js` stores loaders, so a
+visitor downloads only the demo they open.
 
 `GET /api/ideas/<idea-id>` returns one public idea without its submitter IP.
 `GET /api/ideas` still returns only the current IP's list. The submitter view
@@ -254,6 +255,11 @@ Current server security behavior:
 - Oversized bodies return 413.
 - `/health` returns a small JSON status and uptime payload and does not expose
   `root` or filesystem paths.
+- `/assets` responses carry an ETag and `Last-Modified`, revalidate with
+  `max-age=0, must-revalidate`, and use brotli or gzip for text when the client
+  accepts it.
+- The SPA shell uses a script CSP without `unsafe-inline`; raw legacy demo
+  files keep it because those pages still use inline handlers.
 
 Credentials are verified with constant-time comparison. Failed logins are limited
 to five per IP in 15 minutes. Set secrets with
@@ -286,7 +292,7 @@ assets/app-pages/      Preact page modules
   web-elements.js      Plain HTML element workbench
   ui-kit.js            Palette, table, combobox, date, upload, tree, split
   elements.js          Expanded element library
-  everything.js        One instance of every element
+  everything.js        100 curated element specimens
   toolkit.js           Snippet studio, token explorer and route probe
   examples.js          Focused example pages
   demos.js             Eight linked screen demos

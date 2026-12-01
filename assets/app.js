@@ -95,6 +95,9 @@ const PAGES = {
   'demo-kanban': { label: 'Kanban Demo', icon: 'kanban-square', component: KanbanDemo }
 };
 
+/* Page count is derived from the route registry so the overview never drifts. */
+window.sanduiPageCount = Object.keys(PAGES).length;
+
 const PRIMARY_NAV = ['overview', 'components', 'primitives', 'toolkit', 'studio', 'examples'];
 
 const GROUPS = [
@@ -164,6 +167,43 @@ function NotFoundPage({ keyName }) {
         <h1 class="text-2xl font-bold text-white">Page not found</h1>
         <p class="text-xs text-sand-secondary">No Preact page is registered for <span class="font-mono text-white">${keyName}</span>.</p>
         <div class="flex justify-center gap-3 text-xs"><${Link} to="/">Overview &rarr;</${Link}><${Link} to="/demo/components" class="text-sand-secondary hover:text-white">Components &rarr;</${Link}></div>
+      </div>
+    </div>
+  `;
+}
+
+/* Idea demos are code-split: the registry hands back a loader, and only the
+   page being opened is fetched. Unknown ids fall back to the public IdeaPage. */
+function LazyIdeaPage({ ideaRef }) {
+  const [Loaded, setLoaded] = useState(null);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    const load = IDEA_PAGES[ideaRef];
+    setLoaded(null);
+    setFailed(false);
+    if (!load) {
+      setFailed(true);
+      return () => { active = false; };
+    }
+    load().then(Component => {
+      if (!active) return;
+      if (typeof Component === 'function') setLoaded(() => Component);
+      else setFailed(true);
+    }).catch(() => {
+      if (active) setFailed(true);
+    });
+    return () => { active = false; };
+  }, [ideaRef]);
+
+  if (failed) return html`<${IdeaPage} ideaRef=${ideaRef} />`;
+  if (Loaded) return html`<${Loaded} ideaRef=${ideaRef} />`;
+  return html`
+    <div class="spa-page">
+      <div class="sand-card p-8 text-center space-y-2">
+        <${Icon} name="loader" class="w-5 h-5 mx-auto theme-text-primary animate-spin" />
+        <p class="text-[13px] text-sand-secondary">Loading idea page...</p>
       </div>
     </div>
   `;
@@ -346,7 +386,7 @@ function Sidebar({ route, query, onQuery }) {
       <div class="space-y-5">
         <label class="block relative">
           <${Icon} name="search" class="w-4 h-4 absolute left-3 top-3 text-sand-muted" />
-          <input value=${query} onInput=${event => onQuery(event.currentTarget.value)} placeholder="Search more pages..." class="w-full bg-black border border-sand-border rounded-xl pl-9 pr-3 py-2.5 text-sm text-white placeholder-sand-muted focus:outline-none focus:border-sand-borderHover transition" />
+          <input value=${query} onInput=${event => onQuery(event.currentTarget.value)} placeholder="Search more pages..." class="w-full bg-black border border-sand-border rounded-xl pl-9 pr-3 py-2.5 text-sm text-white placeholder-sand-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--theme-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-black focus:border-sand-borderHover transition" />
         </label>
         ${groups.length ? groups.map(group => html`
           <div key=${group.label} class="space-y-1">
@@ -453,9 +493,7 @@ function App() {
 
   const page = PAGES[route];
   const ideaRef = ideaRefFromPath();
-  const PageComponent = ideaRef
-    ? (IDEA_PAGES[ideaRef] || (page && page.component) || IdeaPage)
-    : (page ? page.component : NotFoundPage);
+  const PageComponent = ideaRef ? LazyIdeaPage : (page ? page.component : NotFoundPage);
 
   return html`
     <div class="min-h-screen flex flex-col bg-black text-white">
