@@ -224,7 +224,10 @@ def check_text(text, path, violations, scan_tailwind=True, is_css=False):
 
 
 def collect_files(root, include_source):
-    paths = sorted(root.glob('**/*.css'))
+    # tailwind.generated.css is build output; checking its minified rem values
+    # against the hand-written px scale produces only false positives.
+    paths = [path for path in sorted(root.glob('**/*.css'))
+             if path.name != 'tailwind.generated.css']
     if include_source:
         paths += sorted(root.glob('assets/**/*.js'))
         paths += sorted(root.glob('assets/**/*.html'))

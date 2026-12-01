@@ -219,20 +219,20 @@ function escapeHtml(value) {
     .replace(/'/g, '&#39;');
 }
 
-const CSP_REST = "default-src 'self' https://esm.sh https://unpkg.com https://cdn.tailwindcss.com https://fonts.googleapis.com https://fonts.gstatic.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.tailwindcss.com; img-src 'self' data: https:; connect-src 'self' https://esm.sh https://unpkg.com";
+const CSP_REST = "default-src 'self' https://esm.sh https://unpkg.com https://fonts.googleapis.com https://fonts.gstatic.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; connect-src 'self' https://esm.sh https://unpkg.com";
 
 const SECURITY_HEADERS = {
   'X-Content-Type-Options': 'nosniff',
   'X-Frame-Options': 'DENY',
   'Referrer-Policy': 'no-referrer',
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
-  'Content-Security-Policy': "script-src 'self' 'unsafe-inline' https://esm.sh https://unpkg.com https://cdn.tailwindcss.com; " + CSP_REST
+  'Content-Security-Policy': "script-src 'self' 'unsafe-inline' https://esm.sh https://unpkg.com; " + CSP_REST
 };
 
 /* The SPA is built from modules, so it never needs inline script. Raw legacy
    demo pages still use inline handlers and keep the relaxed policy above. */
 const SECURITY_HEADERS_STRICT = Object.assign({}, SECURITY_HEADERS, {
-  'Content-Security-Policy': "script-src 'self' https://esm.sh https://unpkg.com https://cdn.tailwindcss.com; " + CSP_REST
+  'Content-Security-Policy': "script-src 'self' https://esm.sh https://unpkg.com; " + CSP_REST
 });
 
 function send(res, status, body, contentType, extraHeaders) {

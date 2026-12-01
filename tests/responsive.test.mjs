@@ -38,10 +38,6 @@ async function open(route, width) {
   await sleep(180);
 }
 
-function visible(display) {
-  return display !== 'none' && display !== 'hidden';
-}
-
 test('all sampled pages fit every supported width without horizontal overflow', async () => {
   const failures = [];
   for (const width of WIDTHS) {
@@ -52,16 +48,22 @@ test('all sampled pages fit every supported width without horizontal overflow', 
           const node = document.querySelector(selector);
           return node ? getComputedStyle(node).display : null;
         };
+        const shown = selector => {
+          const node = document.querySelector(selector);
+          if (!node) return false;
+          const rect = node.getBoundingClientRect();
+          return rect.width > 0 && rect.height > 0 && getComputedStyle(node).visibility !== 'hidden';
+        };
         const main = document.querySelector('main').getBoundingClientRect();
         return {
           viewport: window.innerWidth,
           documentWidth: document.documentElement.scrollWidth,
           bodyWidth: document.body.scrollWidth,
           mainWidth: main.width,
-          menu: display('[aria-label="Open navigation menu"]'),
-          command: display('[aria-label="Open command palette"]'),
-          nav: display('nav[aria-label="Primary navigation"]'),
-          sidebar: display('aside[class*="md:flex"]')
+          menu: shown('[aria-label="Open navigation menu"]'),
+          command: shown('[aria-label="Open command palette"]'),
+          nav: shown('nav[aria-label="Primary navigation"]'),
+          sidebar: shown('aside[class*="lg:flex"]')
         };
       })()`);
       const label = width + 'px ' + route;
@@ -69,10 +71,10 @@ test('all sampled pages fit every supported width without horizontal overflow', 
       if (result.documentWidth > width + 1) failures.push(label + ': document width ' + result.documentWidth);
       if (result.bodyWidth > width + 1) failures.push(label + ': body width ' + result.bodyWidth);
       if (result.mainWidth <= 0) failures.push(label + ': main has no width');
-      if (visible(result.menu) !== (width < 768)) failures.push(label + ': menu display ' + result.menu);
-      if (visible(result.command) !== (width >= 768)) failures.push(label + ': command display ' + result.command);
-      if (visible(result.nav) !== (width >= 1024)) failures.push(label + ': primary nav display ' + result.nav);
-      if (visible(result.sidebar) !== (width >= 768)) failures.push(label + ': sidebar display ' + result.sidebar);
+      if (result.menu !== (width < 1024)) failures.push(label + ': menu display ' + result.menu);
+      if (result.command !== (width >= 768)) failures.push(label + ': command display ' + result.command);
+      if (result.nav !== (width >= 1024)) failures.push(label + ': primary nav display ' + result.nav);
+      if (result.sidebar !== (width >= 1024)) failures.push(label + ': sidebar display ' + result.sidebar);
       if (cdp.exceptions.length) failures.push(label + ': ' + cdp.exceptions.join(' | '));
     }
   }

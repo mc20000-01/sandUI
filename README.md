@@ -1,8 +1,9 @@
 # sandUI
 
 OLED-dark component system served at `https://ui.sdisk.us` (local development:
-`http://localhost:4548`). The main site is a Preact SPA with no build step; the
-original single-file demo is kept as a reference.
+`http://localhost:4548`). The main site is a Preact SPA with no runtime build
+step: the compiled stylesheet and embed are committed. The original single-file
+demo is kept as a reference.
 
 ## Run it
 
@@ -11,6 +12,14 @@ original single-file demo is kept as a reference.
 ./stop.sh         # stops it
 node server.js    # foreground (useful while debugging)
 sudo systemctl restart sandui.service   # after changing server.js
+```
+
+After changing styles, runtime attributes or the element catalog, rebuild the
+committed artifacts:
+
+```bash
+npm install       # first checkout only
+npm run build     # props, Tailwind CSS and ui.js
 ```
 
 The server has no dependencies. It listens on all interfaces (`HOST` env var,
@@ -75,7 +84,7 @@ node scripts/sandui-toolkit.js unban 192.0.2.10
 
 `/demo/elements` shows expanded UI pieces: chips, avatars, presence dots,
 alerts, skeletons, tabs, tooltips, popovers, dialogs, steps and more.
-`/demo/everything` puts 100 curated element specimens on a single page with
+`/demo/everything` puts 55 curated element specimens on a single page with
 search, category filters, grid/list/compact views, copy actions and Studio
 links.
 
@@ -292,7 +301,7 @@ assets/app-pages/      Preact page modules
   web-elements.js      Plain HTML element workbench
   ui-kit.js            Palette, table, combobox, date, upload, tree, split
   elements.js          Expanded element library
-  everything.js        100 curated element specimens
+  everything.js        55 curated element specimens
   toolkit.js           Snippet studio, token explorer and route probe
   examples.js          Focused example pages
   demos.js             Eight linked screen demos
@@ -303,9 +312,12 @@ demo.html              Original single-file demo (kept intact)
 assets/styles.css      All sandUI CSS variables and utility classes
 assets/studio-generators.js  Dependency-free Studio code generators
 assets/studio-guidelines.js  Custom element validation and local storage
-assets/tailwind.config.js  Tailwind CDN configuration
+assets/tailwind.generated.css  Committed compiled Tailwind stylesheet
+assets/element-catalog.js  Canonical 55-element registry and aliases
+assets/element-props.generated.js  Props generated from the runtime renderers
 assets/core.js         Palettes, data models, toast/copy/palette generator
 assets/element-runtime.js  Drop-in <element> toolkit for plain HTML pages
+ui.js                  Committed self-contained embed (CSS, Lucide and runtime)
 assets/shell.js        Shared header/sidebar/footer for legacy pages
 assets/pages/*.js      Per-page interactions for legacy pages
 server.js              Dependency-free static server and APIs

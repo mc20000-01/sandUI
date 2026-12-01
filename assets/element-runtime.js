@@ -68,7 +68,7 @@
     document.head.appendChild(tag);
   }
 
-  ensureStylesheet(assetUrl('styles.css'));
+  if (!window.__SANDUI_EMBED_CSS__) ensureStylesheet(assetUrl('styles.css'));
   if (!window.showToast) ensureScript(assetUrl('core.js'), null, function () { return Boolean(window.showToast); });
   if (!window.lucide) ensureScript('https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js', refreshIcons, function () { return Boolean(window.lucide); });
 
@@ -1037,6 +1037,283 @@
   };
   RENDERERS['tree-view'] = RENDERERS.tree;
 
+  RENDERERS.radio = function (node) {
+    var label = bodyText(node, 'label', 'Choose one');
+    var options = splitList(attr(node, 'options', 'Light,Dark,System'), ',');
+    var selected = attr(node, 'value', options[1] || options[0] || '');
+    var name = 'sand-radio-' + Math.random().toString(36).slice(2, 8);
+    var group = make('fieldset', 'sand-radio-group', null, { 'aria-label': label });
+    group.appendChild(make('legend', 'sand-field-label', label));
+    options.forEach(function (option) {
+      var value = option.trim();
+      var row = make('label', 'sand-radio-row');
+      var input = make('input', 'sand-check', null, { type: 'radio', name: name, value: value });
+      input.checked = value === selected;
+      input.addEventListener('change', function () { selected = value; toast(label + ': ' + value, 'sky'); });
+      row.appendChild(input);
+      row.appendChild(make('span', null, value));
+      group.appendChild(row);
+    });
+    wrap(node, [group], 'sand-web-element--radio');
+  };
+  RENDERERS['radio-group'] = RENDERERS.radio;
+
+  RENDERERS['segmented-control'] = function (node) {
+    var label = bodyText(node, 'label', 'View');
+    var options = splitList(attr(node, 'items', 'Day,Week,Month'), ',').map(function (item) { return item.trim(); });
+    var selected = attr(node, 'value', options[0] || '');
+    var group = make('div', 'sand-segmented', null, { role: 'group', 'aria-label': label });
+    var buttons = [];
+    function select(index, focus) {
+      var next = (index + options.length) % options.length;
+      selected = options[next];
+      buttons.forEach(function (button, at) {
+        button.classList.toggle('active', at === next);
+        button.setAttribute('aria-pressed', at === next ? 'true' : 'false');
+        button.setAttribute('tabindex', at === next ? '0' : '-1');
+      });
+      if (focus) buttons[next].focus();
+    }
+    options.forEach(function (option, index) {
+      var button = make('button', 'sand-segmented-item' + (option === selected ? ' active' : ''), option, {
+        type: 'button', 'aria-pressed': option === selected ? 'true' : 'false', tabindex: option === selected ? '0' : '-1'
+      });
+      button.addEventListener('click', function () { select(index, false); toast(label + ': ' + option, 'sky'); });
+      button.addEventListener('keydown', function (event) {
+        if (event.key === 'ArrowRight' || event.key === 'ArrowDown') { event.preventDefault(); select(index + 1, true); }
+        else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') { event.preventDefault(); select(index - 1, true); }
+        else if (event.key === 'Home') { event.preventDefault(); select(0, true); }
+        else if (event.key === 'End') { event.preventDefault(); select(options.length - 1, true); }
+      });
+      group.appendChild(button);
+      buttons.push(button);
+    });
+    wrap(node, [group], 'sand-web-element--segmented');
+  };
+
+  RENDERERS.carousel = function (node) {
+    var label = bodyText(node, 'label', 'Carousel');
+    var slides = splitList(attr(node, 'slides', 'Design tokens|Component review|Runtime check|Release'), '|').map(function (item) { return item.trim(); });
+    if (!slides.length) slides = ['Slide'];
+    var index = number(node, 'index', 0, 0, slides.length - 1);
+    var root = make('div', 'sand-carousel', null, { role: 'region', 'aria-roledescription': 'carousel', 'aria-label': label, tabindex: '0' });
+    var viewport = make('div', 'sand-carousel-viewport', null, { 'aria-live': 'polite' });
+    var slide = make('div', 'sand-carousel-slide theme-card-gradient');
+    var caption = make('span', 'text-[13px] text-white/80');
+    slide.appendChild(caption);
+    viewport.appendChild(slide);
+    var controls = make('div', 'sand-carousel-controls');
+    var dots = make('div', 'sand-carousel-dots');
+    var previous = make('button', 'sand-btn sand-btn-sm p-1.5', null, { type: 'button', 'aria-label': 'Previous slide' });
+    var next = make('button', 'sand-btn sand-btn-sm p-1.5', null, { type: 'button', 'aria-label': 'Next slide' });
+    previous.appendChild(glyph('chevron-left', 'w-3.5 h-3.5'));
+    next.appendChild(glyph('chevron-right', 'w-3.5 h-3.5'));
+    var arrows = make('div', 'flex gap-1');
+    arrows.appendChild(previous);
+    arrows.appendChild(next);
+    var dotButtons = [];
+    function render() {
+      caption.textContent = slides[index];
+      dotButtons.forEach(function (dot, at) {
+        dot.classList.toggle('active', at === index);
+        if (at === index) dot.setAttribute('aria-current', 'true');
+        else dot.removeAttribute('aria-current');
+      });
+    }
+    function go(delta) {
+      index = (index + delta + slides.length) % slides.length;
+      render();
+    }
+    slides.forEach(function (_, at) {
+      var dot = make('button', 'sand-carousel-dot', null, { type: 'button', 'aria-label': 'Go to slide ' + (at + 1) });
+      dot.addEventListener('click', function () { index = at; render(); });
+      dots.appendChild(dot);
+      dotButtons.push(dot);
+    });
+    previous.addEventListener('click', function () { go(-1); });
+    next.addEventListener('click', function () { go(1); });
+    root.addEventListener('keydown', function (event) {
+      if (event.key === 'ArrowLeft') { event.preventDefault(); go(-1); }
+      else if (event.key === 'ArrowRight') { event.preventDefault(); go(1); }
+      else if (event.key === 'Home') { event.preventDefault(); index = 0; render(); }
+      else if (event.key === 'End') { event.preventDefault(); index = slides.length - 1; render(); }
+    });
+    var dragStart = null;
+    root.addEventListener('pointerdown', function (event) { dragStart = event.clientX; });
+    root.addEventListener('pointerup', function (event) {
+      if (dragStart == null) return;
+      var delta = event.clientX - dragStart;
+      dragStart = null;
+      if (Math.abs(delta) > 32) go(delta < 0 ? 1 : -1);
+    });
+    controls.appendChild(dots);
+    controls.appendChild(arrows);
+    root.appendChild(viewport);
+    root.appendChild(controls);
+    render();
+    wrap(node, [root], 'sand-web-element--carousel');
+  };
+
+  RENDERERS.calendar = function (node) {
+    var label = bodyText(node, 'label', 'Calendar');
+    var monthMatch = /^(\d{4})-(\d{2})$/.exec(attr(node, 'month', ''));
+    var now = new Date();
+    var view = monthMatch ? { year: Number(monthMatch[1]), month: Number(monthMatch[2]) - 1 } : { year: now.getFullYear(), month: now.getMonth() };
+    var selected = attr(node, 'selected', '');
+    var monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    var root = make('div', 'sand-calendar', null, { role: 'group', 'aria-label': label });
+    var head = make('div', 'sand-calendar-head');
+    var previous = make('button', 'sand-btn sand-btn-sm p-1.5', null, { type: 'button', 'aria-label': 'Previous month' });
+    var next = make('button', 'sand-btn sand-btn-sm p-1.5', null, { type: 'button', 'aria-label': 'Next month' });
+    previous.appendChild(glyph('chevron-left', 'w-3.5 h-3.5'));
+    next.appendChild(glyph('chevron-right', 'w-3.5 h-3.5'));
+    var title = make('span', 'text-[13px] font-semibold text-white', null, { 'aria-live': 'polite' });
+    head.appendChild(previous);
+    head.appendChild(title);
+    head.appendChild(next);
+    var week = make('div', 'sand-calendar-week', null, { 'aria-hidden': 'true' });
+    ['M', 'T', 'W', 'T', 'F', 'S', 'S'].forEach(function (day) { week.appendChild(make('span', null, day)); });
+    var grid = make('div', 'sand-calendar-grid', null, { role: 'grid' });
+    var days = [];
+    function iso(year, month, day) { return year + '-' + String(month + 1).padStart(2, '0') + '-' + String(day).padStart(2, '0'); }
+    function activeDay() { var part = Number(String(selected).slice(-2)); return Number.isFinite(part) && part > 0 ? part : 1; }
+    function render() {
+      title.textContent = monthNames[view.month] + ' ' + view.year;
+      grid.replaceChildren();
+      days = [];
+      var first = new Date(Date.UTC(view.year, view.month, 1));
+      var start = (first.getUTCDay() + 6) % 7;
+      var total = new Date(Date.UTC(view.year, view.month + 1, 0)).getUTCDate();
+      var index = 0;
+      for (; index < start; index += 1) grid.appendChild(make('span', 'sand-calendar-day is-empty'));
+      for (var day = 1; day <= total; day += 1) {
+        (function (dayNumber) {
+          var date = iso(view.year, view.month, dayNumber);
+          var button = make('button', 'sand-calendar-day' + (date === selected ? ' is-selected' : ''), String(dayNumber), {
+            type: 'button', 'aria-label': monthNames[view.month] + ' ' + dayNumber + ', ' + view.year,
+            'aria-pressed': date === selected ? 'true' : 'false', tabindex: date === selected ? '0' : '-1'
+          });
+          button.addEventListener('click', function () { selected = date; render(); toast('Selected ' + date, 'sky'); });
+          button.addEventListener('keydown', function (event) { onKey(event, dayNumber); });
+          grid.appendChild(button);
+          days.push({ button: button, day: dayNumber });
+        })(day);
+      }
+      while (grid.children.length % 7 !== 0) grid.appendChild(make('span', 'sand-calendar-day is-empty'));
+      var active = days.filter(function (item) { return item.button.classList.contains('is-selected'); })[0];
+      if (active) active.button.focus();
+    }
+    function moveTo(delta, focus) {
+      var day = activeDay();
+      var date = new Date(Date.UTC(view.year, view.month, day));
+      date.setUTCDate(date.getUTCDate() + delta);
+      view = { year: date.getUTCFullYear(), month: date.getUTCMonth() };
+      selected = iso(view.year, view.month, date.getUTCDate());
+      render();
+      if (focus) {
+        var match = days.filter(function (item) { return item.button.classList.contains('is-selected'); })[0];
+        if (match) match.button.focus();
+      }
+    }
+    function onKey(event, dayNumber) {
+      if (event.key === 'ArrowLeft') { event.preventDefault(); moveTo(-1, true); }
+      else if (event.key === 'ArrowRight') { event.preventDefault(); moveTo(1, true); }
+      else if (event.key === 'ArrowUp') { event.preventDefault(); moveTo(-7, true); }
+      else if (event.key === 'ArrowDown') { event.preventDefault(); moveTo(7, true); }
+      else if (event.key === 'Home') { event.preventDefault(); moveTo(-(dayNumber - 1), true); }
+      else if (event.key === 'End') { event.preventDefault(); moveTo(new Date(Date.UTC(view.year, view.month + 1, 0)).getUTCDate() - dayNumber, true); }
+      else if (event.key === 'PageUp') { event.preventDefault(); view = { year: view.month === 0 ? view.year - 1 : view.year, month: (view.month + 11) % 12 }; selected = iso(view.year, view.month, Math.min(dayNumber, new Date(Date.UTC(view.year, view.month + 1, 0)).getUTCDate())); render(); }
+      else if (event.key === 'PageDown') { event.preventDefault(); view = { year: view.month === 11 ? view.year + 1 : view.year, month: (view.month + 1) % 12 }; selected = iso(view.year, view.month, Math.min(dayNumber, new Date(Date.UTC(view.year, view.month + 1, 0)).getUTCDate())); render(); }
+    }
+    previous.addEventListener('click', function () { view = { year: view.month === 0 ? view.year - 1 : view.year, month: (view.month + 11) % 12 }; render(); });
+    next.addEventListener('click', function () { view = { year: view.month === 11 ? view.year + 1 : view.year, month: (view.month + 1) % 12 }; render(); });
+    root.appendChild(head);
+    root.appendChild(week);
+    root.appendChild(grid);
+    render();
+    wrap(node, [root], 'sand-web-element--calendar');
+  };
+
+  RENDERERS['context-menu'] = function (node) {
+    var label = bodyText(node, 'label', 'Actions');
+    var items = splitList(attr(node, 'items', 'Rename,Copy link,Delete'), ',').map(function (item) { return item.trim(); });
+    var root = make('div', 'sand-context-menu', null, { tabindex: '0', role: 'group', 'aria-label': label });
+    var trigger = make('button', 'sand-btn', null, { type: 'button', 'aria-haspopup': 'menu', 'aria-expanded': 'false' });
+    trigger.appendChild(make('span', null, label));
+    trigger.appendChild(glyph('chevron-down', 'w-3.5 h-3.5'));
+    var panel = make('div', 'sand-context-menu-panel hidden', null, { role: 'menu', 'aria-label': label });
+    var buttons = [];
+    var open = false;
+    function setOpen(next) {
+      open = next;
+      panel.classList.toggle('hidden', !open);
+      trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) { var first = panel.querySelector('button'); if (first) first.focus(); }
+    }
+    function closeOnOutside(event) { if (!root.contains(event.target)) setOpen(false); }
+    items.forEach(function (item) {
+      var button = make('button', 'sand-context-menu-item', item, { type: 'button', role: 'menuitem', tabindex: '-1' });
+      button.addEventListener('click', function () { setOpen(false); toast(item, 'sky'); });
+      panel.appendChild(button);
+      buttons.push(button);
+    });
+    function focusAt(index) {
+      var button = buttons[(index + buttons.length) % buttons.length];
+      if (button) button.focus();
+    }
+    trigger.addEventListener('click', function () { setOpen(!open); });
+    root.addEventListener('contextmenu', function (event) { event.preventDefault(); setOpen(true); });
+    root.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') { event.preventDefault(); setOpen(false); trigger.focus(); return; }
+      if (!open && (event.key === 'ArrowDown' || event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); setOpen(true); return; }
+      if (!open) return;
+      if (event.key === 'ArrowDown') { event.preventDefault(); focusAt(buttons.indexOf(document.activeElement) + 1); }
+      else if (event.key === 'ArrowUp') { event.preventDefault(); focusAt(buttons.indexOf(document.activeElement) - 1); }
+      else if (event.key === 'Home') { event.preventDefault(); focusAt(0); }
+      else if (event.key === 'End') { event.preventDefault(); focusAt(buttons.length - 1); }
+    });
+    root.appendChild(trigger);
+    root.appendChild(panel);
+    document.addEventListener('mousedown', closeOnOutside);
+    wrap(node, [root], 'sand-web-element--context-menu');
+  };
+
+  RENDERERS.drawer = function (node) {
+    var label = bodyText(node, 'label', 'Open drawer');
+    var title = attr(node, 'title', 'Drawer');
+    var side = token(attr(node, 'side', 'left'), ['left', 'right'], 'left');
+    var host = make('div', 'sand-drawer-host');
+    var trigger = make('button', 'sand-btn', label, { type: 'button', 'aria-haspopup': 'dialog', 'aria-expanded': 'false' });
+    host.appendChild(trigger);
+    function close(backdrop, panel, restore) {
+      document.removeEventListener('keydown', onKey);
+      backdrop.remove();
+      trigger.setAttribute('aria-expanded', 'false');
+      if (restore) trigger.focus();
+    }
+    function onKey(event) { if (event.key === 'Escape') { event.preventDefault(); var backdrop = document.querySelector('.sand-drawer-backdrop'); if (backdrop) close(backdrop, null, true); } }
+    trigger.addEventListener('click', function () {
+      var backdrop = make('div', 'sand-drawer-backdrop sand-drawer-backdrop--' + side);
+      var panel = make('aside', 'sand-drawer sand-drawer--' + side, null, { role: 'dialog', 'aria-modal': 'true', 'aria-label': title, tabindex: '-1' });
+      var head = make('div', 'flex items-center justify-between gap-3');
+      head.appendChild(make('h2', 'text-sm font-bold text-white', title));
+      var closeButton = make('button', 'sand-chip-remove', 'x', { type: 'button', 'aria-label': 'Close drawer' });
+      head.appendChild(closeButton);
+      panel.appendChild(head);
+      panel.appendChild(make('div', 'pt-3 text-[13px] text-sand-secondary', attr(node, 'body', 'Drawer content stays inside the page shell.')));
+      backdrop.appendChild(panel);
+      backdrop.addEventListener('mousedown', function (event) { if (event.target === backdrop) close(backdrop, panel, true); });
+      closeButton.addEventListener('click', function () { close(backdrop, panel, true); });
+      document.body.appendChild(backdrop);
+      document.addEventListener('keydown', onKey);
+      trigger.setAttribute('aria-expanded', 'true');
+      panel.focus();
+    });
+    wrap(node, [host], 'sand-web-element--drawer');
+  };
+
+  RENDERERS['drawer-trigger'] = RENDERERS.drawer;
+
   function accentFor(variant) {
     if (variant === 'success') return 'mint';
     if (variant === 'danger') return 'magenta';
@@ -1121,6 +1398,15 @@
     observer.observe(document.documentElement, { childList: true, subtree: true });
   }
 
+  var ALIAS_NAMES = {
+    'primary-button': 'button', action: 'button', 'pill-button': 'pill', toggle: 'switch',
+    'text-input': 'input', 'status-badge': 'badge', 'stat-tile': 'stat', 'progress-ring': 'ring',
+    'code-block': 'code', 'empty-state': 'empty', modal: 'dialog', 'search-field': 'search',
+    'data-table': 'table', 'file-uploader': 'upload', 'color-picker': 'color', kbd: 'keyboard',
+    'file-tile': 'file', 'list-row': 'list', 'media-tile': 'media', 'split-panels': 'split',
+    'command-palette': 'command', 'date-picker': 'date', 'tree-view': 'tree',
+    'radio-group': 'radio', 'drawer-trigger': 'drawer'
+  };
   var NAMED_TYPES = Object.keys(RENDERERS).filter(function (name) { return /^[a-z][a-z0-9-]*$/.test(name); });
   if (window.customElements) {
     NAMED_TYPES.forEach(function (type) {
@@ -1141,6 +1427,7 @@
     upgrade: upgrade,
     render: renderElement,
     types: Object.keys(RENDERERS).filter(function (name, index, all) { return all.indexOf(name) === index; }).sort(),
+    canonicalTypes: Object.keys(RENDERERS).filter(function (name) { return !Object.prototype.hasOwnProperty.call(ALIAS_NAMES, name); }).sort(),
     spinner: createSpinner,
     spinnerPatterns: SPINNER_PATTERNS.slice(),
     toast: toast

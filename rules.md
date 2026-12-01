@@ -12,7 +12,7 @@ These rules apply to every file in this repository.
 ## Architecture
 
 5. `demo.html` stays untouched as the original monolith reference. It is still readable at `/files/demo.html` and `/demo/full`.
-6. The main experience is a Preact SPA mounted from `app.html`. No build step is used: Preact, hooks and htm load from esm.sh as ES modules.
+6. The main experience is a Preact SPA mounted from `app.html`. There is no runtime build step: Preact, hooks and htm load from esm.sh as ES modules. Tailwind is compiled ahead of time into the committed `assets/tailwind.generated.css`, and the embed is built into the committed `ui.js`. Run `npm run build` after changing styles or `assets/element-runtime.js`; pages must never load `cdn.tailwindcss.com`.
 7. SPA entry point is `assets/app.js`. Page modules live in `assets/app-pages/`, with shared building blocks in `assets/app-pages/shared.js`.
 8. Register every SPA route in `PAGES` and `ALIASES` in `assets/app.js`. Group it in `GROUPS` so the sidebar can find it.
 9. Keep the shared header, sidebar and footer generated in `assets/app.js`. Do not duplicate navigation markup inside a page module.

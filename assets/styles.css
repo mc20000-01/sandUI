@@ -1403,3 +1403,42 @@ textarea:focus:not(:focus-visible) {
     scroll-behavior: auto !important;
   }
 }
+
+/* Radio, segmented, carousel, calendar, context menu and drawer specimens. */
+.sand-radio-group { display: grid; gap: 8px; margin: 0; padding: 0; border: 0; }
+.sand-radio-row { display: flex; align-items: center; gap: 8px; color: var(--sand-text-secondary); font-size: 13px; cursor: pointer; }
+.sand-radio-row input { accent-color: var(--theme-primary); }
+.sand-segmented { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--sand-border-default); border-radius: var(--sand-radius-lg); background: var(--sand-surface); }
+.sand-segmented-item { padding: 6px 12px; border-radius: var(--sand-radius-md); color: var(--sand-text-secondary); font-size: 13px; font-weight: 600; cursor: pointer; }
+.sand-segmented-item:hover { color: #fff; background: var(--sand-surface-hover); }
+.sand-segmented-item.active { color: #000; background: var(--theme-primary); }
+.sand-segmented-item:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--theme-primary); }
+.sand-carousel { display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 260px; outline: none; }
+.sand-carousel:focus-visible { box-shadow: 0 0 0 2px var(--theme-primary); border-radius: var(--sand-radius-lg); }
+.sand-carousel-viewport { overflow: hidden; border: 1px solid var(--sand-border-default); border-radius: var(--sand-radius-lg); }
+.sand-carousel-slide { display: flex; align-items: center; justify-content: center; min-height: 80px; }
+.sand-carousel-controls { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.sand-carousel-dots { display: flex; align-items: center; gap: 6px; }
+.sand-carousel-dot { width: 6px; height: 6px; padding: 0; border-radius: 999px; background: var(--sand-border-strong); cursor: pointer; }
+.sand-carousel-dot.active { background: var(--theme-primary); }
+.sand-carousel-dot:focus-visible { outline: 2px solid var(--theme-primary); outline-offset: 2px; }
+.sand-calendar { width: 100%; max-width: 260px; padding: 12px; border: 1px solid var(--sand-border-default); border-radius: var(--sand-radius-lg); background: var(--sand-surface); }
+.sand-calendar-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.sand-calendar-week, .sand-calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; }
+.sand-calendar-week { color: var(--sand-text-muted); font-size: 13px; text-align: center; }
+.sand-calendar-day { display: flex; align-items: center; justify-content: center; height: 26px; border-radius: var(--sand-radius-sm); color: var(--sand-text-secondary); font-size: 13px; cursor: pointer; }
+.sand-calendar-day:hover { color: #fff; background: var(--sand-surface-hover); }
+.sand-calendar-day.is-selected { color: #000; background: var(--theme-primary); font-weight: 700; }
+.sand-calendar-day.is-empty { cursor: default; }
+.sand-calendar-day:focus-visible { outline: 2px solid var(--theme-primary); outline-offset: 1px; }
+.sand-context-menu { position: relative; display: inline-flex; outline: none; }
+.sand-context-menu:focus-visible { box-shadow: 0 0 0 2px var(--theme-primary); border-radius: var(--sand-radius-md); }
+.sand-context-menu-panel { position: absolute; top: calc(100% + 6px); left: 0; z-index: 30; width: 180px; padding: 4px; border: 1px solid var(--sand-border-default); border-radius: var(--sand-radius-lg); background: var(--sand-surface); box-shadow: var(--sand-shadow-overlay); }
+.sand-context-menu-item { display: flex; width: 100%; padding: 6px 8px; border-radius: var(--sand-radius-sm); color: var(--sand-text-secondary); font-size: 13px; text-align: left; cursor: pointer; }
+.sand-context-menu-item:hover, .sand-context-menu-item:focus-visible { color: #fff; background: var(--sand-surface-hover); outline: none; }
+.sand-drawer-host { display: inline-flex; }
+.sand-drawer-backdrop--left { justify-content: flex-start; }
+.sand-drawer-backdrop--right { justify-content: flex-end; }
+.sand-drawer { width: min(300px, 86vw); height: 100%; padding: 16px; background: var(--sand-surface); border-right: 1px solid var(--sand-border-default); box-shadow: var(--sand-shadow-overlay); outline: none; }
+.sand-drawer--right { border-right: 0; border-left: 1px solid var(--sand-border-default); }
+.sand-drawer:focus-visible { box-shadow: var(--sand-shadow-overlay), 0 0 0 2px var(--theme-primary); }

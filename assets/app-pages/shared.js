@@ -2,7 +2,7 @@
    Every component keeps backwards-compatible defaults while exposing a small,
    consistent variant API: variant, size, disabled, loading and class. */
 import { h } from 'https://esm.sh/preact@10.26.4';
-import { useEffect, useRef } from 'https://esm.sh/preact@10.26.4/hooks';
+import { useEffect, useRef, useState } from 'https://esm.sh/preact@10.26.4/hooks';
 import htm from 'https://esm.sh/htm@3.1.1';
 import { useDialogFocus } from './overlay.js';
 
@@ -537,6 +537,263 @@ export function Modal({ open, onClose, title, description, children, footer, siz
         <div class="pt-2">${children}</div>
         ${footer ? html`<div class="flex justify-end gap-2 pt-2">${footer}</div>` : null}
       </div>
+    </div>
+  `;
+}
+
+export function RadioGroup({ label = 'Choice', options = ['One', 'Two', 'Three'], value, onChange, name }) {
+  const uid = useId('sand-radio');
+  const group = name || uid;
+  const selected = value != null ? value : options[0];
+  return html`
+    <fieldset class="sand-radio-group" aria-label=${label}>
+      <legend class="sand-field-label">${label}</legend>
+      ${options.map(option => html`
+        <label key=${option} class="sand-radio-row">
+          <input
+            type="radio"
+            name=${group}
+            value=${option}
+            checked=${selected === option}
+            onChange=${() => onChange && onChange(option)}
+            class="sand-check"
+          />
+          <span>${option}</span>
+        </label>
+      `)}
+    </fieldset>
+  `;
+}
+
+export function SegmentedControl({ label = 'View', items = ['Day', 'Week', 'Month'], value, onChange }) {
+  const selected = value != null ? value : items[0];
+  const select = index => {
+    const next = items[(index + items.length) % items.length];
+    if (next != null && onChange) onChange(next);
+  };
+  const onKeyDown = event => {
+    const index = items.indexOf(selected);
+    if (event.key === 'ArrowRight' || event.key === 'ArrowDown') { event.preventDefault(); select(index + 1); }
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') { event.preventDefault(); select(index - 1); }
+    if (event.key === 'Home') { event.preventDefault(); select(0); }
+    if (event.key === 'End') { event.preventDefault(); select(items.length - 1); }
+  };
+  return html`
+    <div class="sand-segmented" role="group" aria-label=${label} onKeyDown=${onKeyDown}>
+      ${items.map(item => html`
+        <button
+          key=${item}
+          type="button"
+          class=${'sand-segmented-item' + (selected === item ? ' active' : '')}
+          aria-pressed=${selected === item ? 'true' : 'false'}
+          tabindex=${selected === item ? '0' : '-1'}
+          onClick=${() => onChange && onChange(item)}
+        >${item}</button>
+      `)}
+    </div>
+  `;
+}
+
+export function Carousel({ label = 'Carousel', slides = ['One', 'Two', 'Three', 'Four'], index: initial = 0, onChange }) {
+  const [index, setIndex] = useState(initial);
+  const dragStart = useRef(null);
+  const list = Array.isArray(slides) && slides.length ? slides : ['One'];
+  const current = Math.max(0, Math.min(list.length - 1, index));
+  const go = next => {
+    const safe = (next + list.length) % list.length;
+    setIndex(safe);
+    if (onChange) onChange(safe);
+  };
+  const onKeyDown = event => {
+    if (event.key === 'ArrowLeft') { event.preventDefault(); go(current - 1); }
+    if (event.key === 'ArrowRight') { event.preventDefault(); go(current + 1); }
+    if (event.key === 'Home') { event.preventDefault(); go(0); }
+    if (event.key === 'End') { event.preventDefault(); go(list.length - 1); }
+  };
+  return html`
+    <div
+      class="sand-carousel"
+      role="region"
+      aria-roledescription="carousel"
+      aria-label=${label}
+      tabindex="0"
+      onKeyDown=${onKeyDown}
+      onPointerDown=${event => { dragStart.current = event.clientX; }}
+      onPointerUp=${event => {
+        if (dragStart.current == null) return;
+        const delta = event.clientX - dragStart.current;
+        dragStart.current = null;
+        if (Math.abs(delta) > 32) go(current + (delta < 0 ? 1 : -1));
+      }}
+    >
+      <div class="sand-carousel-viewport" aria-live="polite">
+        <div class="sand-carousel-slide theme-card-gradient">
+          <span class="text-[13px] text-white/80">${list[current]}</span>
+        </div>
+      </div>
+      <div class="sand-carousel-controls">
+        <div class="sand-carousel-dots">
+          ${list.map((slide, dot) => html`
+            <button
+              key=${dot}
+              type="button"
+              class=${'sand-carousel-dot' + (dot === current ? ' active' : '')}
+              aria-label=${'Go to slide ' + (dot + 1)}
+              aria-current=${dot === current ? 'true' : null}
+              onClick=${() => go(dot)}
+            ></button>
+          `)}
+        </div>
+        <div class="flex gap-1">
+          <button type="button" class="sand-btn sand-btn-sm p-1.5" aria-label="Previous slide" onClick=${() => go(current - 1)}><${Icon} name="chevron-left" class="w-3.5 h-3.5" /></button>
+          <button type="button" class="sand-btn sand-btn-sm p-1.5" aria-label="Next slide" onClick=${() => go(current + 1)}><${Icon} name="chevron-right" class="w-3.5 h-3.5" /></button>
+        </div>
+      </div>
+      <p class="sr-only" aria-live="polite">Slide ${current + 1} of ${list.length}: ${list[current]}</p>
+    </div>
+  `;
+}
+
+const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+function isoDate(year, month, day) {
+  return year + '-' + String(month + 1).padStart(2, '0') + '-' + String(day).padStart(2, '0');
+}
+
+function parseMonth(value) {
+  const match = /^(\d{4})-(\d{2})$/.exec(String(value || ''));
+  const now = new Date();
+  if (!match) return { year: now.getUTCFullYear(), month: now.getUTCMonth() };
+  return { year: Number(match[1]), month: Number(match[2]) - 1 };
+}
+
+export function Calendar({ label = 'Calendar', month = '2026-11', selected = '2026-11-17', onSelect }) {
+  const initial = parseMonth(month);
+  const [view, setView] = useState(initial);
+  const [active, setActive] = useState(selected);
+  const first = new Date(Date.UTC(view.year, view.month, 1));
+  const start = (first.getUTCDay() + 6) % 7;
+  const days = new Date(Date.UTC(view.year, view.month + 1, 0)).getUTCDate();
+  const cells = [];
+  for (let index = 0; index < start; index += 1) cells.push(null);
+  for (let day = 1; day <= days; day += 1) cells.push(day);
+  while (cells.length % 7 !== 0) cells.push(null);
+  const move = (delta, nextActive) => {
+    const date = new Date(Date.UTC(view.year, view.month, nextActive || 1));
+    date.setUTCDate(date.getUTCDate() + delta);
+    setView({ year: date.getUTCFullYear(), month: date.getUTCMonth() });
+    setActive(isoDate(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()));
+  };
+  const select = day => {
+    const next = isoDate(view.year, view.month, day);
+    setActive(next);
+    if (onSelect) onSelect(next);
+  };
+  const onKeyDown = event => {
+    if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End', 'PageUp', 'PageDown'].includes(event.key)) return;
+    event.preventDefault();
+    if (event.key === 'PageUp') return move(-28, Number(active.slice(-2)));
+    if (event.key === 'PageDown') return move(28, Number(active.slice(-2)));
+    if (event.key === 'Home') return move(-Number(active.slice(-2)) + 1, 1);
+    if (event.key === 'End') return move(days - Number(active.slice(-2)), days);
+    const delta = event.key === 'ArrowLeft' ? -1 : event.key === 'ArrowRight' ? 1 : event.key === 'ArrowUp' ? -7 : 7;
+    move(delta, Number(active.slice(-2)));
+  };
+  return html`
+    <div class="sand-calendar" role="group" aria-label=${label}>
+      <div class="sand-calendar-head">
+        <button type="button" class="sand-btn sand-btn-sm p-1.5" aria-label="Previous month" onClick=${() => setView({ year: view.month === 0 ? view.year - 1 : view.year, month: (view.month + 11) % 12 })}><${Icon} name="chevron-left" class="w-3.5 h-3.5" /></button>
+        <span class="text-[13px] font-semibold text-white" aria-live="polite">${MONTH_NAMES[view.month]} ${view.year}</span>
+        <button type="button" class="sand-btn sand-btn-sm p-1.5" aria-label="Next month" onClick=${() => setView({ year: view.month === 11 ? view.year + 1 : view.year, month: (view.month + 1) % 12 })}><${Icon} name="chevron-right" class="w-3.5 h-3.5" /></button>
+      </div>
+      <div class="sand-calendar-week" aria-hidden="true">${['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((day, index) => html`<span key=${'w' + index}>${day}</span>`)}</div>
+      <div class="sand-calendar-grid" role="grid" aria-label=${MONTH_NAMES[view.month] + ' ' + view.year} onKeyDown=${onKeyDown}>
+        ${cells.map((day, index) => day == null ? html`<span key=${'empty' + index} class="sand-calendar-day is-empty"></span>` : (() => {
+          const date = isoDate(view.year, view.month, day);
+          const isActive = date === active;
+          return html`
+            <button
+              key=${date}
+              type="button"
+              class=${'sand-calendar-day' + (isActive ? ' is-selected' : '')}
+              aria-label=${MONTH_NAMES[view.month] + ' ' + day + ', ' + view.year}
+              aria-pressed=${isActive ? 'true' : 'false'}
+              tabindex=${isActive ? '0' : '-1'}
+              onClick=${() => select(day)}
+            >${day}</button>
+          `;
+        })())}
+      </div>
+    </div>
+  `;
+}
+
+export function ContextMenu({ label = 'Actions', items = ['Rename', 'Copy link', 'Delete'], onSelect }) {
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef(null);
+  const menuRef = useRef(null);
+  const focusItem = (index = 0) => {
+    const buttons = menuRef.current ? menuRef.current.querySelectorAll('button') : [];
+    const target = buttons[((index % buttons.length) + buttons.length) % buttons.length];
+    if (target) target.focus();
+  };
+  useEffect(() => {
+    if (!open) return undefined;
+    const onPointerDown = event => { if (rootRef.current && !rootRef.current.contains(event.target)) setOpen(false); };
+    document.addEventListener('mousedown', onPointerDown);
+    return () => document.removeEventListener('mousedown', onPointerDown);
+  }, [open]);
+  const onKeyDown = event => {
+    if (event.key === 'Escape') { event.preventDefault(); setOpen(false); return; }
+    if (!open) {
+      if (event.key === 'ArrowDown' || event.key === 'Enter' || event.key === ' ') { event.preventDefault(); setOpen(true); }
+      return;
+    }
+    const buttons = Array.prototype.slice.call(menuRef.current ? menuRef.current.querySelectorAll('button') : []);
+    const current = buttons.indexOf(document.activeElement);
+    if (event.key === 'ArrowDown') { event.preventDefault(); focusItem(current + 1); }
+    if (event.key === 'ArrowUp') { event.preventDefault(); focusItem(current - 1); }
+    if (event.key === 'Home') { event.preventDefault(); focusItem(0); }
+    if (event.key === 'End') { event.preventDefault(); focusItem(buttons.length - 1); }
+  };
+  return html`
+    <div class="sand-context-menu" ref=${rootRef} tabindex="0" role="group" aria-label=${label} onKeyDown=${onKeyDown} onContextMenu=${event => { event.preventDefault(); setOpen(true); }}>
+      <button type="button" class="sand-btn" aria-haspopup="menu" aria-expanded=${open ? 'true' : 'false'} onClick=${() => setOpen(!open)}>${label}<${Icon} name="chevron-down" class="w-3.5 h-3.5" /></button>
+      ${open ? html`
+        <div class="sand-context-menu-panel" role="menu" aria-label=${label} ref=${menuRef}>
+          ${items.map((item, index) => html`
+            <button key=${item} type="button" role="menuitem" class="sand-context-menu-item" tabindex=${index === 0 ? '0' : '-1'} onClick=${() => { setOpen(false); if (onSelect) onSelect(item); }}>${item}</button>
+          `)}
+        </div>
+      ` : null}
+    </div>
+  `;
+}
+
+export function Drawer({ label = 'Open drawer', title = 'Drawer', side = 'left', children }) {
+  const [open, setOpen] = useState(false);
+  const panelRef = useRef(null);
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKeyDown = event => { if (event.key === 'Escape') { event.preventDefault(); setOpen(false); } };
+    document.addEventListener('keydown', onKeyDown);
+    if (panelRef.current) panelRef.current.focus();
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [open]);
+  return html`
+    <div class="sand-drawer-host">
+      <button type="button" class="sand-btn" aria-haspopup="dialog" aria-expanded=${open ? 'true' : 'false'} onClick=${() => setOpen(true)}>${label}</button>
+      ${open ? html`
+        <div class=${'sand-drawer-backdrop sand-drawer-backdrop--' + side} onMouseDown=${event => { if (event.target === event.currentTarget) setOpen(false); }}>
+          <aside class=${'sand-drawer sand-drawer--' + side} role="dialog" aria-modal="true" aria-label=${title} tabindex="-1" ref=${panelRef}>
+            <div class="flex items-center justify-between gap-3">
+              <h2 class="text-sm font-bold text-white">${title}</h2>
+              <button type="button" class="sand-chip-remove" aria-label="Close drawer" onClick=${() => setOpen(false)}>x</button>
+            </div>
+            <div class="pt-3 text-[13px] text-sand-secondary">${children || 'Drawer content stays inside the page shell.'}</div>
+          </aside>
+        </div>
+      ` : null}
     </div>
   `;
 }

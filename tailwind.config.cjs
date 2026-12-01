@@ -1,10 +1,12 @@
-tailwind.config = {
-  darkMode: 'class',
+/* Build-time Tailwind configuration. The browser no longer loads the Play CDN;
+   assets/tailwind.generated.css is committed and served directly. */
+module.exports = {
+  content: ['./*.html', './assets/**/*.js', './assets/**/*.html'],
   theme: {
     extend: {
       fontFamily: {
         sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-        mono: ['JetBrains Mono', 'monospace'],
+        mono: ['JetBrains Mono', 'monospace']
       },
       colors: {
         sand: {
@@ -18,7 +20,6 @@ tailwind.config = {
           text: '#ffffff',
           secondary: '#9a9aa3',
           muted: '#85858f',
-          /* Custom Coolors Palette */
           indigo: '#2e294e',
           mauve: '#8f7392',
           petal: '#efbcd5',
@@ -29,10 +30,9 @@ tailwind.config = {
           grape: '#695a94',
           charcoal: '#4b5267',
           magenta: '#c22887',
-          /* Harmonic Channel-Shifted Extensions */
           mint: '#bcefd5',
           sky: '#bcd5ef',
-          butter: '#efdfbc',
+          butter: '#efdfbc'
         }
       }
     }
