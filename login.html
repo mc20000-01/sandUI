@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Sign in to Orbit and pick up where you left off." />
+  <title>Orbit — Sign in</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/tailwind.generated.css">
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    .login-bg::before,
+    .login-bg::after {
+      content: '';
+      position: fixed;
+      z-index: 0;
+      border-radius: 999px;
+      filter: blur(70px);
+      pointer-events: none;
+    }
+    .login-bg::before {
+      top: -120px;
+      left: -80px;
+      width: 360px;
+      height: 360px;
+      background: rgba(var(--theme-primary-rgb), 0.16);
+    }
+    .login-bg::after {
+      bottom: -140px;
+      right: -100px;
+      width: 420px;
+      height: 420px;
+      background: rgba(var(--theme-secondary-rgb), 0.12);
+    }
+    .login-mark {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--theme-primary);
+      background: var(--sand-surface);
+      border: 1px solid var(--sand-border-default);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 0 44px -10px rgba(var(--theme-primary-rgb), 0.6);
+    }
+    #loginPassword { padding-right: 44px; }
+    #loginSubmit:disabled { opacity: 0.6; cursor: not-allowed; }
+  </style>
+</head>
+<body data-page="orbit-login" class="login-bg min-h-screen flex flex-col bg-black text-white selection:bg-sand-lavender/30 selection:text-white">
+
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <header class="relative z-10">
+    <div class="max-w-[1380px] w-full mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="orbit.html" class="flex items-center gap-2.5">
+        <span class="w-9 h-9 rounded-xl bg-sand-surface border border-sand-border flex items-center justify-center theme-text-primary">
+          <i data-lucide="orbit" class="w-5 h-5"></i>
+        </span>
+        <span class="text-lg font-bold tracking-tight">Orbit</span>
+      </a>
+
+      <div class="flex items-center gap-2">
+        <div class="hidden sm:flex items-center gap-1.5 mr-1">
+          <button type="button" data-theme-btn="petal" onclick="setThemePalette('petal')" class="w-4 h-4 rounded-full opacity-70 hover:opacity-100 transition cursor-pointer" style="background-color:#efbcd5" title="Petal"></button>
+          <button type="button" data-theme-btn="mint" onclick="setThemePalette('mint')" class="w-4 h-4 rounded-full opacity-70 hover:opacity-100 transition cursor-pointer" style="background-color:#bcefd5" title="Mint"></button>
+          <button type="button" data-theme-btn="sky" onclick="setThemePalette('sky')" class="w-4 h-4 rounded-full opacity-70 hover:opacity-100 transition cursor-pointer" style="background-color:#bcd5ef" title="Sky"></button>
+          <button type="button" data-theme-btn="butter" onclick="setThemePalette('butter')" class="w-4 h-4 rounded-full opacity-70 hover:opacity-100 transition cursor-pointer" style="background-color:#efdfbc" title="Butter"></button>
+        </div>
+        <a href="orbit.html" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium text-sand-secondary hover:text-white transition">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i> Back home
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10 flex-1 flex items-center justify-center px-4 py-8">
+    <div class="w-full max-w-md space-y-5">
+
+      <div class="sand-card p-6 space-y-6">
+        <div class="space-y-4">
+          <div class="login-mark"><i data-lucide="orbit" class="w-7 h-7 stroke-[1.5]"></i></div>
+          <div class="space-y-1.5">
+            <h1 class="text-2xl font-bold tracking-tight text-white">Welcome back</h1>
+            <p class="text-sm text-sand-secondary leading-relaxed">Sign in to pick up exactly where you left off.</p>
+          </div>
+        </div>
+
+        <form id="orbitLoginForm" novalidate class="space-y-4">
+          <div class="space-y-1.5">
+            <label for="loginEmail" class="text-xs font-medium text-sand-secondary">Email address</label>
+            <div class="relative">
+              <i data-lucide="mail" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-sand-muted pointer-events-none"></i>
+              <input id="loginEmail" name="email" type="email" autocomplete="email" placeholder="you@orbit.app" class="sand-input pl-9" />
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <label for="loginPassword" class="text-xs font-medium text-sand-secondary">Password</label>
+              <a href="#" class="text-[11px] font-medium theme-text-primary hover:brightness-110 transition" data-orbit-forgot>Forgot password?</a>
+            </div>
+            <div class="relative">
+              <i data-lucide="lock" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-sand-muted pointer-events-none"></i>
+              <input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" class="sand-input pl-9" />
+              <button id="togglePassword" type="button" aria-label="Show password" class="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-lg flex items-center justify-center text-sand-muted hover:text-white transition">
+                <i data-lucide="eye" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-3 pt-1">
+            <label class="flex items-center gap-2.5 cursor-pointer select-none">
+              <button type="button" data-orbit-switch role="switch" aria-checked="true" aria-label="Keep me signed in" class="sand-switch on"></button>
+              <span class="text-xs text-sand-secondary">Keep me signed in</span>
+            </label>
+            <span class="text-[11px] text-sand-muted">Demo build</span>
+          </div>
+
+          <p id="loginStatus" role="status" aria-live="polite" class="hidden text-xs rounded-lg border px-3 py-2"></p>
+
+          <button id="loginSubmit" type="submit" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl theme-bg-primary font-semibold text-sm hover:brightness-105 transition">
+            <span id="loginSpinner" class="hidden"><i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i></span>
+            <span id="loginLabel">Sign in to Orbit</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </form>
+
+        <div class="flex items-center gap-3 text-[11px] uppercase font-mono text-sand-muted">
+          <span class="flex-1 h-px bg-sand-border"></span>
+          <span>or</span>
+          <span class="flex-1 h-px bg-sand-border"></span>
+        </div>
+
+        <button type="button" data-orbit-passkey class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-sand-elevated border border-sand-border text-sm font-semibold text-white hover:border-sand-borderHover transition">
+          <i data-lucide="key-round" class="w-4 h-4 theme-text-primary"></i>
+          Continue with a passkey
+        </button>
+
+        <p class="text-center text-xs text-sand-secondary">
+          New to Orbit? <a href="orbit.html" class="font-semibold theme-text-primary hover:brightness-110 transition">Create an account</a>
+        </p>
+      </div>
+
+      <p class="text-center text-[11px] text-sand-muted px-4">
+        By continuing you agree to the Orbit Terms and Privacy Policy. This is a temporary demo page &mdash; no credentials are sent anywhere.
+      </p>
+
+    </div>
+  </main>
+
+  <footer class="relative z-10 border-t border-sand-border">
+    <div class="max-w-[1380px] w-full mx-auto px-4 sm:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-sand-muted">
+      <span>&copy; <span data-orbit-year>2026</span> Orbit</span>
+      <div class="flex items-center gap-x-4 gap-y-2">
+        <a href="orbit.html" class="hover:text-white transition">Home</a>
+        <a href="#" class="hover:text-white transition">Privacy</a>
+        <a href="#" class="hover:text-white transition">Terms</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/core.js"></script>
+  <script src="assets/orbit-temp.js"></script>
+</body>
+</html>
